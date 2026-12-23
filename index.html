@@ -1,1029 +1,2181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>情報基礎単語帳</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      max-width: 900px;
-      margin: 20px auto;
-      padding: 0 16px;
-      background-color: #f4f6f9;
-      color: #2d3748;
-      -webkit-tap-highlight-color: transparent;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="情報処理243問と情報基礎381問を、記述式と単語カードで練習。答え合わせ、苦手な用語の復習、今回の結果と練習時間を表示。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>情報処理検定　単語帳サイト</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' width='28' height='32' rx='7' fill='%236249da'/%3E%3Cpath d='m9 16 5 5 9-10' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#24233c;--muted:#666b83;--purple:#6345d9;--deep:#5132c1;--line:#e3e4ed;--wash:#f2efff;--soft:#f8f9fd;--shadow:0 2px 4px #28245406,0 5px 12px #28245403;font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink);background:var(--soft);line-height:1.6;font-synthesis:none}
+body,h1,h2,p{margin:0}
+body{min-height:100vh;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button,a,select,input[type=range]{touch-action:manipulation;cursor:pointer}
+button,a{border:none;background:none;padding:0;color:inherit;text-decoration:none;transition:background-color .16s,border-color .16s,color .16s,transform .16s,box-shadow .16s}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-weight:650;line-height:1.45}
+button:disabled{cursor:default;opacity:.5}
+button:active:not(:disabled){transform:scale(.98)}
+:focus-visible{outline:3px solid #7a56ef;outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+i[data-icon]{width:1.28em;height:1.28em;flex:none;display:inline-flex}
+i[data-icon] svg{height:100%;width:100%;display:block}
+.wrap{width:min(1096px,91%);margin:auto}
+.mast{background:#fff;border-bottom:1px solid var(--line)}
+.nav,.heading,.sectionHead,.cardtop,.dialogFoot,.tools,#recent{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.nav{height:76px}
+#brand,nav,.navbtn,.number,.starts,.controls,.modes,.modeName,.hint{display:flex;align-items:center}
+#brand{gap:12px}
+.logo{width:41px;height:43px}
+h1{font-weight:750;font-size:1.38rem;letter-spacing:.035em;line-height:1.3}
+h1 span{margin-left:.43em}
+nav{gap:17px}
+.navbtn{font-size:.96rem;gap:9px;padding:10px 9px;border-radius:8px}
+.navbtn i{color:#5444c6;width:21px;height:21px}
+#reviewBtn i{color:#e0990c}
+#reviewBtn svg,.saved [data-icon=bookmark] svg{fill:#ffdb78}
+.sep{background:var(--line);width:1px;height:20px}
+#starCount{display:inline-grid;place-items:center;font-size:.83rem;line-height:1;text-align:center;min-width:23px;padding:5px 6px;border-radius:14px;color:#605978;background:#f2f1f8}
+main{padding:30px 0 50px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:238px;background:linear-gradient(106deg,#f0edff 8%,#eae5ff 75%,#e6e2fe);border:1px solid #dfd9fc;border-radius:22px;padding:34px 4.1%}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#856ac01a 1px,transparent 1px),linear-gradient(90deg,#856ac01a 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent 27%,#000 78%)}
+.scene{position:absolute;z-index:-1;right:3.6%;width:43%;height:100%;top:0;pointer-events:none}
+.intro h2{font-size:clamp(2rem,3vw,2.65rem);line-height:1.25;letter-spacing:.03em;font-weight:750;color:#252040}
+.intro h2 span{color:#6646dc;font-size:1.2em;line-height:1;letter-spacing:.005em;margin:0 .09em;font-weight:750}
+.intro p{margin-top:9px;font-size:1.025rem;color:#534e6d;font-weight:500;letter-spacing:.02em}
+.starts{gap:12px;margin-top:25px}
+.btn{font-size:1rem;min-height:50px;min-width:148px;padding:11px 23px;white-space:nowrap;border-radius:11px;border:1px solid transparent;gap:10px;letter-spacing:.012em}
+.btn i{width:20px;height:20px}
+.primary{background:var(--purple);color:#fff;box-shadow:0 3px 5px #452bad1f,0 1px 2px #452bad1a}
+.secondary{color:var(--deep);background:#fff;border-color:#d5cef7;box-shadow:0 1px 3px #352b6c0a}
+.sectionHead{margin:30px 0 18px}
+h2{font-size:1.45rem;font-weight:750;line-height:1.45;letter-spacing:.025em}
+.modes{background:#eceef6;border:1px solid #e6e8f2;padding:4px;border-radius:12px;gap:3px}
+.modes button{padding:8px 17px;border-radius:8px;color:#5c6077;font-size:.92rem;gap:7px;min-width:104px}
+.modes button[aria-pressed=true]{background:white;color:var(--purple);box-shadow:0 1px 4px #28205720}
+#topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.topic{background:white;text-align:left;justify-content:flex-start;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;gap:16px;padding:20px;min-height:103px}
+.topic>i{width:54px;height:54px;padding:13px;border-radius:15px;background:var(--tint);color:var(--tone)}
+.topic strong{display:block;font-size:1.065rem;letter-spacing:.01em;font-weight:700;line-height:1.5}
+.topic small{display:flex;align-items:center;gap:11px;font-size:.88rem;color:var(--muted);font-weight:500;margin-top:5px;letter-spacing:.01em}
+.topic small b{color:#5e6379;font-size:.9rem;font-weight:600}
+.topic small b:after{content:"";display:inline-block;height:.85em;border-right:1px solid #d3d5e2;margin-left:11px;vertical-align:-1px}
+#recent{border-radius:12px;background:white;border:1px solid var(--line);padding:12px 14px 12px 22px;justify-content:flex-start;flex-wrap:wrap;margin-top:16px}
+#recent>i{color:var(--purple);width:24px;height:24px}
+#recent>div{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px}
+#recent small{font-size:.89rem;color:var(--deep);font-weight:700}
+#recentInfo{font-size:.88rem;color:var(--muted)}
+#resume{font-size:.94rem;min-height:40px;min-width:0;padding:8px 16px}
+.iconbtn{width:39px;height:39px;flex:none;border-radius:9px;color:#686982}
+.study{max-width:830px;margin:2px auto}
+.tools{margin-bottom:26px}
+.quiet,.modeName{font-size:.95rem;gap:8px;line-height:1.55;padding:9px 10px;color:#565772;border-radius:9px}
+#backHome{margin-left:-9px}
+.modeName{padding:5px 14px;color:#5a41bd;background:#ebe7ff;border-radius:20px;font-weight:650;font-size:.9rem;white-space:nowrap}
+#progress{font-size:1.05rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#progress b{color:var(--purple);font-size:1.42rem;font-weight:700}
+.seekbar{margin:5px 0 14px;display:flex;align-items:center;height:30px}
+#seek,#track{width:100%;margin:0;appearance:none}
+#seek{background:transparent;height:30px}
+#seek::-webkit-slider-runnable-track,#track{height:8px;border-radius:8px;background:linear-gradient(to right,var(--purple) var(--fill),#e3e2f0 var(--fill))}
+#seek::-webkit-slider-thumb{appearance:none;height:20px;width:20px;border-radius:100%;border:3px solid #fff;background:var(--purple);margin-top:-6px;box-shadow:0 1px 6px #2c187c55}
+#seek::-moz-range-track{height:8px;border-radius:8px;background:#e3e2f0}
+#seek::-moz-range-progress{height:8px;border-radius:8px;background:var(--purple)}
+#seek::-moz-range-thumb{height:16px;width:16px;border-radius:50%;background:var(--purple);border:3px solid white;box-shadow:0 1px 6px #2c187c55}
+.flashcard,.summary{padding:28px 38px 36px;border-radius:22px;background:white;border:1px solid var(--line);box-shadow:0 8px 32px #2c216407,0 2px 4px #2c216404}
+.number{gap:12px}
+.number span{color:var(--deep);background:#eeeaff;border-radius:7px;padding:4px 13px;font-weight:700}
+.number b{color:var(--muted);font-size:.95rem;font-weight:550}
+#mark{margin-right:-9px}
+.saved [data-icon=bookmark]{color:#c67b06}
+#qa{text-align:center}
+#question{min-height:186px;display:grid;align-items:center;padding:26px 5px;font-size:clamp(1.2rem,2.05vw,1.58rem);line-height:1.85;font-weight:650;letter-spacing:.018em;line-break:strict;text-wrap:pretty}
+#answerSlot{border-top:1px dashed #d9d7e4;display:grid;align-items:center;min-height:132px;padding:15px 0}
+#answerPanel>span{display:block;font-size:.92rem;color:var(--muted);font-weight:600}
+#answer{display:block;color:var(--deep);font-size:clamp(1.45rem,2.6vw,2.05rem);line-height:1.5;margin-top:4px;letter-spacing:.02em}
+.controls{justify-content:center;gap:14px;margin:14px auto 0}
+.controls .btn{min-height:54px}
+#action{flex:1;max-width:340px;font-size:1.1rem}
+.hint{justify-content:center;gap:8px;color:var(--muted);margin:22px 0;font-size:.88rem}
+kbd{border:1px solid #dddee9;border-radius:6px;background:#fff;font-family:inherit;line-height:1.3;padding:3px 7px;box-shadow:0 1px 1px #25203d14;font-weight:600}
+.summary{text-align:center;padding:54px 26px;margin-top:50px}
+.done{background:#ebe7ff;display:grid;place-items:center;border-radius:50%;width:78px;height:78px;color:var(--purple);margin:0 auto 20px;font-size:2rem}
+#finishScope{font-weight:650;color:var(--purple);margin-bottom:8px}
+.summary h2{font-size:1.8rem}
+#endInfo{color:var(--muted);margin:14px auto 32px}
 
-    /* === 表紙（メニュー画面） === */
-    .cover-container {
-      background-color: #fff;
-      border-radius: 12px;
-      padding: 28px 24px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      border: 1px solid #e2e8f0;
-      text-align: center;
-    }
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;width:min(730px,94%);border:none;border-radius:20px;color:var(--ink);max-width:100%;max-height:94dvh;box-shadow:0 18px 60px #23154e33}
+dialog::backdrop{background:#1b153b66}
+.dialogBody{display:flex;flex-direction:column;height:min(80dvh,740px)}
+.dialogHead{padding:20px 26px 12px;border-bottom:1px solid var(--line)}
+.dialogHead .iconbtn{margin-right:-9px}
+.filters{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin:17px 0 12px}
+.filters label{display:flex;align-items:center;position:relative}
+.filters i{position:absolute;color:#75748b;pointer-events:none;width:19px;left:13px}
+.filters label+label i{right:12px;left:auto;width:17px}
+.filters input,.filters select{appearance:none;width:100%;border:1px solid #d6d7e1;border-radius:10px;background:white;min-height:44px;padding:8px 12px 8px 39px;min-width:0}
+.filters select{padding:8px 33px 8px 12px}
+.filters :focus-visible{outline-offset:1px;outline-width:2px}
+#matches,.dialogFoot small{font-size:.88rem;color:var(--muted)}
+#termsList{overflow:auto;padding:0 26px;flex:1;overscroll-behavior:contain;scrollbar-gutter:stable}
+.term{display:grid;grid-template-columns:1fr auto;gap:1px 15px;padding:18px 0;align-items:center}
+.term+.term{border-top:1px solid var(--line)}
+.term small{font-size:.85rem;color:var(--muted)}
+.term strong{display:block;font-size:1.11rem;line-height:1.5;margin:3px 0}
+.term p{line-height:1.65;color:#484b61}
+.term button{align-self:flex-start;grid-column:2;grid-row:1/4}
+.dialogFoot{padding:16px 26px;border-top:1px solid var(--line)}
+.dialogFoot .btn{font-size:.96rem;min-height:44px;min-width:0;padding:10px 16px}
+.empty{display:grid;justify-items:center;text-align:center;color:var(--muted);min-height:100%;align-content:center;gap:12px;line-height:1.8}
+.empty i{width:38px;height:38px;color:#886ce9}
+.empty strong{color:var(--ink);font-size:1.1rem}
+@media(hover:hover){
+ .primary:hover:not(:disabled){background:var(--deep);box-shadow:0 4px 10px #4423ae24}
+ .secondary:hover:not(:disabled){background:#f8f6ff;border-color:#ae9cef}
+ .topic:hover{transform:translateY(-2px);box-shadow:0 5px 15px #3826700e;border-color:#bcb1ef}
+ .topic:active{transform:translateY(0)}
+ .navbtn:hover,.quiet:hover,.iconbtn:hover{background:var(--wash);color:var(--deep)}
+ .modes button:hover{color:var(--purple)}
+}
+@media(max-width:1050px){
+ .wrap{width:93%}
+ #topics{gap:13px}
+ .topic{padding:17px 13px;gap:12px}
+ .topic>i{width:47px;height:47px;padding:11px;border-radius:13px}
+ .topic strong{font-size:1rem}
+ .scene{right:1%}
+}
+@media(max-width:890px){
+ #topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{padding:28px 3.6%;min-height:214px}
+ .starts .btn{font-size:.94rem;padding:11px 16px;min-width:0}
+ .topic{padding:18px;gap:15px;min-height:94px}
+ .scene{width:42%;right:0}
+ .intro p{font-size:.95rem}
+ .nav{height:68px}
+ .flashcard{padding:22px 25px 30px}
+}
+@media(max-width:700px){
+ .wrap{width:92%}
+ nav{gap:5px}
+ .navbtn{padding:7px 5px;font-size:.85rem;gap:5px}
+ .navbtn i{width:18px;height:18px}
+ #brand{gap:7px}
+ .logo{width:34px}
+ h1{font-size:1.1rem}
+ main{padding:20px 0 34px}
+ .scene{width:35%;top:4%;height:63%;right:0}
+ .hero{padding:24px 4%;min-height:0}
+ .intro h2{font-size:1.9rem}
+ .intro p{max-width:68%;font-size:.925rem}
+ .starts{margin-top:20px;width:100%;gap:9px}
+ .starts .btn{flex:1;min-height:46px;padding:10px 8px}
+ .sectionHead{margin:24px 0 15px;gap:6px}
+ h2{font-size:1.22rem}
+ .modes button{padding:8px 10px;min-width:0;font-size:.86rem;gap:.35rem}
+ #topics{gap:10px}
+ .topic{gap:10px;padding:16px 12px;min-height:84px}
+ .topic>i{width:41px;height:41px;padding:9px;border-radius:11px}
+ .topic small{font-size:.82rem;gap:7px}
+ .topic small b:after{margin-left:7px}
+ #recent{padding:10px 8px 10px 14px;gap:6px}
+ #recent>div{display:grid;gap:1px}
+ #recent>i{display:none}
+ #resume{padding:7px 10px;font-size:.88rem}
+ .tools{margin-bottom:17px}
+ .heading h2{font-size:1.15rem}
+ .flashcard{padding:16px 20px 25px}
+ #progress{font-size:.9rem}
+ #progress b{font-size:1.15rem}
+ .hint{display:none}
+ .dialogHead{padding:14px 18px 9px}
+ .dialogBody{height:90dvh}
+ #termsList{padding:0 14px 0 18px;scrollbar-gutter:auto}
+ .filters{grid-template-columns:1fr;gap:9px;margin:10px 0}
+ .dialogFoot{padding:14px 18px;gap:9px;flex-direction:column}
+ .dialogFoot .btn{width:100%}
+}
+@media(max-width:560px){
+ .nav{height:66px}
+ h1{font-size:1rem;line-height:1.35;letter-spacing:.05em}
+ h1 span{display:block;margin:0}
+ nav{gap:4px}
+ .navbtn{font-size:.83rem;gap:5px}
+ .sep{display:none}
+ #starCount{min-width:18px;padding:4px;font-size:.75rem}
+ #topics{grid-template-columns:1fr}
+ .topic{gap:15px;padding:14px 17px;min-height:81px;border-radius:13px}
+ .topic>i{width:48px;height:48px;padding:11px;border-radius:13px}
+ .topic small{margin-top:3px;gap:10px;font-size:.86rem}
+ .topic small b:after{margin-left:10px}
+ .topic strong{font-size:1.04rem}
+ .sectionHead h2{font-size:1.11rem;letter-spacing:0}
+ .modes{padding:3px;gap:0;border-radius:10px}
+ .modes button{padding:8px 9px;font-size:.835rem}
+ .hero{padding:25px 16px 17px;border-radius:17px}
+ .intro h2{font-size:clamp(1.28rem,5.6vw,1.8rem);letter-spacing:0}
+ .intro p{font-size:.875rem;width:12em;max-width:58%;margin-top:7px;letter-spacing:0}
+ .scene{width:44%;height:57%;top:5.5%;right:0}
+ .starts .btn{font-size:.88rem;padding:11px 5px;gap:6px;border-radius:9px;letter-spacing:0}
+ .starts i{width:17px;height:17px}
+ .btn{min-width:0}
+ .controls{gap:10px}
+ .controls .btn{padding:11px 16px;min-height:50px}
+ .modeName,.quiet{font-size:.875rem}
+ .flashcard{padding:14px 16px 20px;border-radius:16px}
+ .number{gap:8px}
+ .number b{font-size:.88rem}
+ .number span{font-size:.89rem;padding:3px 9px}
+ #question{min-height:184px;padding:22px 4px;font-size:1.18rem;line-height:1.75}
+ #answerSlot{min-height:118px}
+ .seekbar{margin:2px 0 10px}
+ .summary{padding:36px 20px;margin-top:12px}
+ .summary h2{font-size:1.36rem}
+ .summary .controls{flex-direction:column}
+ .summary .btn{width:100%}
+}
+@media(max-width:380px){
+ .navbtn{font-size:.8rem;padding:9px 4px}
+ .logo{width:29px}
+ #brand{gap:5px}
+ .modes button{font-size:.79rem;padding:8px}
+ .modes i{display:none}
+ .intro p{font-size:.82rem}
+ .starts .btn{font-size:.82rem}
+ .hero{padding:20px 12px 14px}
+ .controls .btn{font-size:.91rem;padding:10px 12px}
+ #action{font-size:1rem}
+}
+@media(max-width:345px){
+ .navbtn i{display:none}
+ .starts .btn{gap:4px;font-size:.79rem}
+ .starts .btn i{width:14px}
+}
+#question,#answer,.empty p{text-wrap:balance}
+#question.longQuestion{text-align:left;text-wrap:pretty}
+.parts>span{display:inline-block;max-width:100%}
+.empty p{max-width:25em}
+@media(max-width:700px){
+ .intro{width:100%}
+ .intro p{width:auto;font-size:.95rem;line-height:1.6}
+ .intro p span{display:block}
+ .scene{width:42%;height:64%;top:2%}
+}
+@media(max-width:560px){
+ .intro h2{font-size:clamp(1.25rem,6.25vw,1.95rem)}
+ .intro p{font-size:clamp(.86rem,3.8vw,1rem)}
+ .scene{width:45%;height:60%;top:3.5%}
+ #answer.longTerm{font-size:clamp(1rem,5.1vw,1.42rem)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-    .cover-title {
-      font-size: 30px;
-      font-weight: bold;
-      color: #2b6cb0;
-      margin-top: 0;
-      margin-bottom: 8px;
-    }
+/* 情報の単語帳 */
+:root{--ink:#20233b;--purple:#6445d9;--deep:#5434c5;--soft:#f7f8fc;background:var(--soft)}
+body[data-course=kiso]{--purple:#096f83;--deep:#076077;--wash:#e2f5f6}
+.wrap{width:min(1160px,92%)}
+.nav{justify-content:flex-start;gap:26px;height:75px}
+#brand{flex:none;white-space:nowrap;gap:10px}
+.brandName{font-size:1.31rem;letter-spacing:.04em;font-weight:750}
+.logo{width:38px}
+.courseTabs{align-self:stretch;display:flex;align-items:stretch;gap:6px;margin-left:12px}
+.courseTabs button{padding:0 15px;position:relative;color:#606379}
+.courseTabs button[aria-pressed=true]{color:var(--purple)}
+.courseTabs button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;height:3px;background:var(--purple);border-radius:5px;left:10px;right:10px}
+nav{margin-left:auto;gap:13px}
+.navbtn{font-size:.94rem;padding:10px 7px;gap:7px;white-space:nowrap}
+.navbtn i{color:var(--purple);width:20px;height:20px}
+#reviewBtn{gap:0}
+#reviewBtn i,#starCount{margin-right:7px}
+#starCount{margin:0 0 0 6px}
+ #guide{font-size:.94rem;min-height:42px;min-width:0;padding:9px 17px;gap:7px;flex:none;background:var(--purple);color:white;border-color:transparent}
+ #guide:hover{background:var(--deep)}
+ #guide span{max-width:108px;overflow:hidden;text-overflow:ellipsis}
+ #guide.member{color:var(--deep);background:var(--wash)}
+main{padding-top:30px}
+.homeGrid{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:25px 24px;align-items:stretch}
+.homeGrid>*{min-width:0}
+.hero{min-height:240px;padding:29px 4%;border-radius:20px}
+.heroLabel{font-size:.92rem;color:var(--deep);font-weight:650;letter-spacing:.035em}
+h1#courseName{font-size:clamp(1.65rem,2.6vw,2.22rem);letter-spacing:.026em;font-weight:750;line-height:1.4;margin:5px 0 0}
+.scene{right:1%;width:44%}
+.starts{margin-top:27px;gap:12px}
+.starts .btn{font-size:.97rem;min-height:49px;min-width:0;padding:12px 18px;gap:9px}
+.starts .btn:first-child{padding-inline:22px}
+body[data-course=kiso] .hero{background:linear-gradient(107deg,#e1f7f4,#d9f4f8);border-color:#c2e7ee}
+body[data-course=kiso] .hero:before{background-image:linear-gradient(#457e951c 1px,transparent 1px),linear-gradient(90deg,#457e951c 1px,transparent 1px)}
+body[data-course=kiso] .scene{filter:hue-rotate(-51deg)}
+body[data-course=kiso] .secondary{border-color:#b6e0e4}
+body[data-course=kiso] .modeName,body[data-course=kiso] .number span{background:var(--wash);color:var(--deep)}
+.panel{border-radius:18px;background:white;padding:20px 22px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.panel h2,.weakHead h2{font-size:1.12rem;line-height:1.6;letter-spacing:.02em}
+.panel h2 small{font-size:.9rem;font-weight:600;letter-spacing:.01em;color:var(--muted);margin-left:10px}
+.textBtn{color:var(--deep);font-size:.88rem;gap:0}
+.textBtn:hover{text-decoration:underline}
+#stats{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.statsBody{display:flex;align-items:center;justify-content:space-between;gap:19px}
+.ring{display:grid;place-items:center;width:104px;height:104px;border-radius:100%;background:conic-gradient(var(--purple) var(--pct),#eeedf6 var(--pct));flex:none}
+.ring>div{width:84%;height:84%;border-radius:100%;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring strong{font-size:1.65rem;font-weight:750;letter-spacing:-.015em;line-height:1.25;color:var(--purple)}
+.ring strong span{font-size:1.04rem}
+.ring>div>span{font-size:.79rem;color:#63647b}
+.statsNums{flex:1;display:grid;gap:8px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.statsNums>div,.status,.weakHead,.badgeRow{display:flex;align-items:center}
+.statsNums>div{justify-content:space-between;gap:6px;line-height:1.5}
+.statsNums span,.statsNums small,.status,.sub{color:var(--muted)}
+.statsNums strong{white-space:nowrap}
+.statsNums small{font-size:.83rem;font-weight:500}
+.status{gap:6px;font-size:.85rem;border-top:1px solid #ebecf4;padding-top:13px}
+.status .textBtn{margin-left:auto;font-size:.84rem}
+.sectionHead{margin:0 0 15px}
+.sectionHead h2{font-size:1.32rem}
+.modes button{min-width:0;padding:7px 14px;font-size:.91rem}
+#recent{margin:0 0 18px}
+#topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.parent{grid-column:1/-1;font-size:.92rem;color:#616681;font-weight:650;margin:7px 0 0;padding-left:9px;border-left:3px solid var(--purple)}
+.parent:first-child{margin-top:0}
+.topic{position:relative;min-width:0;min-height:98px;padding:16px 19px;overflow:hidden}
+.topic>span{min-width:0}
+.topic>i{width:51px;height:51px;border-radius:14px;padding:12px}
+.topic strong{line-height:1.45;font-size:1.05rem;text-wrap:pretty}
+[data-course=kiso] .topic strong{font-size:1rem}
+.topic small{margin-top:5px}
+.topic .meter{position:absolute;bottom:0;left:0;width:100%;height:4px;background:#f1f2f9}
+.meter>div{height:100%;background:var(--tone);border-radius:5px}
+aside{display:flex;flex-direction:column;gap:19px}
+#exerciseStats{padding-bottom:9px}
+#exerciseStats .heading{margin-bottom:6px}
+.badgeRow{gap:12px;line-height:1.55;padding:16px 0}
+.badgeRow+.badgeRow{border-top:1px solid #eeeef4}
+.badgeRow>i{width:42px;height:42px;padding:10px;border-radius:50%}
+.badgeRow strong{display:block;font-size:.955rem}
+.badgeRow small{color:var(--muted);font-size:.82rem}
+.badgeRow>small,.won{margin-left:auto;white-space:nowrap}
+.won{font-size:.79rem;background:#dbf6ed;color:#09644c;padding:4px 9px;border-radius:12px;font-weight:650}
+.weakHead{gap:9px}
+.weakHead i{color:var(--purple)}
+.weakHead b{margin-left:auto;color:var(--purple)}
+#weak p{font-size:.93rem;line-height:1.75;color:var(--muted);margin-top:9px}
+#weak .btn{margin-top:14px;min-height:42px;font-size:.93rem}
+.wide{width:100%}
+.study{max-width:796px}
+.tools{margin-bottom:16px}
+.flashcard{padding:22px 34px 29px}
+#question{min-height:151px;padding:25px 0;text-align:center;font-size:clamp(1.18rem,1.85vw,1.42rem);line-height:1.8}
+#question.longQuestion{text-align:left;text-wrap:pretty}
+#entry{max-width:515px;margin:4px auto 23px;text-align:center}
+#response{display:block;width:100%;border-radius:11px;background:white;border:1.5px solid #c7c7dc;min-height:50px;font-size:1rem;padding:11px 15px;color:var(--ink)}
+#response{font-size:1.22rem;min-height:59px;text-align:center}
+#response:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px var(--wash)}
+#response::placeholder{color:#777b96;font-weight:400;font-size:1.05rem}
+#inputNote,.sub{font-size:.875rem;font-weight:450;margin-top:11px;line-height:1.75;color:var(--muted)}
+#answerSlot{min-height:129px;padding:0 0 6px;border:0;text-align:center}
+#answerPanel{width:100%;padding:17px 16px;border-radius:15px;background:var(--wash);color:var(--deep)}
+#answerPanel.ok{background:#e9f9f2;color:#087752}
+#answerPanel.skip,#answerPanel.bad{background:#fff3e8;color:#ad4c12}
+#judge{font-weight:700;font-size:.99rem}
+#answer{font-size:clamp(1.33rem,2.4vw,1.96rem);color:var(--ink)}
+#typed{color:#68503d;margin-top:7px;white-space:pre-wrap}
+#skip{display:flex;margin:12px auto 0;font-size:.92rem}
+#incorrect{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:20px;max-height:200px;overflow:auto}
+#incorrect span{font-size:.9rem;background:#fff3ea;color:#9a441d;padding:6px 12px;border-radius:10px}
+.summary .controls{flex-wrap:wrap}
+#setup,#instructions{width:min(475px,93%);overflow:auto}
+#record{width:min(574px,94%);overflow:hidden}
+#recordBody{max-height:calc(90dvh - 79px);overflow:auto;padding:20px 25px 26px}
+#recordBody .statsBody{justify-content:center;gap:35px}
+#recordBody .statsNums{max-width:255px}
+#recordBody .sub{text-align:center;text-wrap:balance;padding:4px 0}
+#recordBody h3{font-size:1.04rem;font-weight:700;margin:21px 0 8px}
 
-    .cover-subtitle {
-      font-size: 15px;
-      color: #718096;
-      margin-bottom: 24px;
-    }
 
-    /* 全出題メインボタン */
-    .btn-all-start {
-      width: 100%;
-      padding: 16px;
-      font-size: 20px;
-      font-weight: bold;
-      background-color: #6b46c1;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 4px 6px rgba(107, 70, 193, 0.25);
-      margin-bottom: 28px;
-      display: block;
-      box-sizing: border-box;
-    }
 
-    .btn-all-start:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
 
-    .section-label {
-      font-size: 20px;
-      font-weight: bold;
-      color: #4a5568;
-      text-align: left;
-      margin-bottom: 16px;
-      border-left: 5px solid #3182ce;
-      padding-left: 12px;
-    }
+dialog .heading h2{font-size:1.24rem}
+#helpBody,.setupBody{padding:20px 26px 26px}
 
-    /* 左右分割（順番 vs ランダム） */
-    .split-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
+#modeInfo{font-size:.875rem;margin:9px 0 0}
+#rangeInfo{margin:2px 0 6px}
+fieldset{padding:0;border:0;margin:0 0 21px;min-width:0}
+legend{font-weight:650;font-size:.96rem;margin-bottom:9px}
+.choices{display:flex;gap:10px;align-items:stretch}
+.choices button{flex:1;padding:11px 5px;min-height:45px;font-size:.93rem;border-radius:10px;gap:7px;border:1px solid #dadbe8;color:#54586f}
+.choices button[aria-pressed=true]{color:var(--deep);background:var(--wash);border-color:var(--purple);box-shadow:inset 0 0 0 .5px var(--purple)}
+#reviewTabs{margin-top:13px}
 
-    .column-box {
-      border-radius: 10px;
-      padding: 18px;
-      box-sizing: border-box;
-      text-align: left;
-    }
 
-    /* 順番出題カラム（青） */
-    .col-order {
-      background-color: #ebf8ff;
-      border: 2px solid #bee3f8;
-    }
 
-    .col-order .column-header {
-      font-size: 18px;
-      font-weight: bold;
-      color: #2b6cb0;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #90cdf4;
-      text-align: center;
-    }
 
-    /* ランダム出題カラム（紫） */
-    .col-random {
-      background-color: #faf5ff;
-      border: 2px solid #e9d8fd;
-    }
 
-    .col-random .column-header {
-      font-size: 18px;
-      font-weight: bold;
-      color: #6b46c1;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #d6bcfa;
-      text-align: center;
-    }
 
-    /* 大項目グループの見出し */
-    .group-title {
-      font-size: 15px;
-      font-weight: bold;
-      margin: 14px 0 8px 0;
-      padding: 4px 8px;
-      border-radius: 4px;
-      display: inline-block;
-    }
 
-    .col-order .group-title {
-      background-color: #bee3f8;
-      color: #2c5282;
-    }
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);width:max-content;max-width:92%;border-radius:15px;background:#26223e;color:white;box-shadow:0 4px 22px #26223e20;padding:13px 22px;font-weight:650;font-size:.94rem;text-align:center;pointer-events:none;z-index:5}
 
-    .col-random .group-title {
-      background-color: #e9d8fd;
-      color: #553c9a;
-    }
+@media(max-width:1150px){
+ .wrap{width:94%}
+ .nav{gap:15px}
+ .courseTabs{margin:0}
+ .navbtn{font-size:.9rem}
+ nav{gap:7px}
+ .homeGrid{grid-template-columns:minmax(0,1fr) 299px;gap:21px 17px}
+ .topic{padding:14px;gap:12px;min-height:92px}
+ .topic strong{font-size:1rem}
+ .topic>i{width:46px;height:46px;padding:10px}
+ .panel{padding:18px}
+ .ring{width:97px;height:97px}
+ .statsBody{gap:13px}
+ .starts .btn,.starts .btn:first-child{padding-inline:15px}
+ .badgeRow{gap:9px}
+ .badgeRow>i{width:39px;height:39px;padding:9px}
+ .scene{right:0;width:44%}
+}
+@media(max-width:990px){
+ .homeGrid{grid-template-columns:minmax(0,1fr) 273px;gap:18px 13px}
+ .nav{gap:12px}
+ .brandName{font-size:1.14rem}
+ .courseTabs button{padding:0 10px;font-size:.94rem}
+ .logo{width:32px}
+ .navbtn{font-size:.87rem;padding-inline:4px;gap:5px}
+  #guide{padding:8px 12px;font-size:.89rem}
+ .topic{align-items:center;padding:15px 12px;gap:10px}
+ .topic>i{width:40px;height:40px;padding:9px;border-radius:11px}
+ .topic strong,[data-course=kiso] .topic strong{font-size:.92rem}
+ .topic small,.topic small b{font-size:.8rem}
+ .panel{padding:16px}
+ .statsBody{gap:12px}
+ .ring{width:83px;height:83px}
+ .statsNums,.statsNums small{font-size:.82rem}
+ .status .textBtn,.status{font-size:.79rem}
+ .badgeRow{gap:8px}
+ .badgeRow small{font-size:.78rem}
+ .badgeRow>i{width:36px;height:36px}
+ .starts .btn,.starts .btn:first-child{font-size:.88rem;gap:6px;padding:10px 11px}
+ .starts .btn i{width:17px}
+ .scene{width:44%;height:100%}
+ .hero{min-height:211px;padding-inline:3.6%}
+ .sectionHead h2{font-size:1.15rem}
+ #topics{gap:10px}
+}
+@media(max-width:890px){
+ .hideSmall{display:none}
+ .homeGrid{grid-template-columns:minmax(0,1fr) 263px;gap:16px 13px}
+ .statsBody{gap:9px}
+ .panel{padding:15px}
+ .nav{height:68px}
+ .navbtn i{width:17px}
+ .navbtn{font-size:.83rem}
+ .courseTabs{gap:0}
+ .nav,#brand{gap:8px}
+ nav{gap:4px}
+  #guide span{max-width:85px}
+ .scene{height:72%;width:44%;top:3%}
+ .hero{padding:27px 4%}
+ h1#courseName{font-size:1.48rem}
+ .starts{margin-top:27px}
+ #topics{grid-template-columns:1fr}
+ .topic{padding:12px 16px;gap:14px;min-height:80px}
+ .topic>i{width:46px;height:46px;padding:11px}
+ .topic strong,[data-course=kiso] .topic strong{font-size:1rem}
+ .modes button{font-size:.84rem;padding:7px 9px}
+}
+@media(max-width:770px){
+ .wrap{width:93%}
+ .nav{display:grid;height:auto;grid-template-columns:1fr auto;grid-template-areas:"brand login" "tabs nav";gap:2px 4px;padding-top:8px}
+ #brand{grid-area:brand;justify-self:start}
+ .courseTabs{grid-area:tabs;height:46px;gap:12px}
+ .courseTabs button{padding:0 5px}
+ .courseTabs button[aria-pressed=true]::after{left:0;right:0}
+ nav{grid-area:nav;gap:9px}
+  #guide{grid-area:login;justify-self:end;padding:7px 14px;font-size:.85rem;min-height:35px}
+  #guide span{max-width:153px}
+ .navbtn{font-size:.86rem}
+ .hideSmall{display:inline}
+ .homeGrid{display:flex;flex-direction:column;gap:16px}
+ main{padding-top:18px}
+ .scene{width:41%;height:100%;top:0;right:1%}
+ .hero{min-height:191px;padding:25px 4%}
+ .starts{width:auto;margin-top:22px}
+ .starts .btn{flex:none;min-height:45px}
+ h1#courseName{font-size:1.69rem}
+ #stats{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 20px;padding:14px 18px}
+ #stats .heading{display:block}
+ #stats h2{font-size:1rem}
+ #stats .textBtn{font-size:.82rem}
+ #stats .status{grid-column:1/-1;padding-top:9px;justify-content:center;font-size:.815rem}
+ #stats .statsNums{display:flex;justify-content:space-around}
+ #stats .statsNums>div{flex-direction:column;gap:2px;font-size:.89rem}
+ #stats .ring{width:61px;height:61px}
+ #stats .ring strong{font-size:1rem}
+ #stats .ring strong span{font-size:.83rem}
+ #stats .ring>div>span{display:none}
+ .sectionHead{margin:6px 0 12px}
+ #topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topic{padding:12px;gap:10px}
+ .topic>i{width:40px;height:40px;padding:9px}
+ .topic strong,[data-course=kiso] .topic strong{font-size:.94rem}
+ aside{gap:14px}
+ #exerciseStats,#weak{padding:18px}
+ .flashcard{padding:20px 24px 26px}
+}
+@media(max-width:560px){
+ .wrap{width:92%}
+ .nav{grid-template-columns:auto 1fr}
+ .brandName{font-size:1.13rem}
+ .logo{width:31px;height:38px}
+ .hideSmall,#starCount{display:none}
+ nav{gap:9px}
+ .navbtn{font-size:.79rem;padding:8px 1px;gap:4px}
+ .navbtn i{width:16px}
+ #reviewBtn i{margin-right:4px}
+ .courseTabs{height:45px;gap:12px}
+ .courseTabs button{font-size:.89rem;padding:0}
+ .hero{min-height:0;padding:24px 17px 17px;border-radius:17px}
+ .heroLabel{font-size:.81rem}
+ h1#courseName{font-size:clamp(1.12rem,5.1vw,1.47rem);letter-spacing:0;margin-top:4px}
+ .scene{width:43%;height:60%;top:2.5%;right:0}
+ .starts{width:100%;gap:9px;margin-top:23px}
+ .starts .btn,.starts .btn:first-child{font-size:.885rem;padding:10px 6px}
+ .starts .btn{flex:1}
+ .starts .btn:first-child{flex:1.35}
+ .panel{border-radius:15px}
+ .homeGrid{gap:13px}
+ #stats{gap:10px;padding:13px}
+ #stats .statsBody{gap:6px}
+ #stats .statsNums{gap:3px}
+ #stats .statsNums>div{font-size:.78rem}
+ #stats .statsNums small{font-size:.73rem}
+ #stats h2{font-size:.91rem}
+ #stats .textBtn{font-size:.77rem}
+ #stats .ring{width:48px;height:48px}
+ .sectionHead h2{font-size:1.08rem}
+ .modes button{font-size:.81rem;padding:8px}
+ #topics{grid-template-columns:1fr}
+ .topic{min-height:81px;padding:13px 15px;gap:14px}
+ .topic strong,[data-course=kiso] .topic strong{font-size:1rem}
+ .topic>i{width:46px;height:46px;padding:11px}
+ .topic small{margin-top:3px}
+ #toast{bottom:auto;top:10px;padding:10px 14px;font-size:.85rem}
+ .flashcard{padding:12px 16px 19px}
+ #question{font-size:1.14rem;min-height:132px;padding:19px 0;line-height:1.75}
+ #inputNote{font-size:.8rem}
+ #response{font-size:1.07rem;min-height:50px}
+ .tools{margin-bottom:12px}
+ .modeName{font-size:.8rem;padding:6px 10px}
+ #answerSlot{min-height:106px}
+ #answerPanel{padding:13px 10px}
+ #entry{margin-bottom:15px}
+ #skip{margin:7px auto 0;font-size:.86rem}
+ #recordBody,#helpBody,.setupBody{padding:16px 18px 20px}
+ #recordBody .statsBody{gap:16px}
+ .choices{gap:7px}
+ .choices button{font-size:.875rem;gap:5px}
 
-    .cat-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+ dialog .heading h2{font-size:1.09rem}
+ .dialogHead{padding:13px 16px 9px}
+ #recordBody .sub{font-size:.82rem}
+ #incorrect{margin-bottom:8px}
+ .summary .controls{margin-top:8px}
+}
+@media(max-width:424px){
+ .navbtn i{display:none}
+ nav{gap:11px}
+ .navbtn{font-size:.815rem}
+ .courseTabs button{font-size:.87rem}
+}
+@media(max-width:380px){
+ .navbtn{font-size:.76rem}
+ nav{gap:8px}
+ .courseTabs{gap:9px}
+ .courseTabs button{font-size:.82rem}
+ #stats .ring{display:none}
+ .starts .btn,.starts .btn:first-child{font-size:.81rem;padding:9px 4px}
+ .hero{padding-inline:13px}
+ .topic{padding:12px}
+ .sectionHead h2{font-size:1rem}
+}
+@media(max-width:339px){
+ .navbtn{font-size:.72rem}
+ nav{gap:6px}
+ .courseTabs{gap:7px}
+ .courseTabs button{font-size:.78rem}
+ .starts .btn:first-child i{display:none}
+  #guide span{max-width:110px}
+}
+.status{gap:5px;flex-wrap:wrap}
+.ring strong{font-size:1.36rem}
+.ring strong span{font-size:.85rem}
+@media(max-width:990px){.status i{display:none}.ring strong{font-size:1.125rem}}
+@media(max-width:770px){#stats .ring strong{font-size:.86rem}#stats .ring strong span{font-size:.67rem}}
+@media(max-width:560px){#stats .ring strong{font-size:.73rem}#stats .ring strong span{font-size:.56rem}}
+@media(max-width:425px){#stats .ring{display:none}.status .textBtn{margin-left:0}.status{justify-content:space-between!important}}
 
-    /* 小項目ボタン */
-    .category-btn {
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.2s;
-      box-sizing: border-box;
-      line-height: 1.3;
-    }
+#guide{display:inline-flex;align-items:center}
+#onlineNotice{display:flex;align-items:baseline;gap:10px;background:#fff8e9;color:#694510;border:1px solid #efdba9;border-radius:12px;padding:11px 16px;margin:-10px 0 18px;font-size:.94rem;line-height:1.65}
+#onlineNotice i{color:#935f10;align-self:flex-start;margin-top:3px}
+#onlineNotice strong{font-weight:750;margin-right:6px}
+.learning #onlineNotice{display:none}
+@media(max-width:770px){
+ #onlineNotice{margin:-4px 0 12px;padding:9px 12px;gap:8px;font-size:.88rem}
+ #onlineNotice strong{display:block}
+}
+#modeInfo,#rangeInfo{color:var(--muted);line-height:1.75;font-size:.9rem}
+#modeInfo{display:block;margin-top:8px}
+#helpBody{padding:19px 23px 23px}
+.tip{display:flex;gap:12px;margin:3px 0 19px}
+.tip i{width:34px;height:34px;background:var(--wash);color:var(--deep);padding:7px;border-radius:10px}
+.tip strong{font-size:1rem}
+.tip p,.notice{font-size:.92rem;color:#535970;line-height:1.7}
+.tip p{margin-top:5px}
+.notice{padding:13px 15px;background:var(--soft);border-radius:11px;margin:12px 0 17px}
+.status{line-height:1.6}
+.breakdown>div{padding:12px 0}
+.breakdown>div+div{border-top:1px solid var(--line)}
+.breakdown .heading{font-size:.94rem;align-items:baseline}
+.breakdown .heading span{font-size:.86rem;white-space:nowrap;color:var(--muted)}
+.breakdown small{font-size:.85rem;color:var(--muted)}
+.breakdown .meter{background:#eeeff5;border-radius:15px;height:6px;margin:7px 0}
+#recordBody{position:relative}
+@media(max-width:770px){#stats .status{justify-content:center!important}}
+@media(max-height:670px){#instructions{max-height:91dvh}}
+@media(max-width:400px){#helpBody{padding:15px}.tip p{font-size:.88rem}}
 
-    .btn-order-style {
-      background-color: #ffffff;
-      border: 1px solid #90cdf4;
-      color: #2c5282;
-    }
 
-    .btn-order-style:active {
-      background-color: #3182ce;
-      color: white;
-    }
+#brand .brandName{font-size:1.08rem;letter-spacing:0;display:inline-flex;flex-direction:column;white-space:nowrap;align-items:flex-start;line-height:1.28}
+#brand .brandName b{font-size:1.12rem;font-weight:750}
+#brand .brandName>span{font-size:.84rem;letter-spacing:.1em;color:var(--deep);text-indent:-1.1em;font-weight:690}
+#brand .logo{width:40px;height:42px}
+#brand{gap:8px}
+.loginArt h1{line-height:1.28;font-size:2.1rem;letter-spacing:.04em}
+@media(max-width:940px){#brand .brandName b{font-size:1rem}#brand .brandName>span{font-size:.77rem}#brand .logo{width:32px}}
+@media(max-width:480px){#brand .brandName b{font-size:.95rem}#brand .brandName>span{font-size:.73rem}#brand .logo{width:29px}#brand{gap:5px}.loginArt h1{font-size:1.31rem}}
+@media(max-width:369px){#brand .brandName b{font-size:.86rem}#brand .brandName>span{font-size:.67rem}}
 
-    .btn-random-style {
-      background-color: #ffffff;
-      border: 1px solid #d6bcfa;
-      color: #553c9a;
-    }
+/* 科目ごとに表紙の絵、分野、練習カードの色と模様をそろえる。 */
+body:not([data-course]) .hero .kisoScene,
+body[data-course=shori] .hero .kisoScene,
+body[data-course=kiso] .hero .scene:not(.kisoScene){display:none}
+body[data-course=shori]{
+  --course-title:#302464;
+  --course-line:#d9d3fa;
+  --course-paper:linear-gradient(#6d52d914 1px,transparent 1px),linear-gradient(90deg,#6d52d914 1px,transparent 1px);
+  --course-size:18px 18px;
+  --course-shadow:#37218a0b;
+}
+body[data-course=kiso]:not([data-view=entry],[data-view=teacher]){
+  --ink:#19343b;
+  --muted:#52696c;
+  --purple:#007568;
+  --deep:#005d56;
+  --wash:#def5ee;
+  --line:#d6e8e3;
+  --soft:#f3faf7;
+  --shadow:0 2px 4px #135c5006,0 6px 14px #135c5004;
+  --course-title:#0a504d;
+  --course-line:#bce1d7;
+  --course-paper:radial-gradient(circle,#00897524 1.35px,transparent 1.55px);
+  --course-size:15px 15px;
+  --course-shadow:#155b4d0c;
+  background:var(--soft);
+  color:var(--ink);
+}
+body[data-course=kiso] :focus-visible{outline-color:#008273}
+body[data-course=kiso] #brand .logo>rect{fill:#a4ecda;stroke:#058977}
+body[data-course=kiso] #brand .logo g rect{fill:var(--purple)}
 
-    .btn-random-style:active {
-      background-color: #805ad5;
-      color: white;
-    }
+/* どちらの科目を開いてもボタンの位置と固有色は同じ。 */
+body:is([data-course=shori],[data-course=kiso]) .courseTabs #shori{
+  --tab-color:#6041d3;--tab-bg:#f3f0ff;--tab-edge:#ded8fb;--tab-hover:#e9e3ff;
+}
+body:is([data-course=shori],[data-course=kiso]) .courseTabs #kiso{
+  --tab-color:#007568;--tab-bg:#e7f8f2;--tab-edge:#c6e8de;--tab-hover:#d3f2e8;
+}
+body:is([data-course=shori],[data-course=kiso]) .courseTabs button{
+  align-self:center;
+  min-height:41px;
+  border-radius:10px;
+  background:var(--tab-bg);
+  color:var(--tab-color);
+  box-shadow:inset 0 0 0 1px var(--tab-edge);
+}
+body:is([data-course=shori],[data-course=kiso]) .courseTabs button[aria-pressed=true]{
+  background:var(--tab-color);
+  box-shadow:0 2px 5px #1c204112;
+  color:#fff;
+  font-weight:750;
+}
+body:is([data-course=shori],[data-course=kiso]) .courseTabs button[aria-pressed=true]::after{display:none}
+body:is([data-course=shori],[data-course=kiso]) #courseName{color:var(--course-title)}
+body[data-course=shori] .hero{
+  background:radial-gradient(ellipse at 90% 20%,#e6e0ff 0,transparent 54%),linear-gradient(106deg,#f1eeff,#e3deff);
+}
+body[data-course=shori] .hero::before{background-size:23px 23px}
+body[data-course=kiso] .hero{
+  background:radial-gradient(ellipse at 75% 120%,#abead9 1%,transparent 58%),linear-gradient(116deg,#e7fbf2 3%,#ccf4ea 68%,#e0fbef);
+  border-color:#b8e7da;
+}
+body[data-course=kiso] .hero::before{
+  background-image:radial-gradient(circle,#20796c2e 1.5px,transparent 1.7px);
+  background-size:17px 17px;
+  mask-image:linear-gradient(90deg,transparent 17%,#000 75%);
+}
+body[data-course=kiso] .hero::after{
+  content:"";
+  position:absolute;z-index:-2;
+  width:41%;aspect-ratio:1;
+  border-radius:50%;top:50%;right:3%;
+  transform:translateY(-47%);
+  background:#faffed60;
+  box-shadow:0 0 0 12px #ffffff3b;
+  pointer-events:none;
+}
+body[data-course=kiso] .hero .kisoScene{filter:none}
+body[data-course=kiso] #heroCount{color:#08695e}
+body[data-course=kiso] .primary{box-shadow:0 3px 6px #00534621,0 1px 2px #00534612}
+body[data-course=kiso] .secondary{border-color:#b3ddd1;box-shadow:0 1px 3px #1152460b}
+body[data-course=kiso] #starCount{color:#326b62;background:#e4f3ef}
+body[data-course=kiso] .ring{background:conic-gradient(var(--purple) var(--pct),#e5f2ee var(--pct))}
+body[data-course=kiso] .ring>div>span,
+body[data-course=kiso] .modes button[aria-pressed=false],
+body[data-course=kiso] .topic small b{color:var(--muted)}
+body[data-course=kiso] :is(.status,.badgeRow+.badgeRow){border-color:var(--line)}
+body[data-course=kiso] .modes{background:#e4f1ec;border-color:#d5e9e2}
+body[data-course=kiso] .modes button[aria-pressed=true]{box-shadow:0 1px 4px #1d554b26}
+body[data-course=kiso] .parent{
+  display:flex;align-items:center;gap:9px;
+  color:var(--deep);border:0;padding-left:1px;
+  font-size:.97rem;
+}
+body[data-course=kiso] .parent::before{
+  content:"";display:block;flex:none;
+  width:11px;height:11px;transform:rotate(45deg);
+  background:#ffc952;border-radius:3px;box-shadow:inset 0 0 0 1px #e8ac2c;
+}
+body[data-course=kiso] .parent::after{content:"";height:1px;background:#d2e8de;flex:1}
+body[data-course=kiso] .topic>i{border-radius:50%}
+body[data-course=kiso] .topic .meter{background:#e7f4ee}
+body[data-course=kiso] .topic small b::after{border-color:#c6dcd4}
+body[data-course=kiso] .topic :is([data-icon=bulb],[data-icon=target],[data-icon=chart]){
+  --tone:#ac6409;--tint:#fff1c7;
+}
+body[data-course=kiso] .topic :is([data-icon=chat],[data-icon=cpu],[data-icon=network],[data-icon=trend]){
+  --tone:#087b6e;--tint:#d7f7eb;
+}
+body[data-course=kiso] .topic :is([data-icon=scales],[data-icon=database],[data-icon=globe],[data-icon=shield]){
+  --tone:#1d749a;--tint:#ddf2fa;
+}
+body[data-course=kiso] .topic .meter>div{background:#22ad95}
 
-    .count-badge {
-      font-size: 12px;
-      padding: 2px 6px;
-      border-radius: 10px;
-      font-weight: normal;
-      background-color: #edf2f7;
-      color: #4a5568;
-      flex-shrink: 0;
-      margin-left: 6px;
-    }
+/* 練習時の見分け方を、問題文と操作ボタンから離れた場所に置く。 */
+body:is([data-course=shori],[data-course=kiso]) :is(.flashcard,.summary){
+  position:relative;isolation:isolate;
+  border-color:var(--course-line);
+  box-shadow:0 7px 28px var(--course-shadow),0 2px 3px var(--course-shadow);
+}
+body:is([data-course=shori],[data-course=kiso]) :is(.flashcard,.summary)::before{
+  position:absolute;content:"";inset:0;z-index:-1;
+  border-radius:inherit;
+  background-image:var(--course-paper);background-size:var(--course-size);
+  mask-image:radial-gradient(ellipse 230px 115px at 0 0,#000,transparent),radial-gradient(ellipse 195px 110px at 100% 100%,#000,transparent);
+  pointer-events:none;
+}
+body:is([data-course=shori],[data-course=kiso]) #scope{color:var(--course-title)}
+body[data-course=kiso] .number span{color:white;background:var(--purple);border-radius:30px}
+body[data-course=shori] .number span{color:white;background:var(--purple)}
+body[data-course=kiso] .number b{color:#41665e}
+body[data-course=kiso] #response:not(:focus){border-color:#adcec5}
+body[data-course=kiso] #response::placeholder{color:#6a7d7a}
+body[data-course=kiso] #seek::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--purple) var(--fill),#d4e9e2 var(--fill))}
+body[data-course=kiso] #track{background:linear-gradient(to right,var(--purple) var(--fill),#d4e9e2 var(--fill))}
+body[data-course=kiso] #seek::-webkit-slider-thumb{box-shadow:0 1px 5px #0b594d50}
+body[data-course=kiso] #seek::-moz-range-track{background:#d4e9e2}
+body[data-course=kiso] :is(.done,.empty i){color:var(--purple)}
+body[data-course=kiso] .done{background:var(--wash)}
+body[data-course=kiso] dialog::backdrop{background:#102f3166}
+body[data-course=kiso] #toast{background:#153f40}
+@media(hover:hover){
+  body:is([data-course=shori],[data-course=kiso]) .courseTabs button[aria-pressed=false]:hover{background:var(--tab-hover)}
+  body[data-course=kiso] .primary:hover:not(:disabled){box-shadow:0 4px 10px #00534624}
+  body[data-course=kiso] .secondary:hover:not(:disabled){background:#f4fffa;border-color:#6ec9b3}
+  body[data-course=kiso] .topic:hover{box-shadow:0 5px 15px #11594a10;border-color:#8fcdbd}
+}
+@media(max-width:890px){
+  body:is([data-course=shori],[data-course=kiso]) .courseTabs button{
+    min-height:36px;border-radius:8px;clip-path:inset(0 2px round 8px);
+  }
+  body:is([data-course=shori],[data-course=kiso]) .courseTabs button:focus-visible{clip-path:none}
+  body[data-course=kiso] .hero::after{top:37%}
+}
+@media(max-width:770px){
+  body:is([data-course=shori],[data-course=kiso]) .courseTabs button{min-height:34px;clip-path:none}
+  body[data-course=kiso] .hero::after{top:50%}
+}
+@media(max-width:560px){
+  body:is([data-course=shori],[data-course=kiso]) .courseTabs button{min-height:31px;box-shadow:none;letter-spacing:0}
+  body:is([data-course=shori],[data-course=kiso]) .courseTabs button[aria-pressed=true]{
+    background:transparent;color:var(--tab-color);box-shadow:none;
+  }
+  body:is([data-course=shori],[data-course=kiso]) .courseTabs button[aria-pressed=false]{background:transparent;color:#596470}
+  body:is([data-course=shori],[data-course=kiso]) .courseTabs button[aria-pressed=true]::after{
+    display:block;bottom:-6px;left:0;right:0;height:4px;background:var(--tab-color);
+  }
+  body[data-course=kiso] .hero::after{top:30%;width:36%}
+}
 
-    /* === クイズ画面 === */
-    .quiz-header {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      margin-bottom: 12px;
-    }
+#studyTime{
+  display:inline-flex;
+  align-items:center;
+  gap:.35em;
+  color:var(--ink);
+  font-size:.94rem;
+  font-weight:650;
+  line-height:1.5;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+#studyTime svg{width:1.16em;height:1.16em;color:var(--deep)}
+#studyTime .clockIdle{
+  padding:.16em .52em;
+  border-radius:.5em;
+  background:var(--wash);
+  color:var(--deep);
+  font-size:.8em;
+}
+@media(max-width:540px){
+  #studyTime{font-size:.85rem;gap:.25em}
+}
 
-    .btn-back-home {
-      justify-self: start;
-      background-color: #ffffff;
-      color: #2b6cb0;
-      border: 2px solid #3182ce;
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+#exerciseStats.panel{padding-bottom:16px}
+/* 入力欄と採点欄の高さをそろえて、ボタンの位置とページの長さを保つ。 */
+#quiz.writing{--reply-height:9rem}
+#quiz.writing :is(#entry,#answerSlot){
+  margin:0 auto;padding:0;height:var(--reply-height);min-height:0;
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;
+}
+#quiz.writing #answerSlot{grid-template-rows:minmax(0,1fr)}
+#quiz.writing #answerPanel{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:safe center;
+  height:100%;padding:10px 14px;overflow:auto;
+}
+#quiz.writing #judge,#quiz.writing #answer{flex:none;line-height:1.4}
+#quiz.writing #typed{min-height:1.5em;max-height:3em;overflow:auto;line-height:1.5;font-size:.93rem;margin-top:5px}
+#quiz.writing .skipRow{display:flow-root;min-height:calc(30px + 1.45rem)}
+#quiz.writing .controls .btn:active{transform:none}
+#quiz.writing #action{min-width:0}
+@media(max-width:560px){
+  #quiz.writing{--reply-height:8.25rem}
+  #quiz.writing #answerPanel{padding:8px 10px}
+  #quiz.writing #typed{font-size:.85rem}
+  #quiz.writing .skipRow{min-height:calc(25px + 1.35rem)}
+}
+@media(max-width:365px){
+  #quiz.writing #action{gap:6px;padding-inline:6px;font-size:.93rem}
+}
+#exerciseStats .heading{margin-bottom:9px}
+.studyMetrics{display:grid;gap:0;font-variant-numeric:tabular-nums}
+.studyMetrics>div{display:flex;align-items:center;gap:9px;min-width:0;font-size:.88rem;padding:11px 0}
+.studyMetrics>div+div{border-top:1px solid var(--line)}
+.studyMetrics>div:last-child{padding-bottom:5px}
+.studyMetrics>div i{width:18px;height:18px;color:var(--deep)}
+.studyMetrics span{color:var(--muted)}
+.studyMetrics b{margin-left:auto;font-size:.98rem}
+#recordBody .studyMetrics{background:var(--soft);padding:6px 17px 12px;border-radius:13px;margin:14px 0}
+#recordBody .openRewards{margin-top:12px}
+#runTime{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:.93rem;background:var(--soft);padding:12px 18px;border-radius:14px;margin:14px auto 22px;max-width:480px}
+#runTime.perfect{background:var(--wash);color:var(--deep)}
+#runTime strong{font-size:1.13rem;font-variant-numeric:tabular-nums}
+#runTime b{font-weight:700;color:#985118;background:#ffedae;font-size:.8rem;border-radius:6px;padding:3px 8px}
+.quizMeta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#subjectName{font-size:.9rem;font-weight:700;color:var(--deep);white-space:nowrap}
+#backHome{white-space:nowrap}
+#modeName{white-space:nowrap}
+@media(max-width:900px){
+ .studyMetrics>div{font-size:.81rem;gap:5px}
+ .studyMetrics b{font-size:.87rem}
+}
+@media(max-width:770px){
+ .studyMetrics>div{font-size:.9rem;gap:8px}
+ .studyMetrics b{font-size:.97rem}
+}
+@media(max-width:610px){
+ .tools{display:grid;grid-template-columns:auto 1fr;gap:12px 6px}
+ .quizMeta{display:contents}
+ #studyTime{grid-row:1;grid-column:2;justify-self:end}
+ #subjectName{grid-row:2;grid-column:1}
+ #modeName{grid-row:2;grid-column:2;justify-self:end}
+ #quiz .flashcard{padding-top:13px}
+ #runTime{padding:11px 5px;gap:6px;font-size:.85rem}
+ #runTime strong{font-size:.94rem}
+}
+@media(max-width:360px){
+ #modeName{font-size:.73rem;padding-inline:6px}
+ #subjectName{font-size:.82rem}
+ .studyMetrics>div{font-size:.77rem}
+ .studyMetrics b{font-size:.85rem}
+}
 
-    .btn-back-home:active {
-      background-color: #3182ce;
-      color: #ffffff;
-    }
+/* 表紙から開く用語集 */
+.sectionHead{flex-wrap:wrap;gap:10px 14px}
+.sectionHead h2,.modes,#browseTerms{flex:none}
+#browseTerms{color:var(--deep);background:white;border:1px solid var(--course-line);box-shadow:0 2px 3px var(--course-shadow);border-radius:11px;gap:8px;font-size:.93rem;min-height:41px;padding:8px 13px;margin-right:auto}
+#browseTerms i:last-child{width:15px;transform:rotate(-90deg)}
+#browseTerms:hover{border-color:var(--purple);background:var(--wash)}
+#browseTopic{gap:7px;margin:2px 0 5px;min-height:32px}
+.subjects{container:subjectArea / inline-size}
+@container subjectArea (max-width:595px){
+ #browseTerms{order:-1;width:100%;margin:0 0 3px;min-height:46px;justify-content:flex-start;padding-inline:16px}
+ #browseTerms i:last-child{margin-left:auto}
+ .sectionHead{column-gap:4px}
+}
+#library{width:min(1010px,95%);overflow:hidden;--gutter:25px;--columns:minmax(112px,16%) minmax(145px,21%) minmax(0,1fr) 42px}
+#library .dialogBody{height:min(88dvh,900px)}
+#library .dialogHead{padding:17px var(--gutter) 16px}
+#library .heading{justify-content:flex-start;gap:10px}
+#library .heading h2{color:var(--course-title)}
+#library #matches{background:var(--wash);color:var(--deep);border-radius:8px;padding:2px 9px;font-weight:650;white-space:nowrap}
+#library #closeLibrary{margin-left:auto;margin-right:0;flex:none}
+#library .filters{margin:13px 0 0;grid-template-columns:minmax(0,1fr) minmax(288px,36%)}
+#library .filters label{min-width:0}
+#termsList{padding:0;min-height:0;scroll-padding-top:48px;scrollbar-gutter:auto}
+#termsList:focus-visible{outline:2px solid var(--purple);outline-offset:-2px}
+#termsList .termHead,#termsList .term{display:grid;grid-template-columns:var(--columns);gap:18px;padding:14px var(--gutter);align-items:center}
+#termsList .termHead{position:sticky;top:0;z-index:1;padding-block:9px;font-weight:650;color:var(--deep);font-size:.86rem;background:var(--wash);border-bottom:1px solid var(--course-line)}
+.termHead span:last-child,.term .markCell{text-align:center}
+#termsList .term{line-height:1.65;overflow-wrap:anywhere}
+#termsList .term:hover{background:var(--soft)}
+#termsList .term small{font-size:.79rem;line-height:1.45}
+#termsList .term small b{display:block;color:var(--deep);font-size:.82rem;white-space:nowrap;font-variant-numeric:tabular-nums;margin-bottom:3px}
+#termsList .term strong{font-size:1.05rem;color:var(--course-title);margin:0;line-height:1.5}
+#termsList .term .parts span{white-space:normal}
+#termsList .term p{color:var(--ink);line-height:1.75;font-size:.97rem}
+#termsList .term .markCell{line-height:0}
+#termsList .term .iconbtn{margin:0;min-width:38px;min-height:38px}
+#library .dialogFoot{padding:13px var(--gutter)}
+#library .dialogFoot .btn{flex-shrink:0}
+@media(max-width:790px){
+ #library{--gutter:17px}
+ #library .filters{grid-template-columns:minmax(0,1fr) minmax(258px,46%)}
+ #termsList .termHead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+ #termsList .term{grid-template-columns:minmax(0,1fr) 38px;grid-template-areas:"meta mark" "name mark" "description description";gap:4px 8px;padding-block:15px}
+ #termsList .term small{grid-area:meta}
+ #termsList .term small b{display:inline-block;margin:0 6px 0 0}
+ #termsList .term strong{grid-area:name;font-size:1.11rem}
+ #termsList .term p{grid-area:description;font-size:.965rem}
+ #termsList .markCell{grid-area:mark}
+ #termsList{scroll-padding-top:0}
+}
+@media(max-width:610px){
+ #library{--gutter:15px}
+ #library .dialogBody{height:92dvh}
+ #library .dialogHead{padding-block:10px 13px}
+ #library .filters{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:9px}
+ #library .heading{gap:6px}
+ #library .heading h2{font-size:1.03rem;letter-spacing:0}
+ #library #matches{font-size:.8rem;padding-inline:6px}
+ #library .dialogFoot{gap:6px;padding-block:9px 12px;flex-direction:column}
+ #library .dialogFoot small{font-size:.8rem}
+ #library .dialogFoot .btn{width:100%}
+}
+@media(max-height:540px){
+ #library .dialogBody{height:94dvh;overflow:auto}
+ #library .dialogHead{padding-block:5px}
+ #library .filters{margin-block:5px 0}
+ #library .dialogFoot{padding-block:5px}
+ #library .dialogFoot small{display:none}
+ #termsList{min-height:116px}
+}
+/* 復習リストでは、出題チェックと復習の印を別の列にする。 */
+#library[data-review]{--columns:38px minmax(105px,15%) minmax(125px,20%) minmax(0,1fr) 42px}
+#library[data-review] .termHead span:first-child{text-align:center}
+#reviewAll,.selectCell label{display:flex;align-items:center;justify-content:center;min-height:40px;cursor:pointer}
+#reviewAll{gap:9px;font-size:.93rem;font-weight:650;white-space:nowrap}
+#library input[type=checkbox]{appearance:auto;width:19px;height:19px;flex:none;padding:0;margin:0;cursor:pointer;accent-color:var(--purple)}
+#library[data-review] .term:has(.selectCell input:checked){background:color-mix(in srgb,var(--wash) 46%,white)}
+#library[data-review] .term:hover{background:var(--wash)}
+#library[data-review] .dialogFoot{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px}
+#library[data-review] .dialogFoot .btn{padding-inline:14px;font-size:.93rem}
+#library[data-review] #libraryNote{border-left:1px solid var(--line);padding-left:14px}
+#library[data-review] #reviewShuffle{min-width:246px;gap:8px}
+#reviewShuffle:disabled{opacity:1;color:#666d80;background:#e9ebf1;box-shadow:none;border-color:transparent}
+@media(max-width:905px){
+ #library[data-review] .dialogFoot{grid-template-columns:auto 1fr auto;gap:8px 14px}
+ #library[data-review] #libraryNote{display:none}
+ #library[data-review] #libraryStart{justify-self:end}
+}
+@media(max-width:790px){
+ #library[data-review] #termsList .term{grid-template-columns:32px minmax(0,1fr) 38px;grid-template-areas:"select meta mark" "select name mark" "description description description"}
+ .selectCell{grid-area:select}
+}
+@media(max-width:645px){
+ #library[data-review] .dialogFoot{grid-template-columns:auto 1fr;gap:7px 9px}
+ #library[data-review] #reviewShuffle{grid-column:1/-1;min-width:0;width:100%;font-size:.91rem}
+ #library[data-review] #libraryStart{min-height:38px;width:auto;font-size:.83rem;padding:6px 10px}
+ #reviewAll{font-size:.85rem;gap:6px}
+}
+@media(max-height:540px) and (min-width:570px){
+ #library[data-review] .dialogFoot{grid-template-columns:auto 1fr auto;gap:6px}
+ #library[data-review] #reviewShuffle{grid-column:auto;min-width:0}
+ #library[data-review] .dialogFoot .btn{font-size:.83rem;padding:7px 10px;min-height:38px}
+}
 
-    #modeTitle {
-      justify-self: center;
-      font-size: 18px;
-      font-weight: bold;
-      color: #2b6cb0;
-      text-align: center;
-    }
-
-    #progress {
-      justify-self: end;
-      font-size: 15px;
-      font-weight: bold;
-      color: #718096;
-    }
-
-    /* 位置移動スライダー */
-    .slider-area {
-      background-color: #ebf8ff;
-      border: 1px solid #bee3f8;
-      border-radius: 8px;
-      padding: 10px 18px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .slider-label {
-      font-size: 14px;
-      font-weight: bold;
-      color: #2b6cb0;
-      white-space: nowrap;
-    }
-
-    .slider-input {
-      flex-grow: 1;
-      height: 10px;
-      accent-color: #3182ce;
-      cursor: pointer;
-    }
-
-    /* カード構造 */
-    .card {
-      background-color: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 24px 28px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      text-align: center;
-      height: 440px;
-      display: flex;
-      flex-direction: column;
-      box-sizing: border-box;
-    }
-
-    .question-section {
-      height: 170px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      border-bottom: 2px dashed #edf2f7;
-      padding-bottom: 10px;
-      box-sizing: border-box;
-    }
-
-    .question-label {
-      font-size: 15px;
-      font-weight: bold;
-      color: #a0aec0;
-      margin-bottom: 10px;
-      letter-spacing: 1.5px;
-      flex-shrink: 0;
-      width: 100%;
-      text-align: center;
-    }
-
-    .question-text {
-      font-size: 22px;
-      font-weight: bold;
-      line-height: 1.5;
-      overflow-y: auto;
-      max-height: 120px;
-      width: 100%;
-      word-break: break-word;
-      padding: 0 10px;
-      box-sizing: border-box;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: auto 0;
-    }
-
-    .answer-section {
-      height: 130px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 10px;
-      box-sizing: border-box;
-    }
-
-    .answer-text {
-      font-size: 21px;
-      color: #2b6cb0;
-      font-weight: bold;
-      line-height: 1.5;
-      overflow-y: auto;
-      max-height: 95px;
-      width: 100%;
-      word-break: break-word;
-      padding: 0 10px;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: auto 0;
-    }
-
-    .invisible {
-      visibility: hidden;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .btn-container {
-      margin-top: auto;
-      height: 56px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .action-btn {
-      padding: 14px 40px;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      background-color: #3182ce;
-      color: white;
-      transition: background-color 0.2s;
-      min-width: 240px;
-      box-shadow: 0 3px 6px rgba(49, 130, 206, 0.3);
-    }
-
-    .action-btn:active {
-      background-color: #2b6cb0;
-      transform: scale(0.98);
-    }
-  </style>
+#reviewBtn i,.saved [data-icon=bookmark]{color:var(--purple)}#reviewBtn svg{fill:none}.saved [data-icon=bookmark] svg{fill:var(--purple)}</style>
 </head>
 <body>
-
-  <!-- ================= 表紙（メニュー画面） ================= -->
-  <div id="coverArea" class="cover-container">
-    <h1 class="cover-title">情報基礎単語帳</h1>
-    <div class="cover-subtitle">学習したい項目と出題モードを選択してください</div>
-
-    <button id="btnAllRandom" class="btn-all-start">
-      🎲 用語全出題［ランダム］ <span id="totalBadge" style="font-size:16px; font-weight:normal;">(0問)</span>
-    </button>
-
-    <div class="section-label">📚 分野別に出題</div>
-    <div class="split-container">
-      
-      <!-- 左側：順番に出題 -->
-      <div class="column-box col-order">
-        <div class="column-header">📋 順番に出題</div>
-        <div id="orderCategoryStack"></div>
-      </div>
-
-      <!-- 右側：ランダムに出題 -->
-      <div class="column-box col-random">
-        <div class="column-header">🎲 ランダムに出題</div>
-        <div id="randomCategoryStack"></div>
-      </div>
-
+<header class="mast">
+  <div class="wrap nav">
+    <button id="brand" aria-label="表紙に戻る"><svg class="logo" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect x="3" y="8" width="25" height="32" rx="5" transform="rotate(-12 15 24)" fill="#d5cfff" stroke="#7255e7" stroke-width="2.2"/>
+        <g transform="rotate(10 27 22)"><rect x="13" y="4" width="28" height="35" rx="6" fill="#6648e4" stroke="#fff" stroke-width="2"/>
+        <path d="m21 21 4 4 8-9" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </svg><span class="brandName" aria-label="情報処理検定　単語帳サイト"><b>情報処理検定</b><span>　単語帳サイト</span></span></button>
+    <div class="courseTabs" role="group" aria-label="科目">
+      <button id="shori" aria-pressed="true">情報処理</button>
+      <button id="kiso" aria-pressed="false">情報基礎</button>
     </div>
+    <nav aria-label="学習メニュー">
+      <button id="listBtn" class="navbtn"><i data-icon="book"></i>用語一覧</button>
+      <button id="reviewBtn" class="navbtn"><i data-icon="bookmark"></i>復習<span class="hideSmall">リスト</span><b id="starCount">0</b></button>
+      <button id="recordBtn" class="navbtn"><i data-icon="trend"></i>練習結果</button>
+    </nav>
+    <button id="guide" class="btn secondary"><i data-icon="guide"></i>使い方</button>
   </div>
-
-  <!-- ================= 単語帳クイズ画面 ================= -->
-  <div id="quizArea" class="hidden">
-    <div class="quiz-header">
-      <button id="btnBackHome" class="btn-back-home">🏠 表紙に戻る</button>
-      <div id="modeTitle">用語全出題［ランダム］</div>
-      <div id="progress">進捗: 0 / 0</div>
-    </div>
-
-    <!-- 位置移動スライダー（順番モード時に表示） -->
-    <div id="sliderArea" class="slider-area hidden">
-      <span class="slider-label">📍 位置を移動:</span>
-      <input type="range" id="seekSlider" class="slider-input" min="1" max="100" value="1">
-    </div>
-
-    <div class="card">
-      <div class="question-section">
-        <div class="question-label">【問題】</div>
-        <div id="question" class="question-text">ここに問題が表示されます</div>
+</header>
+<main class="wrap">
+  <noscript>練習を始めるには、ブラウザでJavaScriptを有効にしてください。</noscript>
+  <div id="onlineNotice" role="note"><i data-icon="info"></i><p><strong>学習記録は保存されません。</strong>ページを再読み込みしたり開き直したりすると、練習結果と復習リストが消え、最初からになります。</p></div>
+  <section id="home" class="homeGrid" aria-label="表紙">
+    <div class="hero">
+      <div class="intro">
+        <div class="heroLabel" id="heroCount"></div>
+        <h1 id="courseName"></h1>
       </div>
+      <div class="starts">
+        <button class="btn primary" id="quick"><i data-icon="shuffle"></i>10問チャレンジ</button>
+        <button class="btn secondary" id="all"><i data-icon="stack"></i>全問練習</button>
+      </div>
+      <svg xmlns="http://www.w3.org/2000/svg" class="scene" aria-hidden="true" viewBox="0 0 450 238" fill="none">
+  <defs>
+    <linearGradient id="screen" x2=".82" y2="1">
+      <stop stop-color="#eeeaff"/><stop offset="1" stop-color="#cec3ff"/>
+    </linearGradient>
+    <linearGradient id="case" x2=".6" y2="1">
+      <stop stop-color="#b9aaff"/><stop offset="1" stop-color="#8b74fa"/>
+    </linearGradient>
+    <path id="shine" d="M0-12C1-4 3-2 10 0 3 1 1 4 0 12-1 4-3 2-10 0-3-2-1-4 0-12Z"/>
+    <path id="key" d="M1 0h9q2 0 2 2v4H0V1Z"/>
+    <g id="keys">
+      <use href="#key"/><use href="#key" x="16"/><use href="#key" x="32"/><use href="#key" x="48"/>
+      <use href="#key" x="64"/><use href="#key" x="80"/><use href="#key" x="96"/><use href="#key" x="112"/>
+    </g>
+  </defs>
+  <ellipse cx="219" cy="203" rx="172" ry="13" fill="#d8d1f9"/>
+  <g stroke="#302755" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(39 62) rotate(-11 38 32)">
+      <path fill="#ae9cfb" d="M21 3H63Q78 3 78 19V40Q78 54 65 55L65 69 48 55H21Q5 55 5 40V18Q5 3 21 3Z"/>
+      <path fill="white" d="M16 0H58Q73 0 73 16V37Q73 51 58 51L59 64 43 51H16Q0 51 0 36V15Q0 0 16 0Z"/>
+      <path stroke="#7552e4" stroke-width="6" d="M27 19C27 9 46 8 46 19 46 25 36 25 36 30"/>
+      <circle fill="#7552e4" stroke="none" cx="36" cy="39.5" r="3.4"/>
+    </g>
+    <g transform="translate(3 3) rotate(-4 218 131)">
+      <path fill="#6950c6" d="M152 152 172 43Q174 32 185 32H334Q348 32 345 48L325 156 262 194 90 194Z"/>
+      <path fill="url(#case)" d="M147 151 166 43Q168 32 179 32H327Q341 32 338 47L319 153Z"/>
+      <g transform="matrix(1 0 -.178 1 178 44)">
+        <rect width="148" height="96" rx="6" fill="url(#screen)"/>
+        <path fill="#fff" opacity=".52" stroke="none" d="M2 37 37 2H56L2 56ZM2 66 66 2H73L2 73Z"/>
+        <path fill="white" opacity=".32" stroke="none" d="M96 94 146 44V61L113 94ZM123 94 146 71V78L130 94Z"/>
+        <g fill="#302755" stroke="none">
+          <rect x="48" y="35" width="9" height="16" rx="4.5"/><rect x="95" y="35" width="9" height="16" rx="4.5"/>
+        </g>
+        <path d="M66 55Q76 70 86 55" stroke-width="4.6"/>
+        <g fill="#ff99ae" stroke="none"><ellipse cx="42" cy="55" rx="8" ry="4.3"/><ellipse cx="109" cy="55" rx="8" ry="4.3"/></g>
+      </g>
+      <circle cx="252" cy="38" r="2" fill="#352c56" stroke="none"/>
+      <path fill="#9b89ef" d="M75 185H259L323 151 323 162Q323 165 318 167L264 199Q259 202 250 202H84Q74 202 74 193Z"/>
+      <path fill="#f7f5ff" d="M144 149H322Q327 150 322 153L263 189Q260 191 253 191H80Q69 191 78 185L134 152Q138 149 144 149Z"/>
+      <g transform="matrix(1.13 0 -1 .62 150 154)" stroke-width="2.1" fill="#b6a7f9">
+        <use href="#keys"/><use href="#keys" x="-1" y="10"/><use href="#keys" y="20"/>
+        <path d="M0 30H12V36H0ZM16 30H30V36H16ZM34 30H91V36H34ZM95 30H108V36H95ZM112 30H124V36H112Z"/>
+      </g>
+      <path fill="#dcd4ff" stroke-width="2" d="M154 180H198L187 187H143Z"/>
+      <path d="M282 181 293 175M302 170 306 168" stroke-width="2.7"/>
+    </g>
+    <g transform="rotate(30 366 138)">
+      <path fill="#ffbe55" d="M354 81H379V183L366.5 208 354 183Z"/>
+      <path fill="#ff909c" d="M354 88V77Q354 69 362 69H371Q379 69 379 77V88Z"/>
+      <path fill="#ffe180" stroke="none" d="M356 99H365V180H356Z"/>
+      <path d="M366.5 98V180" stroke-width="2.3"/>
+      <path fill="white" d="M354 87H379V99H354Z"/>
+      <path fill="#ffedcf" d="M354 182 360 178 366.5 182 373 178 379 182 366.5 209Z"/>
+      <path fill="#302755" d="M363 201 366.5 209 370 201Z"/>
+      <path d="M361 76V80" stroke="white" stroke-width="3"/>
+    </g>
+    <g stroke-width="2.6" fill="#ffe077">
+      <use href="#shine" transform="translate(132 31) scale(1.05)"/>
+      <use href="#shine" transform="translate(53 156) scale(.9)"/>
+      <use href="#shine" transform="translate(373 41) scale(1.15)"/>
+      <use href="#shine" transform="translate(399 164) scale(.8)"/>
+    </g>
+    <g stroke="#6655ae" stroke-width="3.5">
+      <path d="m102 153 12 3m-5-24 10 8M348 60l9-6m-6 21h8"/>
+    </g>
+    <circle cx="84" cy="37" r="3.4" fill="#b6a4ff" stroke-width="2"/>
+    <circle cx="415" cy="123" r="3.5" fill="white" stroke-width="2"/>
+  </g>
+</svg>
 
-      <div class="answer-section">
-        <div id="answerArea" class="answer-text invisible">
-          <div class="question-label" style="color:#2b6cb0; margin-bottom: 4px;">【答え】</div>
-          <span id="answer">ここに答えが表示されます</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="scene kisoScene" aria-hidden="true" viewBox="0 0 450 238" fill="none">
+  <defs>
+    <linearGradient id="kisoPageL" x2="1" y2=".1">
+      <stop stop-color="#fffdf4"/><stop offset=".69" stop-color="#fff"/><stop offset="1" stop-color="#c9eddf"/>
+    </linearGradient>
+    <linearGradient id="kisoPageR" x2=".99" y2=".23">
+      <stop stop-color="#c9edde"/><stop offset=".32" stop-color="#fff"/><stop offset="1" stop-color="#fffbea"/>
+    </linearGradient>
+    <radialGradient id="kisoGlass" cx=".32" cy=".26" r=".83">
+      <stop stop-color="#fff5a4"/><stop offset=".68" stop-color="#ffda62"/><stop offset="1" stop-color="#ffae37"/>
+    </radialGradient>
+    <linearGradient id="kisoCard" x2="0" y2="1">
+      <stop stop-color="#c4ffeb"/><stop offset="1" stop-color="#69dcc6"/>
+    </linearGradient>
+    <path id="kisoGleam" d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z"/>
+  </defs>
+  <ellipse cx="230" cy="208" rx="166" ry="12" fill="#7acbb9" opacity=".44"/>
+  <g stroke="#173f46" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#468e87" stroke-width="2.8" stroke-dasharray="2 8">
+      <path d="M84 124Q57 99 82 67T154 61"/>
+      <path d="M286 79Q314 43 355 63T370 128"/>
+    </g>
+    <g transform="translate(53 46) rotate(-14 34 27)">
+      <rect x="6" y="6" width="69" height="57" rx="11" fill="#44b49f"/>
+      <rect width="69" height="57" rx="11" fill="white"/>
+      <path d="M0 15V11Q0 0 11 0H58Q69 0 69 11V15Z" fill="#67dfc6"/>
+      <path d="M10 8h.5M18 8h.5" stroke-width="4"/>
+      <g stroke="#127a76" stroke-width="2.5">
+        <circle fill="#c6f7e7" cx="34.5" cy="35.8" r="15"/>
+        <ellipse cx="34.5" cy="35.8" rx="6.8" ry="15"/>
+        <path d="M20 35.8H49"/>
+      </g>
+    </g>
+    <g transform="translate(334 44) rotate(13 26 30)">
+      <path fill="#4fc8b9" d="M0 10V53A27 11 0 1 0 54 53V10Z"/>
+      <path fill="url(#kisoCard)" d="M0 10V39A27 11 0 1 0 54 39V10Z"/>
+      <path d="M0 24A27 11 0 1 0 54 24" stroke-width="3"/>
+      <ellipse cx="27" cy="10" rx="27" ry="11" fill="#e3fff2"/>
+      <ellipse cx="26" cy="10" rx="14" ry="4.5" fill="#9ee9d7" stroke="none"/>
+      <path d="M11 26v1m0 14v1m0 13v1" stroke="#fff" stroke-width="4"/>
+    </g>
+    <g transform="rotate(-2.5 225 169)">
+      <path fill="#118b83" d="M99 122Q101 117 108 116Q173 106 225 140Q277 106 342 116Q348 117 351 122L376 185Q379 192 372 197Q369 200 360 200Q283 197 242 215Q239 220 225 220Q211 220 208 215Q167 197 90 200Q78 200 74 193Q72 189 75 183Z"/>
+      <path fill="#6bdec3" d="M105 115Q172 101 225 134Q278 101 345 115L373 182Q378 192 366 192Q287 189 239 208Q225 215 211 208Q163 189 84 192Q72 192 77 182Z"/>
+      <path fill="#c6e8df" d="M88 172V185Q170 179 210 203Q225 211 240 203Q280 179 362 185V172L225 145Z"/>
+      <path fill="url(#kisoPageL)" d="M225 137Q188 96 116 104Q111 105 109 111L88 174Q171 166 225 202Z"/>
+      <path fill="url(#kisoPageR)" d="M225 137Q262 96 334 104Q339 105 341 111L362 174Q279 166 225 202Z"/>
+      <path d="M225 141V197" stroke="#447674" stroke-width="2.4"/>
+      <path d="M128 121Q148 118 163 122" stroke="#24a894" stroke-width="7"/>
+      <path d="M124 135Q162 130 194 146M119 146Q160 141 195 158M115 157Q154 152 170 159" stroke="#7eb9b0" stroke-width="3.7"/>
+      <path d="M284 121Q299 118 324 121M284 131Q307 128 328 131" stroke="#7eb9b0" stroke-width="3.7"/>
+      <g stroke-width="2.5">
+        <path fill="#78dfc1" d="M248 162L247 151L257 147L259 158Z"/>
+        <path fill="#ffd568" d="M267 155L264 135L275 132L278 152Z"/>
+        <path fill="#47bdaf" d="M286 150L284 139L295 138L297 149Z"/>
+        <path d="M245 171Q266 160 301 156"/>
+      </g>
+      <path d="M310 155L319 214L331 202L345 210L334 153Q318 152 310 155Z" fill="#ffbf47"/>
+      <path d="M315 159L321 195" stroke="#fff2ac" stroke-width="3"/>
+    </g>
+    <g transform="rotate(-8 223 78)">
+      <g stroke="#d98a19" stroke-width="4.6">
+        <path d="M156 67L143 69M164 41L151 35M185 20L178 10M278 54L292 51M265 32L274 23"/>
+      </g>
+      <path fill="#306c72" d="M208 114H237V125Q235 136 223 136Q211 136 208 125Z"/>
+      <path fill="url(#kisoGlass)" d="M204 112C203 94 176 90 176 58A46 46 0 0 1 268 58C268 89 242 94 241 112Z"/>
+      <path d="M188 49Q191 35 205 29M216 25H218" stroke="#fff" stroke-width="6"/>
+      <path d="M218 109L213 93M227 109L232 93" stroke-width="2.8"/>
+      <rect x="202" y="107" width="41" height="11" rx="5.5" fill="#aef1dc"/>
+      <rect x="204" y="117" width="37" height="10" rx="5" fill="#59c5b0"/>
+      <g fill="#173f46" stroke="none">
+        <rect x="199" y="53" width="7.5" height="13" rx="3.75"/>
+        <rect x="238" y="53" width="7.5" height="13" rx="3.75"/>
+        <ellipse cx="197" cy="71" rx="7" ry="4" fill="#ff9281"/>
+        <ellipse cx="247" cy="71" rx="7" ry="4" fill="#ff9281"/>
+      </g>
+      <path d="M214 70Q222 81 231 70" stroke-width="4"/>
+    </g>
+    <g stroke-width="2.6" fill="#ffdc62">
+      <use href="#kisoGleam" transform="translate(111 23) scale(.83)"/>
+      <use href="#kisoGleam" transform="translate(57 147) scale(1.18)"/>
+      <use href="#kisoGleam" transform="translate(313 30)"/>
+      <use href="#kisoGleam" transform="translate(397 137) scale(1.12)"/>
+    </g>
+    <g fill="#67dac5" stroke-width="2.3">
+      <circle cx="147" cy="85" r="4"/><circle cx="391" cy="36" r="4"/>
+      <circle cx="401" cy="178" r="3.7" fill="white"/><circle cx="34" cy="104" r="3.2" fill="white"/>
+    </g>
+  </g>
+</svg>
+
+    </div>
+    <section id="stats" class="panel"></section>
+    <div class="subjects">
+      <div id="recent" hidden>
+        <i data-icon="history"></i><div><small>練習の続き</small><strong id="recentScope"></strong><span id="recentInfo"></span></div>
+        <button id="resume" class="btn secondary">再開する</button>
+        <button id="closeRecent" class="iconbtn" aria-label="再開ボタンを非表示にする"><i data-icon="close"></i></button>
+      </div>
+      <div class="sectionHead">
+        <h2 id="topicsHeading">分野別に練習</h2>
+        <button id="browseTerms" aria-haspopup="dialog" aria-controls="library"><i data-icon="book"></i>用語と説明の一覧<i data-icon="chevron"></i></button>
+        <div class="modes" role="group" aria-label="解答形式">
+          <button id="writeMode" aria-pressed="true"><i data-icon="pen"></i>記述式</button>
+          <button id="cardMode" aria-pressed="false"><i data-icon="stack"></i>単語カード</button>
         </div>
       </div>
-
-      <div class="btn-container">
-        <button id="showAnswerBtn" class="action-btn">答えを見る</button>
-        <button id="nextBtn" class="action-btn" style="display: none;">次の問題へ</button>
+      <div id="topics" aria-labelledby="topicsHeading"></div>
+    </div>
+    <aside>
+      <section id="exerciseStats" class="panel"></section>
+      <section id="weak" class="panel"></section>
+    </aside>
+  </section>
+  <section id="quiz" class="study" hidden aria-label="練習">
+    <div class="tools">
+      <button id="backHome" class="quiet"><i data-icon="home"></i>表紙に戻る</button>
+      <div class="quizMeta"><span id="subjectName"></span><span id="modeName" class="modeName"></span><span id="studyTime"></span></div>
+    </div>
+    <div class="heading"><h2 id="scope"></h2><div id="progress"></div></div>
+    <div class="seekbar">
+      <input type="range" min="1" id="seek" value="1" aria-label="問題の位置を移動" title="問題の位置を移動">
+      <div id="track" hidden></div>
+    </div>
+    <article class="flashcard">
+      <div class="cardtop">
+        <div class="number"><span>問題</span><b id="serial"></b></div>
+        <button class="quiet" id="mark" aria-pressed="false"><i data-icon="bookmark"></i><span>復習に追加</span></button>
+      </div>
+      <p id="question" tabindex="-1"></p>
+      <div id="entry">
+        <input id="response" type="text" autocomplete="off" spellcheck="false" maxlength="100" placeholder="用語を入力" aria-label="用語を入力" enterkeyhint="done" autocapitalize="off">
+        <p id="inputNote" aria-live="polite">全角・半角、英字の大文字・小文字は区別しません。</p>
+      </div>
+      <div id="answerSlot" hidden>
+        <div id="answerPanel" role="status" hidden>
+          <div id="judge"></div>
+          <strong id="answer"></strong>
+          <p id="typed"></p>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="prev" class="btn secondary">前の問題</button>
+        <button id="action" class="btn primary">答え合わせ</button>
+      </div>
+      <div class="skipRow"><button class="quiet" id="skip">わからない・答えを見る</button></div>
+    </article>
+    <p class="hint" id="keysHint"></p>
+  </section>
+  <section id="finish" class="study" hidden aria-label="練習結果">
+    <div class="summary">
+      <div class="done"><i data-icon="check"></i></div>
+      <p id="finishScope"></p><h2 id="endTitle" tabindex="-1">おつかれさまでした！</h2>
+      <p id="endInfo"></p><div id="runTime"></div><div id="runNotes" hidden></div><div id="incorrect"></div>
+      <div class="controls">
+        <button id="redo" class="btn primary">間違えた問題を復習</button>
+        <button id="repeat" class="btn secondary"><i data-icon="again"></i>もう一度練習</button>
+        <button id="finishHome" class="btn secondary">表紙に戻る</button>
       </div>
     </div>
+  </section>
+</main>
+<dialog id="setup" aria-labelledby="setupTitle">
+  <div class="dialogHead">
+    <div class="heading"><h2 id="setupTitle"></h2><button class="iconbtn exit" aria-label="閉じる"><i data-icon="close"></i></button></div>
+    <p id="rangeInfo"></p>
+    <button id="browseTopic" class="textBtn" aria-haspopup="dialog" aria-controls="library" hidden><i data-icon="book"></i>この分野の用語と説明を見る</button>
   </div>
+  <div class="setupBody">
+    <fieldset><legend>解答形式</legend>
+      <div class="choices"><button id="typeIn"><i data-icon="pen"></i>記述式</button><button id="flash"><i data-icon="stack"></i>単語カード</button></div>
+      <small id="modeInfo"></small>
+    </fieldset>
+    <fieldset id="sequence"><legend>出題順</legend>
+      <div class="choices"><button id="ordered"><i data-icon="order"></i>番号順</button><button id="shuffled"><i data-icon="shuffle"></i>ランダム</button></div>
+    </fieldset>
+    <fieldset id="vol"><legend>問題数</legend><div class="choices" id="counts"></div></fieldset>
+    <button id="begin" class="btn primary wide">練習を始める</button>
+  </div>
+</dialog>
+<dialog id="library" aria-labelledby="libTitle">
+  <div class="dialogBody">
+    <div class="dialogHead">
+      <div class="heading"><h2 id="libTitle">用語と説明の一覧</h2><p id="matches" role="status"></p><button id="closeLibrary" class="iconbtn exit" aria-label="閉じる"><i data-icon="close"></i></button></div>
+      <div id="reviewTabs" class="choices"><button id="savedTab">追加した用語</button><button id="missedTab">間違えた用語</button></div>
+      <div class="filters">
+        <label><i data-icon="search"></i><input type="search" id="find" placeholder="用語・説明・番号で検索" aria-label="用語・説明・番号で検索" autocomplete="off"></label>
+        <label><select id="category" aria-label="分野で絞り込む"></select><i data-icon="chevron"></i></label>
+      </div>
+    </div>
+    <div id="termsList" tabindex="0" role="table" aria-labelledby="libTitle"></div>
+    <div class="dialogFoot">
+      <label id="reviewAll" hidden><input type="checkbox" id="checkVisible">すべて選択</label>
+      <small id="libraryNote"></small>
+      <button id="libraryStart" class="btn primary"></button>
+      <button id="reviewShuffle" class="btn primary" type="button" hidden disabled><i data-icon="shuffle"></i><span id="reviewLabel" aria-live="polite"></span></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="record" aria-labelledby="recTitle">
+  <div class="dialogHead">
+    <div class="heading"><h2 id="recTitle">練習結果</h2><button class="iconbtn exit" aria-label="閉じる"><i data-icon="close"></i></button></div>
+  </div>
+  <div id="recordBody"></div>
+</dialog>
+<dialog id="instructions" aria-labelledby="guideTitle">
+  <div class="dialogHead">
+    <div class="heading"><h2 id="guideTitle">単語帳の使い方</h2><button class="iconbtn exit" aria-label="閉じる"><i data-icon="close"></i></button></div>
+  </div>
+  <div id="helpBody">
+    <div class="tip"><i data-icon="book"></i><div><strong>用語と説明を読む</strong><p>表紙の「用語と説明の一覧」で、答えを入力せずに全用語を読めます。分野を選ぶか、用語や説明の一部、番号で検索できます。</p></div></div>
+    <div class="tip"><i data-icon="shuffle"></i><div><strong>問題を選ぶ</strong><p>「10問チャレンジ」は全分野からランダムに出題します。「全問練習」や分野名からは、問題数や出題順を選べます。</p></div></div>
+    <div class="tip"><i data-icon="pen"></i><div><strong>記述式で答える</strong><p>用語を入力して「答え合わせ」を押します。全角・半角や英字の大小は区別しません。「わからない」は不正解に含まれます。</p></div></div>
+    <div class="tip"><i data-icon="stack"></i><div><strong>単語カードで覚える</strong><p>用語を思い出してから「答えを見る」を押します。カードの練習は正答率に影響しません。</p></div></div>
+    <div class="tip"><i data-icon="bookmark"></i><div><strong>苦手な用語を復習する</strong><p>「復習に追加」や一覧のしおりを押した用語は「復習リスト」で確認できます。記述式で間違えた用語も、次に正解するまで表示します。</p></div></div>
+    <div class="tip"><i data-icon="shuffle"></i><div><strong>チェックした用語だけを練習する</strong><p>「復習リスト」で左のチェック欄を使い、「ランダム出題」を押します。表示中のチェックした語だけを、表紙で選んだ形式で1回ずつ出題します。チェックを外しても、右のしおりは残ります。</p></div></div>
+    <div class="tip"><i data-icon="history"></i><div><strong>練習タイムを見る</strong><p>問題を開くと計測が始まります。記述式で全問正解したときは、最後の答えを入力して採点するまでのタイムを表示します。</p></div></div>
+    <p class="notice">このページを再読み込みしたり閉じたりすると、2科目の練習結果と復習リストが消えます。</p>
+    <button id="closeGuide" class="btn primary wide">閉じる</button>
+  </div>
+</dialog>
 
-  <script>
-    // 階層化されたカテゴリ構造
-    const HIERARCHY = [
-      {
-        main: "企業活動と情報処理",
-        subs: [
-          "【情報処理の重要性】",
-          "【コミュニケーションと情報デザイン】",
-          "【情報モラル】"
-        ]
-      },
-      {
-        main: "ネットワーク",
-        subs: [
-          "【コンピュータシステムの概要①】",
-          "【コンピュータシステムの概要②】",
-          "【情報通信ネットワークの仕組みと構成】",
-          "【情報通信ネットワークの活用】",
-          "【情報セキュリティの確保と法規】"
-        ]
-      },
-      {
-        main: "ビジネスと統計",
-        subs: [
-          "【ビジネスと統計】",
-          "【表・グラフの作成と情報の分析】",
-          "【問題の発見と解決の方法】"
-        ]
-      }
-    ];
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="data">{"shori":{"items":[[1,"著作物を公開するかどうか，どのように公開するかを決めることができる権利。","公表権"],[2,"著作物の作成者として氏名やペンネームを表示するかしないかを決めることができる権利。","氏名表示権"],[3,"著作物の標題や内容を著作者に無断で変更されることを防ぐ権利。","同一性保持権"],[4,"著作物である台本の内容を，直接公衆へ演劇などで披露することができる権利。","上演権"],[5,"著作物の原本や複製物を他の人へ渡すことができる権利。","譲渡権"],[6,"著作物の複製物を他の人へ貸し出すことができる権利。","貸与権"],[7,"著作物の原本から写しを作成することができる権利。","複製権"],[8,"著作物を公衆へ伝えるにあたって重要な役割を担っている者へ与えられる権利。","著作隣接権"],[9,"レコード製作者，実演家，有線放送事業者，放送事業者の四つを指し，著作隣接権が与えられる者。","著作隣接権者"],[10,"知的創造活動によって生み出されたものを保護する権利のうち，特許権，実用新案権，意匠権，商標権を総称したもの。","産業財産権"],[11,"自然法則を利用した技術的思想の創作のうち，高度なもの（発明）を一定期間独占的に利用できる権利。","特許権"],[12,"物品の形状，構造または組み合わせに係る考案（アイデア）を一定期間独占的に利用できる権利。","実用新案権"],[13,"物品の形状，模様，色彩の組み合わせであるデザインを一定期間独占的に利用できる権利。","意匠権"],[14,"他と識別するための文字や図形の組み合わせであるマークを一定期間独占的に利用できる権利。","商標権"],[15,"小型演算処理装置。演算回路と制御回路を集積して一つの半導体チップにしたもの。","MPU"],[16,"コンピュータの演算機能，制御機能を行う装置。CPUと同様の意味に用いられる。","プロセッサ"],[17,"CPUに内蔵された演算処理回路。数が多いほど演算速度は速い。","コア"],[18,"一つのコアが内蔵されたCPU。演算を一つずつ順番に処理していく。","シングルコアプロセッサ"],[19,"複数のコアが内蔵されたCPU。演算の並列処理が可能になり高速に処理することができる。","マルチコアプロセッサ"],[20,"CPUとメモリの間にある記憶装置。CPUが頻繁にアクセスするデータを一時的に保存しておく。","キャッシュメモリ"],[21,"メモリとハードディスクドライブとのデータのやり取りを高速化するための記憶装置。","ディスクキャッシュ"],[22,"補助記憶装置のことで，ハードディスクドライブ（HDD）や光学ドライブ，SSD，USBメモリなどがある。","ドライブ"],[23,"ハードディスクから同じ磁気ヘッドの位置で読み書きできる同心円状の記録領域。","トラック"],[24,"ハードディスクでデータを読み書きする記録領域の最小の単位。トラックを等分した記録領域。","セクタ"],[25,"複数のハードディスクから磁気ヘッドを移動させずに一度に読み書きできるトラックの集まりで，論理的な円筒状の記録領域。","シリンダ"],[26,"光ディスクに赤色レーザ光線を用いて最大約700MB読み書きできる記録媒体。おもに音楽データの記録に用いられる。","CD"],[27,"光ディスクに赤色レーザ光線を用いて約4.7GB以上読み書きできる記録媒体。おもに映像データの記録に用いられる。","DVD"],[28,"光ディスクに青紫色レーザ光線を用いて約25GB以上読み書きできる記録媒体。おもに高画質の映像データの記録に用いられる。","BD"],[29,"コンピュータシステムや通信回線などが一定時間内に処理できるデータ量やデータ転送量。","スループット"],[30,"コンピュータシステムに処理の実行を要求してから，最初の反応が返ってくるまでの時間。応答時間。","レスポンスタイム"],[31,"コンピュータシステムに処理の要求を開始してからすべての処理結果を受け取るまでにかかる時間。完了時間。","ターンアラウンドタイム"],[32,"国際標準化機構。工業関連分野の国際標準規格を定める機関で，世界各国の標準化団体の代表で構成される。","ISO"],[33,"米国国家規格協会。アメリカの工業分野の規格の標準化を行う団体で，世界的に影響力のある規格を制定している。","ANSI"],[34,"日本産業規格。日本の産業製品やサービスに関する品質や安全性を統一するため，規格の標準化を行っている機関。","JIS"],[35,"コンピュータに命令を与える数値や文字列のこと。","コード"],[36,"ANSIが制定した文字コード。半角の英字や数字，記号などの文字を7ビット（128種）で表現する。","ASCIIコード"],[37,"JISで制定した日本語の文字コード。半角文字の１バイトのコードと漢字を含んだ全角文字の２バイトのコードがある。","JISコード"],[38,"JISコードを改良した日本語の標準的な文字コード。日本語を全角・半角文字を問わず，すべて２バイトで表現する。","シフトJISコード"],[39,"アメリカの情報関連企業が中心となり，世界の主要言語を標準化した文字コード体系。","Unicode"],[40,"記録媒体でファイルを分類，整理するために作られる保管場所のこと。","ディレクトリ"],[41,"ファイルを階層構造で管理する場合，最上層にあるディレクトリ。","ルートディレクトリ"],[42,"ファイルを階層構造で管理する場合，ルートディレクトリの下位で管理されるすべてのディレクトリ。","サブディレクトリ"],[43,"ファイルを検索する際に，任意の文字列や一つの文字の代用として使う特殊な文字。","ワイルドカード"],[44,"動画データと音声データを交互に記録して一つにまとめた動画のファイル形式。高画質だが圧縮しないためファイルサイズは大きくなる。","AVI"],[45,"動画や音声を効率よく圧縮し，ファイルサイズを小さくして保存するファイル形式。圧縮率によりMPEG-1，MPEG-2，MPEG-4などの規格がある。","MPEG"],[46,"画像を点の集まりとして記録するファイル形式。高画質だが圧縮しないためファイルサイズは非常に大きくなる。","BMP"],[47,"画質は劣化するが，高い圧縮率によりファイルサイズを大幅に小さくして保存できる画像のファイル形式。","JPEG"],[48,"イラストやアイコンなどの画像を圧縮して保存するファイル形式。256色と色数が少ないためファイルサイズが小さく，圧縮による画質の劣化もない。","GIF"],[49,"フルカラーの画像を圧縮しても画質を劣化させずに保存できるファイル形式。ピクセルごとに透明度を指定することもできる。","PNG"],[50,"Windows標準の音声データのファイル形式。高音質だが圧縮しないためファイルサイズが大きくなる。","WAV"],[51,"MPEG-1規格を利用した音声データのファイル形式で，高音質でファイルサイズを約1／10に圧縮して保存できる。","MP3"],[52,"電子ピアノなどの電子楽器とパソコンを接続して，楽曲データをやり取りするための演奏情報を記録する規格。","MIDI"],[53,"データをコンマで区切って並べたテキストファイルの形式。表計算ソフトやデータベースソフトのデータを保存するときに用いられる。","CSV"],[54,"コンピュータの機種や環境に影響されずに，閲覧することができる電子文書のファイル形式。","PDF"],[55,"通信データを一定の大きさに分割し，宛先などの情報を付けて送信する単位。","パケット"],[56,"データをパケット単位に分割し，宛先情報を付けて送受信する方式。","パケット交換"],[57,"インターネットで標準的に用いられる通信プロトコル。","TCP/IP"],[58,"コンピュータが接続されているネットワークそのものを表す番号。","ネットワークアドレス"],[59,"各ネットワーク内にあるコンピュータやプリンタといった一台一台の機器を識別する番号。","ホストアドレス"],[60,"IPアドレスのうち，ネットワーク部とホスト部を区別するための数値。","サブネットマスク"],[61,"インターネット上で一意に割り振られるIPアドレス。","グローバルIPアドレス"],[62,"組織内で自由に割り当てることができる，内部ネットワーク専用のIPアドレス。","プライベートIPアドレス"],[63,"接続した機器に自動的にIPアドレスを割り当てるプロトコル。","DHCP"],[64,"コンピュータやプリンタなどのネットワーク機器に一意に割り振られたハードウェアの識別番号。","MACアドレス"],[65,"拡張されたSSIDを意味し，複数のアクセスポイントで構成される一つのネットワークを識別するためのIDのこと。","ESSID"],[66,"無線LAN接続時に表示されるネットワークの識別子。","SSID"],[67,"一定時間内に転送できるデータ量。","通信速度"],[68,"実際の通信速度が本来の通信速度に比べ，どの程度かを示す割合。","伝送効率"],[69,"データを送信するのにかかる時間。","転送時間"],[70,"1秒間に送信できるビット数を表す単位。","bps"],[71,"スマートフォンのモバイルデータ通信を他の端末に共有する機能。","テザリング"],[72,"Webサイトの利用履歴や設定情報を保存する小さなファイル。","Cookie"],[73,"データを構造的に記述するためのマークアップ言語。","XML"],[74,"Webページの送受信に利用するプロトコル。","HTTP"],[75,"メールをサーバ上で管理しながら閲覧・操作できる受信方式の通信プロトコル。","IMAP4"],[76,"IMAP4に対応したメールサーバ。","IMAPサーバ"],[77,"メールをサーバから端末にダウンロードして利用する受信方式の通信プロトコル。","POP3"],[78,"POP3に対応したメールサーバ。","POPサーバ"],[79,"メールをメールサーバへ送信するときやメールサーバ同士がメールを転送する場合に使う通信プロトコル。","SMTP"],[80,"SMTPに対応したメールサーバ。","SMTPサーバ"],[81,"ネットワークを通じて複数の利用者がファイルを保存・共有できるサーバ。","ファイルサーバ"],[82,"ネットワークに接続された複数端末からプリンタへの印刷を受け付けるサーバ。","プリントサーバ"],[83,"ネットワーク上でファイルを送受信するための通信プロトコル。","FTP"],[84,"コンピュータをネットワークに接続するための拡張カード。","ネットワークインタフェースカード（NIC）"],[85,"LANケーブルの中継や分岐に用いられる集線装置。","ハブ"],[86,"宛先MACアドレスを見て必要なポートだけにデータを送信することで，効率よく通信できるハブ。","スイッチングハブ"],[87,"異なるネットワーク同士を接続し，データを適切な経路に転送する機器。","ルータ"],[88,"高速かつ大容量のデータ通信が可能な常時接続のインターネット回線の総称。","ブロードバンド"],[89,"家庭や小規模オフィスで使われる，ADSLや光回線などのブロードバンド回線を利用してインターネットに接続するためのルータ。","ブロードバンドルータ"],[90,"光信号とデジタル信号を相互に変換するための装置。","ONU"],[91,"クライアントとインターネットの間に立ち，代理で通信を行うサーバ。","プロキシサーバ"],[92,"インターネットを通じてデータを保存できるサービス。","オンラインストレージ"],[93,"ネットワークに直接接続して使用するストレージ機器。","NAS"],[94,"ネットワーク上にあるサーバを介して，ユーザ同士がファイルを保存・共有できるソフトウェア。","ファイル共有ソフトウェア"],[95,"P2P（Peer to Peer）技術を活用し，おもに個人同士が直接データをやり取りするためのソフトウェア。","ファイル交換ソフトウェア"],[96,"組織内の情報共有とコミュニケーション効率化を目的としたソフトウェア。","グループウェア"],[97,"データ圧縮によって，圧縮前と圧縮後のサイズの変化をパーセントで表した指標。","圧縮率"],[98,"データを圧縮した後でも，解凍（展開）することで元データを完全に再現できる方式。","可逆圧縮"],[99,"圧縮時に情報の一部を破棄することで，より高い圧縮率を得る方式。","非可逆圧縮"],[100,"ファイルやフォルダを一つにまとめて圧縮できるファイル形式。","ZIP形式"],[101,"利用者が見たいとき，使いたいときにサービスやコンテンツを利用できる仕組み。","オンデマンド"],[102,"音楽や動画などの受信データをダウンロードしながら同時に再生処理を行う通信技術。","ストリーミング"],[103,"ネットワーク回線を通じて，外部システムと接続されている状態。","オンライン"],[104,"データが入力されると，その都度すぐに処理・応答する方式。","オンライン処理"],[105,"オンライン処理を前提に設計された情報システム。","オンラインシステム"],[106,"入力された情報に対して，制限時間内に処理と応答を行う処理方式。","リアルタイム処理"],[107,"データを一定期間や，一定量まとめて一括で処理する方法。","バッチ処理"],[108,"ネットワークを介して，サービスを提供する側（サーバ）と，サービスを利用する側（クライアント）が明確に分かれたシステム構成。","クライアントサーバシステム"],[109,"トランザクションと呼ばれる分けることのできない複数の処理をまとめた一つの処理をリアルタイムで行う方式。","オンライントランザクション処理"],[110,"メインフレームと呼ばれる基幹業務を支える高性能で大型なコンピュータなどが，すべてのデータ管理・処理を一括して行う方式。","集中処理"],[111,"複数のコンピュータに処理を分散させる方式。","分散処理"],[112,"複数のプロセッサやコアで複数のタスクや処理を同時に実行する方式。","並列処理"],[113,"冗長性を持たない単一のコンピュータシステム。","シンプレックスシステム"],[114,"同じ機能を持つ二つのシステムを用意しておき，通常は片方のみを稼働させ，片方は待機させておくシステム。","デュプレックスシステム"],[115,"同じ機能を持つ二つのシステムを同時稼働し，相互に監視・検証を行いながら処理を進める高信頼システム。","デュアルシステム"],[116,"天災などにより，ハードウェアが物理的に損害を受けたり，サービスが停止したりする脅威。","物理的脅威"],[117,"人が要因となり，情報が漏洩したり，破壊されたりする脅威。","人的脅威"],[118,"情報技術を利用して，情報が漏洩したり，破壊されたりする脅威。","技術的脅威"],[119,"従業員や取引先，元従業員などが情報を盗む，破壊するなどし，損害を与えること。","内部不正"],[120,"外部からの命令を受け，スパムメール送信やDDoS攻撃などの不正な動作を行うプログラム。","ボット"],[121,"オフィスの自動化機能（マクロ機能）を利用して，ファイルを破壊するなどの不正な動作を行うプログラム。","マクロウイルス"],[122,"複数のコンピュータから同時に処理要求を行い，サービスを停止させる攻撃。","DDoS攻撃"],[123,"単体のコンピュータから大量の処理要求を行い，サービスを停止させる攻撃。","DoS攻撃"],[124,"キー操作や画面を記録し，機密情報を外部へ送信するプログラム。","キーロガー"],[125,"正規のWebサイトを改ざんし，閲覧者に気づかれることなく不正な動作を実行するプログラム。","ガンブラー"],[126,"悪意を持って情報技術を利用する行為の総称。","クラッキング"],[127,"情報技術を使用せず，人の心理の隙をついて，機密情報を入手したりする行為の総称。","ソーシャルエンジニアリング"],[128,"画面やキー操作を背後から覗き込むことで機密情報を盗み出す手法。","盗み見"],[129,"身体の特徴を利用して，個人を識別する方法。","生体認証（バイオメトリクス認証）"],[130,"生体認証のうち，目，鼻，口の形や位置を利用して，個人を識別する方法。","顔認証"],[131,"生体認証のうち，目の色のついた部分の模様を利用して，個人を識別する方法。","虹彩認証"],[132,"生体認証のうち，指先や手などの血管の形状を利用して，個人を識別する方法。","静脈パターン認証"],[133,"生体認証のうち，目の奥の膜にある血管の形状を利用して，個人を識別する方法。","網膜認証"],[134,"生体認証のうち，声の周波数を利用して，個人を識別する方法。","声紋認証"],[135,"知識，所持，生体の各要素のうち，二つ以上を組み合わせ，セキュリティを高める方法。","多要素認証"],[136,"要素の数に限らず，認証を複数回行うことで，セキュリティを高める方法。","多段階認証"],[137,"生体認証において，正規の人物以外が認証を通過する割合。","他人受入率"],[138,"生体認証において，正規の人物が認証を通過できない割合。","本人拒否率"],[139,"外部からの不正アクセスや内部から外部への不正な通信を監視し遮断する装置。","ファイアウォール"],[140,"外部のネットワークとも内部のネットワークとも隔離した，公開するサーバを設置する領域。","DMZ"],[141,"仮想的な専用線をインターネット上に設置することでセキュリティを高める仕組み。","VPN"],[142,"誰が，いつ，どこに接続をしたのかを記録したファイル。","アクセスログ"],[143,"盗聴や改ざんを防ぐための暗号化通信の方法で，送信側も受信側も同じ鍵を使用する。","共通鍵暗号方式"],[144,"盗聴や改ざんを防ぐための暗号化通信の方法で，送信側が公開鍵，受信側が秘密鍵と異なる鍵を使用する方法。","公開鍵暗号方式"],[145,"公開鍵暗号方式と共通鍵暗号方式を組み合わせてそれぞれの欠点を補って暗号化通信を行う方法。","セッション鍵方式"],[146,"電子署名のうち，公開鍵暗号方式を使用して署名を行う方法。","デジタル署名"],[147,"紙の署名捺印を電子上で行い，データ作成者の証明と改ざんされていないことを証明する方法。なりすましと改ざんを防ぐ。","電子署名"],[148,"電子証明書を発行する第三者機関。本人確認を行い，証明書を発行する。","認証局（CA）"],[149,"認証局が発行する公開鍵の情報などが記された証明書。","電子証明書"],[150,"電子署名と電子証明書を組み合わせ，電子上で本人確認を行う仕組み。","電子認証"],[151,"画像，音声，映像などのコンテンツに影響を与えずに任意の情報を埋め込む技術。","電子すかし"],[152,"補助記憶装置全体を一つのファイルとして暗号化し，普段の使い勝手を維持したまま暗号化や復号を行う仕組み。","ディスク暗号化"],[153,"HTTPを暗号化することによって盗聴や改ざんを防ぎ，安全に通信する仕組み。HTTPをSSL/TLS技術を使って暗号化する。","HTTPS"],[154,"インターネット通信において，通信経路上の盗聴や改ざんを防ぐために，暗号化通信を行う仕組み。","SSL/TLS"],[155,"コンピュータやネットワーク上に展開される，現実とは異なる仮想的な空間。","サイバー空間"],[156,"自分の考えを相手が理解しやすいよう，言葉や行動を具体的に示し，納得・共感を得て，顧客や得意先，依頼主などの言動を引き起こすこと。","プレゼンテーション"],[157,"正しい日本語，わかりやすい言葉，内容の明確化，聞き取りやすい話し方，話す速度などに注意する。","話し方の基本"],[158,"ボディランゲージともいい，身ぶりや手ぶりなどのジェスチャー，表情や態度などによって行われる非言語コミュニケーション。","ノンバーバルコミュニケーション"],[159,"言語によるコミュニケーション。","バーバルコミュニケーション"],[160,"聞き手の目を見て話をすること。全体への視線としては，客席の一番後ろの列から，「Ｓ字」「Ｚ字」の形で見回すように動かすとよい。","アイコンタクト"],[161,"手や指を使って形や大きさ，数字などを表すことで，話に合わせて手や体の動作を効果的に使って視覚に訴える手法。","ビジュアルハンド"],[162,"序論・本論・結論の三段階で構成される話の構成の代表的な方法。","三段構成"],[163,"三段構成で，プレゼンテーションの趣旨やねらいを明らかにする部分であり，本論に入っていくための助走の部分。","序論"],[164,"三段構成で，プレゼンテーションの核心部分であり，最も多くの時間をさく部分。","本論"],[165,"三段構成で，プレゼンテーションで論じた内容を，最終的に意見としてまとめる部分。","結論"],[166,"内容の構成で，先に結論を述べ，その主張の根拠となる情報を順番に説明していく方法。","トップダウン方式"],[167,"内容の構成で，主張の根拠となる情報を順番に取り上げ，それぞれの情報をすべて説明した後に，最後に結論を述べる方法。","ボトムアップ方式"],[168,"聞き手の中で，契約の決裁権・決定権を持つ重要人物。","キーパーソン"],[169,"会議や上司への報告，業務改善などが該当するプレゼンテーションの方法。","報告型"],[170,"セミナー（少人数を対象とする講習会），技術解説などが該当するプレゼンテーションの方法。","解説型"],[171,"商品・サービスの販売，新製品発表会などが該当するプレゼンテーションの方法。","提案型"],[172,"対面形式で，１対１や２対２などの少人数で行われる。商談や営業（セールス），担当者打ち合わせなどで活用するプレゼンテーションの形態。","商談形式"],[173,"多くの聞き手と向かいあい，一斉に情報を提供する形式で行われる。新製品発表会や講演会，オリエンテーションなどで活用するプレゼンテーションの形態。","講演形式"],[174,"複数の発表者（プレゼンター）が，依頼主や顧客を相手に順番に発表する形式で行われる。聞き手が発表者の意見を聞き，最もよい提案を選択し決定するプレゼンテーションの形態。","コンペティション形式"],[175,"プレゼンテーションのツールで，手元の資料などをカメラで撮影して映像信号に変換する装置。","書画カメラ"],[176,"レーザ光によりスクリーンに投影した内容を指し示すプレゼンテーションのツール。","レーザポインタ"],[177,"表計算ソフトウェアにおいて，データの入力や計算，グラフの作成などを行う複数の行と列からなる領域。","ワークシート"],[178,"複数のワークシートをまとめて保存するExcelのファイルの単位。","ブック"],[179,"リボン最上部のタブが並んだ領域で，「ファイル」「ホーム」「挿入」など機能ごとに分類されている。","メニューバー"],[180,"ワークシートを構成する一つひとつのマス目のこと。行と列の位置からワークシート内での場所を特定できる。","セル（セル番地）"],[181,"ワークシートの横方向のセルの集まり。","行"],[182,"ワークシートの縦方向のセルの集まり。","列"],[183,"セルの縦の長さ。","行高"],[184,"セルの横の長さ。","列幅"],[185,"数値にコンマや通貨記号を付けたり，パーセントスタイルにしたり，小数点以下の表示桁数を設定したりできる。","セルの表示形式"],[186,"セル内のデータの位置で，横方向の左揃え，中央揃え，右揃えや縦方向の上揃え，上下中央揃え，下揃えなどがある。","文字位置"],[187,"セル内のデータの向きで，横書き，縦書きのほか，斜めにも設定することができる。","文字方向"],[188,"複数のセルを合体させて，一つのセルのように扱えるようにすること。","セル結合"],[189,"選択したデータを，もとの場所に残したまま，別の場所に同じものを作成すること。","複写"],[190,"選択したデータを，もとの場所に残さずに，別の場所に同じものを作成すること。","移動"],[191,"ワークシート上の表を見やすくするために，セルの外枠などに引く線のこと。","罫線"],[192,"計算式で，比較する条件を設定する際に用いる演算子。＝＜＞などがある。","比較演算子"],[193,"計算式で，四則計算などに用いる演算子。＋?＊／^などがある。","算術演算子"],[194,"文字列を操作する演算子。＆は複数の文字データを結合して一つの文字列にする。","文字列演算子"],[195,"セルを移動したり複写したりした場合に，計算式のセル番地が自動的に変化するように列番号と行番号に＄記号を付けないもの。","相対参照"],[196,"セルを移動したり複写したりした場合に，もとの計算式のセル番地が変化しないように列番号と行番号に＄記号を付けたもの。","絶対参照"],[197,"セルを移動したり複写したりした場合に，もとの計算式のセル番地の列か行の一方が変化しないように，列番号か行番号の一方に＄記号を付けたもの。","複合参照"],[198,"セルの値を変更すると，計算式が自動的に改めて計算を行い，新しい計算結果を表示すること。","再計算"],[199,"ある項目（列）を基準として，特定の規則に従って行を整列すること。","並べ替え"],[200,"データを並べ替えるときに，その基準となる項目（列）のこと。","キー項目"],[201,"データを並べ替えるときに，数値は小から大へ，文字列は50音順などの本来定められた順序に並べる方法。","昇順"],[202,"データを並べ替えるときに，数値は大から小へ，文字列は50音順などの本来定められた順序とは逆に並べる方法。","降順"],[203,"定型の計算や複雑な演算を自動で行うために，あらかじめ表計算ソフトウェアに用意されている数式。","関数"],[204,"関数での演算に必要な，セル番地や計算式，数値，文字列などの情報。","引数"],[205,"セル範囲の合計を求める関数。","SUM"],[206,"セル範囲の平均値を求める関数。","AVERAGE"],[207,"セル範囲の最大値を求める関数。","MAX"],[208,"セル範囲の最小値を求める関数。","MIN"],[209,"セル範囲内での順位を求める関数。","RANK"],[210,"条件の真・偽を判定し，それぞれの場合に異なる処理をさせる関数。","IF"],[211,"セル範囲で，数値データが入力されたセルの件数を求める関数。","COUNT"],[212,"セル範囲で，空白のセル以外の，数値または文字が入力されたセルの件数を求める関数。","COUNTA"],[213,"数値の端数を四捨五入して，指定した桁数にする関数。","ROUND"],[214,"数値の端数を切り上げて，指定した桁数にする関数。","ROUNDUP"],[215,"数値の端数を切り捨てて，指定した桁数にする関数。","ROUNDDOWN"],[216,"セルの文字数を求める関数。","LEN"],[217,"セルの左端から指定した数の文字を取り出す関数。","LEFT"],[218,"セルの右端から指定した数の文字を取り出す関数。","RIGHT"],[219,"セルの指定した文字位置から指定した数の文字を取り出す関数。","MID"],[220,"セルの文字データ（数字）を数値データに変換する関数。","VALUE"],[221,"日付と時刻を表す，1日を1とした連続した数値。","シリアル値"],[222,"現在の日付と時刻をシリアル値で表す関数。","NOW"],[223,"現在の日付をシリアル値で表す関数。","TODAY"],[224,"検索値を範囲の上端の行を左から右方向に検索し，行番号で指定したデータを参照する関数。","HLOOKUP"],[225,"検索値を範囲の左端の列を上から下方向に検索し，列番号で指定したデータを参照する関数。","VLOOKUP"],[226,"数値の小数点以下を切り捨てて，数値を超えない最大の整数を求める関数。","INT"],[227,"数値を除数で割った余り（剰余）を求める関数。","MOD"],[228,"複数の条件がすべて成立するかを判定する関数。","AND"],[229,"複数の条件のうち，一つ以上が成立するかを判定する関数。","OR"],[230,"条件が成立しないかを判定する関数。","NOT"],[231,"ある関数の引数に関数を用いること。","関数のネスト(入れ子)"],[232,"量の変化や大きさを表すのに適したグラフ。","集合棒グラフ"],[233,"複数の要素を一つの棒で表し，総量や総量に対する各データの比率を表すときに用いるグラフ。","積み上げ棒グラフ"],[234,"全体に対する各要素の構成比やその時間的変化を表すときに用いるグラフ。","100％積み上げ棒グラフ"],[235,"時系列での変化を表すのに適したグラフ。","折れ線グラフ"],[236,"内訳比率を表すのに適したグラフ。","円グラフ"],[237,"円グラフで，一部の項目を切り離して強調して示したもの。","切り離し円グラフ"],[238,"各項目間のバランスを表すのに適したグラフ。","レーダーチャート"],[239,"グラフの縦軸と横軸を入れ替えること。","行/列の切り替え"],[240,"グラフの表題を付ける部分。","タイトル"],[241,"グラフの縦軸や横軸に付ける見出し。","軸ラベル"],[242,"作成したグラフの項目軸の順序を逆にすること。","軸の反転"],[243,"グラフの各要素を，色やパターンで区分して示した部分。","凡例"]],"groups":[{"lo":1,"hi":14,"title":"情報モラル","symbol":"scales","tone":"#6e4bd9","tint":"#f0ebff"},{"lo":15,"hi":54,"title":"コンピューターシステムの概要","symbol":"cpu","tone":"#326cce","tint":"#e7f1ff"},{"lo":55,"hi":115,"title":"情報通信ネットワーク","symbol":"network","tone":"#c26b1e","tint":"#fff0dc"},{"lo":116,"hi":155,"title":"情報セキュリティの確保と法規","symbol":"shield","tone":"#405fcc","tint":"#e8eeff"},{"lo":156,"hi":176,"title":"プレゼンテーション","symbol":"presentation","tone":"#cf5c49","tint":"#ffebe6"},{"lo":177,"hi":202,"title":"表の作成","symbol":"table","tone":"#148260","tint":"#def6ec"},{"lo":203,"hi":231,"title":"関数","symbol":"formula","tone":"#5961c9","tint":"#ecebfd"},{"lo":232,"hi":243,"title":"グラフの作成","symbol":"chart","tone":"#b86f10","tint":"#fff2d7"}]},"kiso":{"items":[[1,"事実や事象を記録したもののことであり，それを文字や数値などのまとまりとして表現したもの。","データ"],[2,"物事の内容や様子を示し，行動や意思を決めるときの判断材料となることがらのことで，それを文字や図，画像，音声，映像などを使って表現したもの。","情報"],[3,"情報が消えずに残り続ける特性のこと。","残存性"],[4,"情報が簡単に複製（コピー）できる特性のこと。","複製性"],[5,"情報が拡散しやすい特性のこと。","伝播性"],[6,"さまざまなデータを集めて整理・計算などの加工を行い，利用者が必要とする新しい情報を得る手続き。","情報処理"],[7,"コンピュータなどの電子機器を使って情報を処理，伝達する技術の総称。","情報通信技術（ICT）"],[8,"文字や音声，画像，動画などを，２進数のデータに変換すること。","デジタル化"],[9,"あらかじめ決められた命令に従って，計算や判断などの処理を電子的に行う装置。","コンピュータ"],[10,"コンピュータや通信機器など，複数の機器や機能が連係して情報処理を行う仕組み。","情報システム"],[11,"他のコンピュータなどからの要求に対して，サービスを提供する機能を持ったコンピュータ。","サーバ"],[12,"ある目的のために集めた大量のデータを一元的に管理し，利用しやすい形に整理・統合し，手軽に情報を利用できるようにしたデータの集まり。","データベース"],[13,"情報技術の発展によって，経済の発展と社会的課題の解決を両立させ，人間が中心の安心・安全で持続可能な新しい情報社会。","高度情報通信社会"],[14,"従来のデータベースソフトウェアなどでは記録や保管，解析が難しいような多様で大量なデータの集合。","ビッグデータ"],[15,"インターネットを利用して，会員同士が交流し，社会的つながりを構築する機能を提供するサービス。","SNS"],[16,"コンピュータに学習データを与えて答えを求めさせ，その答えを評価する訓練を繰り返すことにより，データからより正確な答えを導くための規則性やパターン（学習モデル）を自動的に学習させる手法。","機械学習"],[17,"音声や画像の認識，推理にもとづく判断など，人間に近い処理能力をコンピュータに持たせようとする技術の総称。","人工知能（AI）"],[18,"人工衛星からの電波を受信することで，地球上の位置（経度・緯度・高度）を測定できるシステム。","GPS"],[19,"横方向に並んだ直線の太さや間隔により，データを表したもの。","バーコード"],[20,"JIS（日本産業規格）によって規格化された商品識別コード。事業者コード（上位２桁は日本では「49」または「45」），商品アイテムコード，チェック用コードの順に，13桁または８桁の数値で構成されている。","JANコード"],[21,"縦横の二方向に情報を持つコード。横方向にしか情報持たないバーコードよりも数百倍の情報を記録することができる。","二次元コード"],[22,"日本のデンソーウェーブが開発した二次元コードの形式。日本で最も普及しており，事実上の標準となっている。","QRコード"],[23,"販売店のレジでバーコードを読み取ることで，売上情報を収集し記録する仕組み。販売時点情報管理システムともいう。","POSシステム"],[24,"さまざまな「モノ（物）」がインターネットに接続され，相互に情報交換する仕組み。","IoT"],[25,"カードの内部にICチップとアンテナを内蔵し，電波を利用してデータの送受信をするICカード。","非接触型ICカード"],[26,"パソコンやスマートフォンなどを用いてインターネット経由で，銀行などの金融機関の各種金融サービスを利用すること。","インターネットバンキング"],[27,"金融機関などが設置・運用している機器のことで，現金自動預払機と呼ばれる。","ATM"],[28,"パソコンやスマートフォンなどから，インターネット上のショッピングサイトで商品を注文し，購入する仕組み。","オンラインショッピング"],[29,"企業間をオンラインで結んだ受発注システム。","電子発注システム（EOS）"],[30,"インターネットなどの通信ネットワークを利用して，商取引の契約や代金の決済などを行う取引の形態。","電子商取引（EC）"],[31,"インターネットなどのネットワークを通じ，サーバやソフトウェアなど，コンピュータシステムに必要な機能を，必要に応じて利用できるサービスの形態。","クラウドコンピューティング"],[32,"顧客が必要とするソフトウェアの機能を，必要なときに必要な分だけをインターネット経由でサービスとして提供する形態。","SaaS"],[33,"OSやプログラム言語など，ソフトウェアを構築および稼働させるための土台となるプラットフォーム（開発環境）を，インターネット経由でサービスとして提供する形態。","PaaS"],[34,"コンピュータシステムを構築および稼働させるためのハードウェア基盤（インフラ機能）を，インターネット経由でサービスとして提供する形態。","IaaS"],[35,"蓄積された大量のデータをAIや統計学などを活用して分析し，新たな規則性や傾向，未知の知見などを得ること。","データマイニング"],[36,"データマイニングの手法を応用したもので，定型化されていない文字情報（テキストデータ）の集まりから，何らかの未知の有用な知見を見つけ出すこと。","テキストマイニング"],[37,"CGや音響技術などを利用し，人間の視覚や聴覚，触覚に働きかけ，空間や物体，時間に関する現実感を人工的に作り出す技術。","仮想現実（VR）"],[38,"現実の風景に，CGなどで作成されたデジタル情報を重ね合わせ，人間の現実認識を強化する技術。","拡張現実（AR）"],[39,"CGなどで作られた仮想世界と実際の現実世界を，組み合わせて融合させる技術。VRとARを複合したもの。","複合現実（MR)"],[40,"効果的な情報発信やコミュニケーション，問題解決のために情報を整理し，受け手のことを考えてわかりやすく伝達したり，操作性を高めたりするなど情報を設計（デザイン）すること。","情報デザイン"],[41,"人と人との間で，感情や思考，情報を伝達すること。","コミュニケーション"],[42,"言語や国籍，年齢，性別，障がいの有無を問わず，すべての人にとって使いやすい製品や生活しやすい環境を設計すること。","ユニバーサルデザイン"],[43,"機器やソフトウェア，Webページなどの使いやすさ，使い勝手のことで，利用者の満足度の度合いを表す概念。","ユーザビリティ"],[44,"Webページや情報サービスなどにおいて，障がいのある人や高齢者などでも，身体の状態や能力の違いにかかわらず，提供されている情報に問題なくアクセスし，同じように利用できる度合いを表す概念。","アクセシビリティ"],[45,"アイコンやボタンなど，利用者が実際にコンピュータなどの画面を見たり触れたりする部分のこと。CUIとGUIがある。","ユーザインタフェース"],[46,"情報や指示，案内などを単純化された絵や図形で表したもの。","ピクトグラム"],[47,"情報の伝達や記録に用いられる媒体，情報を表現する手段や情報を送受信する仕組み，組織など。情報が届けられた際にかかわったすべてのもの。","メディア"],[48,"情報の受け手が，情報の信頼性や信ぴょう性を正しく理解・分析し，メディアからの情報を主体的に読み解く能力やメディアにアクセスして活用する能力，メディアを通じてコミュニケーションを行う能力などの総称。","メディアリテラシー"],[49,"情報を人々に伝える新聞，雑誌，ラジオやテレビ放送，電話やインターネットなどのこと。","情報メディア"],[50,"情報を表現する文字や図形，音声，静止画，動画などのこと。","表現メディア"],[51,"情報を保存して伝達する記録メディアと，情報を時間や空間をこえて伝達する通信メディアの二つがあるもの。","伝達メディア"],[52,"紙，CD，DVD，BD，フラッシュメモリ，ハードディスクドライブ，SSD，クラウドなどのこと。","記録メディア"],[53,"通信機器や電話回線，LANケーブルや光ファイバケーブルなど有線の通信ケーブル，さらにパソコンやスマートフォンなどで使う無線の電波などのこと。","通信メディア"],[54,"文章の読みやすさのこと。素早く正確に読み取れるか，長文を読んでも疲れにくいかなどが重要となる。","可読性"],[55,"文字の認識のしやすさのこと。文字や図形を見たときに瞬時に認識できるか，見やすいかなどが重要となる。","視認性"],[56,"文字や文章のわかりやすさのこと。他の文字と判別しやすいか，正確に意味が伝わるか，誤読が少ないかなどが重要となる。","判読性"],[57,"文字の書体（デザイン）のこと。","フォント"],[58,"フォントで，明朝体やゴシック体，POP体，丸ゴシック体，楷書体などさまざまなものがあるもの。","和文フォント"],[59,"フォントで，文字の先端に小さな飾り（セリフ）のついたセリフ体と飾りがないサンセリフ体などがあるもの。","欧文フォント"],[60,"フォントで，すべての文字を同じ幅で表現したもの。","等幅フォント"],[61,"フォントで，文字ごとに最適な幅が設定されたもの。","プロポーショナルフォント"],[62,"フォントで，ユニバーサルデザインにもとづき，判読性が高くなるように見やすさ，使いやすさに配慮や工夫が施されたもの。","ユニバーサルデザインフォント（UDフォント）"],[63,"文字の大きさ・サイズのこと。","ポイント"],[64,"フォントの線の太さのこと。","ウエイト"],[65,"色または色合い，彩りのこと。","色彩"],[66,"赤・青・黄といった色合いの種類（色味）の違いのこと。","色相"],[67,"色の明るさの度合いのこと。","明度"],[68,"色の鮮やかさの度合いのこと。","彩度"],[69,"色相，明度，彩度の三つをまとめたもので，色が持つ三つの性質。","色の三属性"],[70,"代表的な色相を円環状に並べたもの。","色相環"],[71,"色相環で，隣り合う色のこと。","類似色"],[72,"色相環で，真正面で向き合っている色のこと。","補色"],[73,"色を一定の形式の符号で表したもの。代表的なものとして，Webセーフカラーがある。","色コード"],[74,"プリンタやイメージスキャナで画像などを表示する，色の情報を持たないデジタルデータの最小単位の点。","ドット"],[75,"画像のドットの密度を表す解像度の単位。","dpi"],[76,"ディスプレイで画像などを表示する，色の情報を持ったデジタルデータの最小単位の点。","ピクセル（画素）"],[77,"画像のピクセルの密度を表す解像度の単位。","ppi"],[78,"コンピュータのディスプレイやスマートフォンの画面などで，発光によって見える色で，R（赤），G（緑），B（青）の３色，RGBのこと。","光の三原色"],[79,"RGBの３色の色をまぜ合わせることで新しい色を作り出す方法。光を重ねるごとに明るくなり，最終的に白になる。","加法混色"],[80,"印刷物などで，光が物体にあたって反射した光によって見える色で，C（シアン），M（マゼンタ），Y（イエロー）の３色，CMYのこと。","色の三原色"],[81,"CMYの３色の色をまぜ合わせることで新しい色を作り出す方法。光が吸収されて色を重ねるごとに暗くなり，最終的に黒に近づく。","減法混色"],[82,"印刷においてCMYの３色に，黒専用のインクであるK（キープレート）を加えた４色を基本とし，あらゆる色彩を表現するもの。","CMYK"],[83,"情報社会において情報を扱う人が守るべき正しい行動の基準や基本的な考え方，態度のこと。","情報モラル"],[84,"情報機器やインターネットなどのデジタル技術に触れたり使いこなしたりできる人と，そうでない人の間に生じる機会や貧富，社会的地位などの格差。","デジタルデバイド"],[85,"情報機器に過度に依存し，または過度に没頭しすぎることが原因で生じる精神的・身体的な不調のこと。","テクノ依存症"],[86,"仕事で情報機器を活用することに適応できないことが原因で生じる精神的・身体的な不調のこと。","テクノ不安症"],[87,"インターネットの使用を自分でコントロールできなくなり，長時間にわたって利用することで日常生活に支障をきたす状態。","インターネット依存（ネット依存）"],[88,"実在する金融機関や企業などを装った偽の電子メールやWebサイトで，IDやパスワード，クレジットカードの番号，キャッシュカードの暗証番号などの個人情報を不正に入手する犯罪行為。","フィッシング詐欺"],[89,"Webサイトのバナー広告や一方的に送られてきたメールのURLなどを１回クリックしただけで，実際には利用していないWebサイトの使用料や会員登録の料金などを，不当な金額で請求する詐欺行為。","ワンクリック詐欺"],[90,"青少年の健全な育成をさまたげるような情報や，犯罪につながる情報を掲載しているWebサイト。","有害サイト"],[91,"コンピュータシステムにおいて，利用者本人を識別するための数値や文字列。","ID（ユーザID）"],[92,"ユーザIDが，正当な利用者以外に不正に使用されないように設定する暗証番号。","パスワード"],[93,"他人のユーザIDなどを不正に利用し，その人のふりをしてネットワーク上で活動すること。","なりすまし"],[94,"利用権限のないコンピュータシステムへ侵入したり，利用したりすること。","不正アクセス"],[95,"利用権限のないコンピュータへの侵入および利用を禁止する法律。","不正アクセス禁止法"],[96,"個人の権利や利益を保護することを目的とし，個人情報を適切に扱うために定められた法律。個人情報を扱うすべての事業者に対して適用される。","個人情報保護法"],[97,"ある特定の生存する個人を識別することができる情報。","個人情報"],[98,"個人を識別することが可能な符号として，政令に定められた文字列や番号，記号などのこと。個人番号や運転免許証番号などがある。","個人識別符号"],[99,"個人情報の基本となる氏名，性別，住所，生年月日の四つの情報。","基本四情報"],[100,"個人情報のうち，本人の尊厳や社会的な立場に密接に関連し，その取り扱いに特に配慮が必要な情報。","要配慮個人情報"],[101,"自分の生活を，みだりに他人に知られることなく，安心して暮らせる権利。また，他人から干渉・侵害を受けない権利。","プライバシー"],[102,"他人に知られたくない個人の私的情報を無断で公開すること。","プライバシーの侵害"],[103,"自分の容姿や容貌を写した写真や肖像画（似顔絵を含む），映像をみだりに撮影・公表されない権利。","肖像権"],[104,"許可や承諾，加入，参加などの意思を相手方に示すこと。","オプトイン"],[105,"解除や脱退，拒否などの意味で，事業者に対して，ユーザが受け取りを拒否したり，登録などの解除・脱退，抹消などを申し出たりすること。","オプトアウト"],[106,"人間の創造的な活動により生まれた価値のこと。","知的財産"],[107,"知的財産を創り出した人の持つ具体的な権利のことで，著作物に対する権利である著作権，産業上の発明などに対する権利である産業財産権などがある。","知的財産権"],[108,"知的財産権の中で，特許権・実用新案権・意匠権・商標権の四つから構成されているもの。","産業財産権"],[109,"絵画，彫刻，写真，映画，建築，音楽，詩，小説およびプログラムなどを作成した者が，著作物を独占的に利用できる権利。","著作権"],[110,"著作者の権利の保護を目的とする法律。","著作権法"],[111,"著作物の利用を許諾したり禁止したりする権利。","著作権（財産権）"],[112,"他人に譲渡したり，相続したりすることのできない著作者に固有の権利。","著作者人格権"],[113,"著作権（財産権）を有している者のこと。","著作権者"],[114,"思想または感情を創作的に表現したものであり，文芸・学術・美術・音楽の範囲に属するもの。","著作物"],[115,"テレビやラジオ，インターネットなどで映画や音楽などの著作物を，公衆に送信し視聴させる権利。","公衆送信権"],[116,"家庭内で仕事以外に使用するときなど，著作権者の許諾なしに著作物を複製することができる例外のこと。","私的使用のための複製"],[117,"その著作物を使わないと説明ができないなどの必要性があるときは，その目的の範囲内で他人の著作物の一部を利用することができる例外のこと。","引用"],[118,"著作物の適正な再利用の促進を目的として，著作者が自分の著作物の再利用を許可するという意思表示を手軽に行えるようにするため，さまざまなレベルのライセンスを策定し普及を図っている国際的な組織の名称。","クリエイティブ・コモンズ"],[119,"コンピュータを構成している装置や部品などのこと。","ハードウェア"],[120,"コンピュータを構成する入力装置・記憶装置・制御装置・演算装置・出力装置の五つの装置の総称。","五大装置"],[121,"私たちが取り扱う文字や数値，画像，音声，映像などを，コンピュータが処理できるデジタルデータに変換して主記憶装置などに読み込ませる装置。","入力装置"],[122,"プログラムやデータ，処理結果などを記憶する装置。主記憶装置と補助記憶装置に分けられる。","記憶装置"],[123,"記憶装置の命令を取り出して解読し，各装置が効率よく動作するように指示を送る装置。","制御装置"],[124,"記憶装置から読み込んだデータを用いて，四則演算や比較判断などを行う装置。","演算装置"],[125,"コンピュータの内部で処理されたデータを，利用者が認識できる形式（文字・数値・画像・音声・映像など）で提示する装置。","出力装置"],[126,"五大装置のなかで，制御装置と演算装置をあわせた装置。パソコンでは，プロセッサや小型演算処理装置（MPU）とも呼ばれる。","中央処理装置（CPU）"],[127,"コンピュータ本体に組み込まれて，CPUから直接読み書きできる記憶装置。メモリ，メインメモリとも呼ばれ，ROMとRAMがある。","主記憶装置"],[128,"CPUから直接読み書きできないが，電源を切っても記憶された内容が消えない記憶装置の総称。","補助記憶装置"],[129,"入力装置や出力装置，補助記憶装置などの総称。","周辺装置"],[130,"コンピュータの中心部分であるCPU（制御装置と演算装置）とメモリ（主記憶装置）を合わせた名称。","処理装置"],[131,"キーを打つことで文字や数値，記号などのデータをコンピュータに入力する装置。","キーボード"],[132,"コンピュータの操作全般に用いられる入力装置。平らな面の上で動かし，画面上に表示された物の場所を指し示して選択する。形状がネズミに似ている。","マウス"],[133,"商品などに貼付されたり，パッケージに印刷されたりしているバーコードを，光学的に読み取る装置。","バーコードリーダ"],[134,"ディスプレイ上に表示されたマークやボタンを指やペンで触れることにより，データを入力する装置。","タッチパネル"],[135,"写真や絵，印刷物などの画像を光学的に読み取り，デジタルデータとして入力する装置。","イメージスキャナ"],[136,"ディスプレイ上の位置情報を入力する装置の総称。マウスやペンタブレット，タッチパッド，タッチパネルなどがある。","ポインティングデバイス"],[137,"キーボードやマウスから入力したデータや，コンピュータで処理した結果などを画面に表示する装置。","ディスプレイ"],[138,"プリンタの印刷性能やディスプレイの表示能力など，きめ細かさや画質の滑らかさを表す尺度。単位には，dpiやppiがある。","解像度"],[139,"コンピュータ内部で処理されたデータを用紙に印刷する装置の総称。","プリンタ"],[140,"レーザ光で感光ドラムに印刷物の像を作り，そこにトナーを付着させて印刷する装置。ビジネス用として広く用いられている。","レーザプリンタ"],[141,"インクの微粒子を紙に吹き付けることにより印刷する装置。通常，色の三原色に黒を加えたCMYKの４色のインクを用いて印刷している。","インクジェットプリンタ"],[142,"三次元（3D）の形状データをもとに，熱で溶かした樹脂を何層も塗り重ねて立体物を作る装置。","三次元プリンタ（3Dプリンタ）"],[143,"コンピュータ画面などの画像や動画を，スクリーンに投影する装置。","プロジェクタ"],[144,"金属素材の円盤（ディスク）の表面に磁性体を塗布し，１本の軸に複数枚を取り付け，その円盤（ディスク）に読み書きする装置。","ハードディスク装置（HDD）"],[145,"大容量の半導体メモリを用いた補助記憶装置。軽量かつ小型で消費電力も少なく，衝撃に強く耐久性にも優れ，高速でデータの読み書きをすることができる。","SSD"],[146,"データの読み出しや書き込みに，レーザ光を使用する光ディスクを記憶媒体として用いる記憶装置の総称。","光学ドライブ"],[147,"音楽を記録するために開発された CDに記録されたデータを読み込む装置。CDの記憶容量は，最大で約700MBである。","CDドライブ"],[148,"CDの記録密度を高めたDVDにデータを読み書きする装置。CDドライブと同じ赤色のレーザ光を利用する。DVDの記憶容量は，標準的な片面１層式ではCDの約７倍の4.7GB程度である。","DVDドライブ"],[149,"DVDより，さらに大容量のデータが記録可能なブルーレイディスク（BD）にデータを読み書きする装置。青紫色のレーザ光を利用する。BDの記憶容量は，25GB，50GBなどである。","ブルーレイドライブ"],[150,"フラッシュメモリを内蔵した小型の補助記憶装置。コンピュータなどのUSB端子に差し込んで利用する。","USBメモリ"],[151,"プラスチック製のカードにフラッシュメモリが内蔵されており，広く普及しているメモリカード。標準サイズ，ミニSD，マイクロSD などがある。","SDメモリカード"],[152,"おもに静止画像を撮影し，デジタルデータに変換して記録するカメラ。動画の撮影も可能である。","デジタルカメラ"],[153,"既存のコンピュータ製品以外で，インターネット接続やコンピュータ機能を搭載し，ソフトウェアによる高度な情報処理を実現できる多機能端末の総称。","スマートデバイス"],[154,"各周辺装置とバスと呼ばれる伝送路を接続する部分（規格）のことで，二つの異なるものをつなぐシステムや機能である。","インタフェース"],[155,"キーボードやマウス，プリンタなどの周辺装置と，パソコンなどを結ぶシリアルインタフェースの規格。一つの受け口（ポート）で，最大127台までの機器を接続することができる。","USB"],[156,"パソコンおよびテレビなどのデジタル家電やAV機器，家庭用ゲーム機などで使われる，映像や音声の入出力用のインタフェースの規格。映像・音声・制御信号を１本のケーブルで送受信することができる。","HDMI"],[157,"電波を利用して，数ｍから数十ｍ程度の近距離間でのデータ交換に利用されるインタフェースの規格。障害物があってもデータを送受信することができる。","Bluetooth"],[158,"識別番号などを記録した小さな集積回路（IC）を組み込んだICタグを物品に添付し，電波を利用して非接触でデータ通信を行う仕組みの総称。","RFID"],[159,"複数の電子回路をまとめて一つの部品として構成したもので，数ミリ角の半導体基板上に，電子回路が多数埋め込まれているもの。","集積回路（IC）"],[160,"コンピュータを構成する装置の一つで，主記憶装置のこと。コンピュータ本体に組み込まれて，CPUから直接読み書きできる記憶装置である。","メモリ"],[161,"データの読み出し専用のメモリのことで，電源を切っても記憶内容が消えない性質（不揮発性）がある。","ROM"],[162,"データの読み出しと書き込みができるメモリのことで，電源を切ると記憶内容は消えてしまう性質（揮発性）がある。","RAM"],[163,"パソコン本体にあるCPUやROM，RAMなどの主要な電子部品を搭載したプリント基板。メインボードともいう。","マザーボード"],[164,"ディスプレイに映像を出力するための機能を，拡張ボードとしてマザーボードから独立させた装置。ビデオカードやグラフィックボードなどとも呼ばれる。","ビデオボード"],[165,"ビデオボードのGPUに搭載されている映像処理専用のメモリ。","VRAM"],[166,"不揮発性の半導体メモリを使った補助記憶装置。消費電力が少なく，衝撃にも強い。","フラッシュメモリ"],[167,"連続して変化する量を，時計の針の位置や音の波形などのように連続した量（連続値）で表現する概念のこと。","アナログ"],[168,"連続して変化する量を，一定の間隔で区切った数字や段階的な数値（離散値）で表現する概念のこと。","デジタル"],[169,"数値の表現で，１桁を２種類の数値（「０」または「１」）で表す２進法で表された数値。","２進数"],[170,"２進数の１桁のことで，情報の最小単位である。","ビット"],[171,"２進数の８桁分のまとまりのことで，通常，コンピュータではこれを情報の基本単位として扱う。","バイト"],[172,"ある進数（２進数や10進数など）で表記された数値を，別の進数での表記に変換すること。","基数変換"],[173,"処理速度の単位で，1，000（千）分の１秒のこと。1，000μs。","ms（ミリセカンド）"],[174,"処理速度の単位で，1，000，000（百万）分の１秒のこと。1，000ns。","μs（マイクロセカンド）"],[175,"処理速度の単位で，1，000，000，000（十億）分の１秒のこと。1，000ps。","ns（ナノセカンド）"],[176,"処理速度の単位で，1，000，000，000，000（一兆）分の１秒のこと。1，000fs。","ps（ピコセカンド）"],[177,"処理速度の単位で，1，000，000，000，000，000（千兆）分の１秒のこと。","fs（フェムトセカンド）"],[178,"記憶容量の単位で，約1，000（千）バイト（B）のこと。","KB（キロバイト）"],[179,"記憶容量の単位で，約1，000，000（百万）バイト（B）のこと。約1，000KB。","MB（メガバイト）"],[180,"記憶容量の単位で，約1，000，000，000（十億）バイト（B）のこと。約1，000MB。","GB（ギガバイト）"],[181,"記憶容量の単位で，約1，000，000，000，000（一兆）バイト（B）のこと。約1，000GB。","TB（テラバイト）"],[182,"記憶容量の単位で，約1，000,000，000，000,000（千兆）バイト（B）のこと。約1，000TB。","PB（ペタバイト）"],[183,"アナログデータをデジタルデータに変換するため，連続した値を一定の時間間隔に分割し，量として取り出すこと。","標本化"],[184,"標本化で取り出した量を，最も近い段階値にそろえて数値化すること。","量子化"],[185,"量子化した値を，２進数の「0」と「1」の組み合わせに置きかえること。","符号化"],[186,"プログラムやデータ，コンピュータを効率よく働かせるための操作方法などの総称。","ソフトウェア"],[187,"ハードウェアやソフトウェア，フォルダやファイルの種類，機能などを視覚的にわかりやすく表現した画面上の小さな絵文字。","アイコン"],[188,"ハードウェアやデータを管理・制御するソフトウェアで，基本ソフトウェアともいう。","オペレーティングシステム（OS）"],[189,"ワープロソフトや表計算ソフト，プレゼンテーションソフトなどのように，特定の目的に利用するためのソフトウェアで，応用ソフトウェアともいう。","アプリケーションソフトウェア"],[190,"コンピュータにソフトウェアを保存して，使用可能な状態にすることで，セットアップともいう。","インストール"],[191,"コンピュータからインストールしたソフトウェアを削除して，導入前の状態に戻すこと。","アンインストール"],[192,"ソフトウェアの設計図にあたるソースコードを無償で公開し，誰でもそのソフトウェアの改良，再配布を行えるようにしたソフトウェア。","オープンソースソフトウェア（OSS）"],[193,"ユーザが無料で自由に使用できるソフトウェア。著作権は放棄しておらず，再配布などに制限がある場合がある。","フリーウェア"],[194,"ユーザはネットワークなどから自由にソフトウェアを取得することができ，一定の試用期間内であれば料金を払わずに利用することができるもの。引き続き利用する場合は，料金を支払う必要がある。","シェアウェア"],[195,"使用する場所や組織などの条件を特定し，その範囲内で必要台数分のソフトウェアのコピーと使用を許可するもの。","サイトライセンス"],[196,"コンピュータの周辺機器を，オペレーティングシステム（OS）が制御するためのソフトウェア。","デバイスドライバ"],[197,"ソフトウェアのプログラムのなかに，誤りや欠陥，不具合があること。バグ（bug）とは，「虫」という意味の英単語である。","バグ"],[198,"バグの修正や小規模な更新のためのプログラム。「つぎ当て（する）」，「当て布（を貼る）」などの意味を持つ英単語である。","パッチ"],[199,"プログラムや文書データ，画像データなどコンピュータで扱うデータのまとまり。","ファイル"],[200,"データを記憶媒体に保存する際に，ファイルに付ける名前。","ファイル名"],[201,"文字データだけで構成されたファイルのこと。どのような機種のコンピュータでも共通して利用できるファイル形式で，txt・csv・html形式などがある。","テキストファイル"],[202,"画像や動画，音声を記録したファイル，特定のアプリケーションソフトウェアで作成されたファイルなどのこと。テキストファイル以外のすべてのファイル形式である。","バイナリファイル"],[203,"ハードディスクなどの記憶媒体を，OSの記録方式に合わせて，読み書きできる状態にすること。初期化，またはイニシャライズともいう。","フォーマット"],[204,"ハードディスクなどの記憶媒体で，ファイルを保存する場所のこと。ディレクトリともいう。","フォルダ"],[205,"階層化されたフォルダの最上位のフォルダのこと。","ルートフォルダ"],[206,"最上位のフォルダ以外のすべてのフォルダのこと。","サブフォルダ"],[207,"ファイル名の後に付けられる「.（ドット）」以降の文字列で，ファイルの種類を表している。","拡張子"],[208,"データを伝送するために，通信回線などを利用して接続された網状のシステム。小規模なLAN，大規模なWAN，世界中をつなぎ合わせたインターネットまで，さまざまな規模と種類がある。","情報通信ネットワーク"],[209,"複数のコンピュータや周辺装置を通信ケーブルなどの有線や無線で接続し，データ処理を行うこと。","データ通信"],[210,"音声など連続的な波形のアナログ信号が流れる通信回線。","アナログ回線"],[211,"「0」と「1」のデジタル信号が流れる通信回線。","デジタル回線"],[212,"限られた狭い範囲の構内ネットワークのこと。","LAN"],[213,"室内や建物内の端末を通信ケーブルで結んだネットワーク。","有線LAN"],[214,"室内や建物内の端末を電波による無線通信で結んだネットワーク。","無線LAN"],[215,"地理的に遠く離れているため，移動に費用と時間がかかる地点間を結ぶ広域的な通信ネットワーク。","WAN"],[216,"光信号を利用してデータ通信を行うための，プラスチックやガラスなどで作られた光学繊維。","光ファイバ"],[217,"無線LANの一種で，国際標準規格であるIEEE802.11にもとづいて通信を行う技術。機器間同士の相互接続を可能にする。業界団体であるWi-Fiアライアンスの規格のこと。","Wi-Fi"],[218,"無線で端末を接続するための電波中継機器。無線LANルータを経由して，いつでもインターネットに接続することが可能になる。","アクセスポイント"],[219,"世界中の企業や大学などのネットワークを，光ファイバケーブルやルータなどで接続した世界規模のネットワーク。パケット交換による障害に強い通信システム。","インターネット"],[220,"ワールド・ワイド・ウェブの略で，インターネット上で提供されているハイパーテキストシステム。","WWW"],[221,"インターネットの各種サービスを提供する接続業者。","プロバイダ"],[222,"ホスト名とも呼ばれ，ネットワーク上におけるコンピュータの識別に使われる文字列。ドメイン名の前に記述される「www」の部分にあたる。","サーバ名"],[223,"インターネット上のサーバに付けられた，ネットワークを識別するための人間にとってわかりやすい名前のこと。","ドメイン名"],[224,"コンピュータやルータなど，ネットワークに接続する機器に対して，それぞれが識別できるように割り当てた番号。","IPアドレス"],[225,"32ビットのIPアドレス。2の32乗で，約43億通りの表現が可能である。","IPv4"],[226,"128ビットのIPアドレス。2の128乗で，約340澗通りの表現が可能である。","IPv6"],[227,"インターネット上で用いられるIPアドレスで，重複があってはならない。","グローバルIPアドレス"],[228,"ある特定のLAN内で用いられるIPアドレス。","プライベートIPアドレス"],[229,"指定されたドメイン名を，通信に必要なIPアドレスに相互に変換する仕組み。","DNS"],[230,"インターネットで公開されているWebサーバ上にあり，ブラウザで閲覧可能な文書のまとまり。","Webページ"],[231,"HTMLなどで記述されているWebページをコンピュータで表示するためのソフトウェア。","ブラウザ"],[232,"インターネットにおいて，HTML文書や画像などが保存されているファイルの場所を示すアドレス。","URL"],[233,"HTML文書や画像などのWebページの情報を蓄積しておき，ブラウザからの要求に応じて，ネットワークを通じてWebページの情報を送信するサーバ。","Webサーバ"],[234,"Webページ上で，特定の文字列や画像をクリックすると，リンク先として指定した他のページへ即座に接続を切り替えて移動できる機能。","ハイパーリンク"],[235,"Webページを作成するためのマークアップ言語のこと。","HTML"],[236,"メールアドレスを使って実際の手紙のように，特定の相手と文字や画像などを送受信することができるもの。","電子メール"],[237,"電子メールの作成や送受信などを行うソフトウェア。","メーラ"],[238,"Webページのような装飾情報を持った形式のメール。","HTMLメール"],[239,"メーラの機能をそなえたメールサービスを行うサーバに，ブラウザでアクセスして利用することができるメール。","Webメール"],[240,"電子メールの送受信を行うサーバで，おもに送信用のSMTPサーバと受信用のPOP3またはIMAP4サーバから構成されているもの。","メールサーバ"],[241,"メールサーバで個人ごとの電子メールが保存される場所。","メールボックス"],[242,"ネットワーク上でコンピュータが行う通信に関する取り決めの規則。","プロトコル（通信規約）"],[243,"インターネットを利用するときの標準的なプロトコル。","TCP/IP"],[244,"ネットワークに接続したコンピュータに，自動的にIPアドレスなどを割り当てるプロトコル。","DHCP"],[245,"Webページの送受信に利用するプロトコル。","HTTP"],[246,"ネットワーク上でファイルを転送するためのプロトコル。","FTP"],[247,"メールの送信・転送に用いられるプロトコル。","SMTP"],[248,"メールの受信に用いられるプロトコル。","POP3"],[249,"メールをメールサーバ上で管理するプロトコル。","IMAP4"],[250,"自分のコンピュータにあるプログラムやデータを，ネットワークを通してインターネット上のサーバなどに転送し保存すること。","アップロード"],[251,"インターネット上のサーバに公開されているプログラムやデータを，ネットワークを通して自分のコンピュータに転送し保存すること。","ダウンロード"],[252,"インターネット上で公開されている膨大なWebページのなかから，目的のWebページを効率よく探し出すことができるシステム。","検索エンジン"],[253,"指定したキーワードを含むWebページを探し出す検索方法。","キーワード型検索"],[254,"分類されたカテゴリのなかから目的の項目を順にたどっていく検索方法。","ディレクトリ型検索"],[255,"検索エンジンによる検索結果で，自社のWebサイトを上位に表示させるための取り組みや工夫のこと。","SEO（検索エンジン最適化）"],[256,"電子メールの機能を利用して，多人数での連絡や情報共有などを行う仕組み。","メーリングリスト"],[257,"メーラで，電子メールを直接送信したい相手のメールアドレスを入力する場所。","TO"],[258,"メーラで，本来の電子メールを送信したい相手（TOで指定）以外の人にも，同じ内容のメール（写し）を送信したいときにメールアドレスを入力する場所。ここに入力したメールアドレスは，すべての受信者に表示される","CC"],[259,"メーラで，TOで指定した相手以外にも，同じ内容のメール（写し）を送信したいときにメールアドレスを入力する場所。ここに入力したメールアドレスは，受信者以外の他の受信者には表示されない。","BCC"],[260,"電子メールの本文と一緒に送付される，送信者が指定したファイル。","添付ファイル"],[261,"電子メールで，ファイルサイズが大きい添付ファイルを送る場合などに，必要に応じて送信前に，OSの機能や特定のソフトウェアでファイルサイズを減らすこと。","圧縮"],[262,"圧縮されたファイルを，同じ圧縮形式を扱えるOSやソフトウェアでもとの状態に復元すること。","解凍"],[263,"データを完全にもとの状態に戻すことができる圧縮方法。","可逆圧縮"],[264,"画像や音声などを高い圧縮率で保存する代わりに，完全な復元を前提としない圧縮方法。","非可逆圧縮"],[265,"インターネットを通じてコンピュータに出入りする情報を監視し，コンテンツ（内容）に問題があるものを排除・遮断して通信させない技術。","コンテンツフィルタリング"],[266,"コンテンツフィルタリングで，問題のあるサイトを登録し，それ以外のサイトなどの閲覧を許可する方式。","ブラックリスト方式"],[267,"コンテンツフィルタリングで，問題のないサイトのみを登録し，それ以外のサイトなどの閲覧を拒否する方式。","ホワイトリスト方式"],[268,"ネットワークを通じて正規の利用権限を持たない悪意のある第三者が，遠隔操作で情報システムの破壊やシステム機能の停止，データの改ざんや詐取などの不正な行為を行うこと。","サイバー攻撃"],[269,"他人のコンピュータやコンピュータシステムに，被害を与える目的で作られた悪意のあるソフトウェアの総称。","マルウェア"],[270,"プログラムの一部に組み込まれて動作し，プログラムが実行されると不正な処理を行うほか，自分で自分のコピーを作って増殖（自己増殖）するマルウェア。単体では活動できないので，寄生するファイルやソフトウェアが必要となる","コンピュータウイルス"],[271,"利用者に関する情報を収集して，外部の企業や個人に送信するマルウェア。","スパイウェア"],[272,"スパイウェアの中で，パソコンのキーボード操作を監視して情報を盗み出すマルウェア。","キーロガー"],[273,"一見無害なファイルやソフトウェアを装ってコンピュータに侵入し，外部から不正な操作を行うマルウェア。","トロイの木馬"],[274,"コンピュータシステムに自分で自分のコピーを大量に作成（自己増殖）して，さまざまな不具合を起こすマルウェア。独立したプログラムであり，単体で存在・活動することができる。","ワーム"],[275,"感染するとコンピュータ内に保存しているデータが暗号化されて使えなくなり，もとに戻すことと引き換えに，身代金を要求するマルウェア。","ランサムウェア"],[276,"コンピュータシステムの弱点やソフトウェアのバグのなかで，特にセキュリティ上の欠陥のこと。","セキュリティホール"],[277,"コンピュータやネットワーク機能，セキュリティへの脅威やリスクとなる事柄で，重大な結果につながりかねない，事故の一歩手前の状態などのこと。","インシデント"],[278,"相手の同意なしに一方的に送り付けて，受信者が不快な思いをするような電子メールの総称。","迷惑メール"],[279,"不特定多数の受信者に対して，一方的に大量に発信される広告や勧誘などを内容とした迷惑メール。","スパムメール"],[280,"自分に着信したメールを，誰かに転送しないと不幸になるなどと巧妙な文面を用いて，受信者に対して不特定多数への転送を促す迷惑メール。","チェーンメール"],[281,"ポップアップ広告やバナー広告を表示させて，収益を得ることを目的としたソフトウェア。個人情報を盗み出すなど，悪質なものも存在する。","アドウェア"],[282,"情報の機密性，完全性，可用性を維持すること。","情報セキュリティ"],[283,"情報セキュリティを確保するため，どのような情報をどのような脅威から守るか，責任者，該当する法令や教育などもあわせ，具体的な対策をまとめたもの。","情報セキュリティポリシー"],[284,"情報セキュリティを確保するため，対策をシステム化して継続的に改善していくための仕組み。","情報セキュリティマネジメントシステム（ISMS）"],[285,"企業の内部情報や個人情報などにアクセスする権限がない人には情報を操作させないようにし，外部に情報を流出させないこと。","機密性"],[286,"情報が外部の第三者に意図しない内容に書きかえられないようにし，最新で正しく使えること。","完全性"],[287,"必要な情報へのアクセス権限を持っている人に対していつでも利用可能にし，必要なときにアクセスすることができること。","可用性"],[288,"データのコピーを，外付けハードディスクやUSBメモリ，クラウドなどの別の記憶媒体に保存すること。","バックアップ"],[289,"すべてのデータのコピーを記録するバックアップ方式。","フルバックアップ"],[290,"前回のフルバックアップからの変更点（データの追加や更新）のみを記録するバックアップ方式。","差分バックアップ"],[291,"コンピュータ内部でやり取りされるデータとパターンファイル（ウイルス定義ファイル）を比較し，ウイルスを検出して除去するソフトウェア。","ウイルス対策ソフトウェア"],[292,"マルウェアの特徴を記録したウイルス検出用のファイル。","パターンファイル（ウイルス定義ファイル）"],[293,"ソフトウェアを最新の状態に更新すること。","アップデート"],[294,"ソフトウェアにセキュリティ上の弱点（セキュリティホール）が発見された際に，利用者に配布される修正プログラム。","セキュリティパッチ"],[295,"コンピュータやネットワークを利用するときに行う本人確認のこと。","認証"],[296,"本人確認に，指紋認証や静脈パターン認証，虹彩認証，声紋認証，顔認証，網膜認証などがある認証の方法。","生体認証"],[297,"本人確認に，複数の異なる要素を組み合わせて認証を行う方法。","多要素認証"],[298,"認証で，「知識」（本人が知っていること），「所有」（本人が持っているもの），「生体」（本人の身体的な特徴）の三つの要素のこと。","認証の三要素"],[299,"本人確認に，２回以上の認証を連続して行う方法。認証の回数が重要となるので，認証の要素の組み合わせは同じでもかまわない。","多段階認証"],[300,"１回の認証で，複数の異なるソフトウェアやサービスなどを利用できるようにする仕組み。","シングルサインオン（SSO）"],[301,"認証を受けて，コンピュータの利用やネットワークサービスの利用を開始する操作。","ログイン"],[302,"コンピュータの利用やネットワークサービスの利用を終了し，認証を解除する操作。","ログアウト"],[303,"本人確認に用いるパスワードとして，短時間（数十秒から数分）のみ有効な，その場限りの文字列を生成して用いる方法。","ワンタイムパスワード"],[304,"コンピュータやネットワークを利用できる権限。","アクセス権"],[305,"利用者によってアクセス権を制限すること。","アクセス制限"],[306,"ファイルの追加・変更・削除などのすべての操作が可能なアクセス権。","フルコントロール"],[307,"変更や削除を制限したアクセス権。","読み取り専用"],[308,"表示を制限したアクセス権。","書き込み専用"],[309,"インターネットなどのネットワークを通じて文書や画像などをやり取るする際に，通信途中で第三者に盗み見られないように，解読できないデータに変換すること。","暗号化"],[310,"暗号化されたデータのこと。","暗号文"],[311,"暗号化された文を，正規の受信者がもとの文（平文）に戻すこと。","復号"],[312,"送信者（暗号化する側）と受信者（復号する側）が，同じ鍵を使用する暗号方式。","共通鍵暗号方式"],[313,"暗号化と復号に，異なる鍵を使用する暗号方式。","公開鍵暗号方式"],[314,"共通鍵暗号方式や公開鍵暗号方式などを組み合わせた，Web上の暗号化の通信方式。","TLS（SSL/TLS）"],[315,"データ暗号化機能を，HTMLファイルなどを転送するときに用いるプロトコルのHTTPに付加したもの。","HTTPS"],[316,"日常生活で使われる署名と同じように，コンピュータ上で本人であることを識別し，確認するためのもの。紙文書での印やサインに相当する。","電子署名"],[317,"公開鍵暗号方式を利用した電子署名を実現する具体的な仕組み。","デジタル署名"],[318,"電子商取引で利用される暗号化通信などで，必要となる電子証明書（デジタル証明書）を発行する機関。","認証局（CA）"],[319,"データを収集し，整理，集計，分析をすることで，傾向や関係性をつかみ，分析結果を解釈し，予測を行うことで，意思決定などに活用すること。","統計分析"],[320,"分類や種類など数値では表せないデータ。","質的データ（定性的データ）"],[321,"数値として表されるデータ。","量的データ（定量的データ）"],[322,"順位や大小を示すものではなく，データを区別するために使われる尺度。","名義尺度"],[323,"順序関係があるが，数値の間隔が一定ではない尺度。","順序尺度"],[324,"順序関係があり，間隔が一定であり，値0に意味がない尺度。","間隔尺度"],[325,"順序関係，等間隔の性質に加え，値0に意味がある尺度。","比例尺度（比率尺度）"],[326,"調査対象全体を対象に調査をすること。","全数調査"],[327,"調査対象の一部を対象に調査すること。","標本調査"],[328,"統計調査を実施する際に，調査対象となる全体のこと。","母集団"],[329,"標本調査において，実際に調査を実施する調査対象の一部のこと。","標本"],[330,"全数調査を実施せず，標本調査を実施したことによって生じる誤差のこと。","標本誤差"],[331,"他のデータと比較すると，極端に大きいまたは小さい値で，明らかに異なる値のこと。","外れ値"],[332,"データの収集や作成の際に，未入力や誤入力などにより，データが存在していない状態のこと。","欠損値"],[333,"さまざまな調査から得られたデータ全体の特性を数量的に示す際に用いられる値。","代表値"],[334,"個々のデータの分布やばらつきを把握するための基本的な指標。","偏差"],[335,"偏差を２乗し，得られた値の平均値で求められ，データ全体のばらつきを把握するための指標。","分散"],[336,"分散の平方根で求められ，データ全体のばらつきを把握するための指標。","標準偏差"],[337,"データを区間（階級またはクラス）ごとに分け，各区間に含まれるデータの数（度数または頻度）を集計した表。","度数分布表"],[338,"横軸にデータの区間（階級またはクラス），縦軸に各区間に含まれるデータ数（度数または頻度）を棒状の図で表現したグラフ。","ヒストグラム"],[339,"長方形（箱）と線（ひげ）で構成された図。データのばらつきを視覚的に確認することができる。","箱ひげ図"],[340,"二つの項目をＸ軸とＹ軸に点としてプロットしたグラフ。","散布図"],[341,"一方の項目が増加（減少）すると，もう一方の項目も増加（減少）する傾向が見られ，二つの項目が互いに関連している状態。","相関関係"],[342,"一方の項目が増加すると，もう一方の項目が増加する傾向のこと。","正の相関"],[343,"一方の項目が増加すると，もう一方の項目が減少する傾向のこと。","負の相関"],[344,"一方の項目の増減と，もう一方の項目の増減に関係性が見られない傾向のこと。","無相関"],[345,"二つの項目の相関関係の強さを示す指標。","相関係数"],[346,"特定の項目を大きい順に並べ，その累計比率からＡグループ，Ｂグループ，Ｃグループに分類し，分析する方法。","ABC分析"],[347,"特定の項目を基準に大きい順に並べたものを棒グラフ，その累計比率を折れ線グラフで表した複合グラフ。","パレート図"],[348,"時間経過に伴うデータを等間隔に収集し，統計的手法を用いて分析する方法。","時系列分析"],[349,"データの大きさを棒の長さで示し，データを視覚的に比較することに適したグラフ。","棒グラフ"],[350,"データ全体を円，各データの大きさを扇形の面積で示し，全体に対する割合を比較することに適したグラフ。","円グラフ"],[351,"横軸に時系列データ，縦軸にデータ量を示し，それぞれのデータの値を線で結び，データの変化を表現することに適したグラフ。","折れ線グラフ"],[352,"棒グラフと折れ線グラフなど，異なる種類のグラフを同一のグラフに組み合わせることで，複数の項目を同時に比較することに適したグラフ。","複合グラフ"],[353,"中心を０（ゼロ）として目盛りを定め，放射状に伸びる軸に，データの値を線で結び，データ全体のバランスを表現することに適したグラフ。","レーダーチャート"],[354,"データの値と累計値，移動合計（12か月間の合計値）を折れ線グラフで示し，データ全体の推移と傾向を視覚的に把握するのに適したグラフ。","Ｚグラフ"],[355,"物事を直感や感覚に頼らず，筋道を立てて整理し，根拠となる理由にもとづいて合理的に判断し，矛盾のない結論を導き出す思考法。","ロジカルシンキング"],[356,"課題や問題を細かく分解して階層化することで，全体の把握や原因と結果を整理する手法。","ロジックツリー"],[357,"問題や情報を整理する際に，重複や漏れがなく，かつ網羅的に分類しようとする考え方。","MECE"],[358,"複数の条件と結果の対応関係を整理し，表形式にまとめたもの。","デシジョンテーブル"],[359,"プロジェクトの進行状況を視覚的に表したツールで，縦軸に作業内容や担当者など，横軸に日時や進捗状況などを配置し，横棒で表した表。","ガントチャート"],[360,"企業の置かれている状況について，内部要因と外部要因を四つの要素で分析することで，企業の現状を把握し，今後の経営戦略立案に活かす方法。","SWOT分析"],[361,"ある特定の問題に対して，結果と原因の因果関係を体系的に整理し，視覚的にまとめた図。","特性要因図"],[362,"問題解決や業務改善を継続的に実施するための手法。","PDCA"],[363,"問題の解決策や新しいアイディアを生み出す発想法であり，「批判禁止」，「自由奔放」，「質より量」，「結合・便乗・発展」という四つの基本原則により実施される。","ブレーンストーミング"],[364,"多くの意見や情報を言語化，グループ化を通じて整理することで可視化し，課題に対する分析結果を文章化することで，問題解決の道筋を明確にする手法。","KJ法"],[365,"企業の商品やサービスなどを市場成長率と市場占有率の二つの軸から分析し，四つのカテゴリーに分類することで，企業の経営資源の最適な配分を判断する分析手法。","PPM分析"],[366,"現実の状況などをコンピュータ上で仮想的に再現し，結果の予測や分析などをする手法。","シミュレーション"],[367,"複雑な事象や構造，関係性などを単純化し，本質を理解しやすく表すこと。","モデル化"],[368,"時間の経過で変化するシステムなどを表すモデル。","動的モデル"],[369,"時間の経過で変化しないシステムなどを表すモデル。","静的モデル"],[370,"規則的な現象や不確定な事象のない，確率を含まない方程式などで表せるモデル。","確定的モデル"],[371,"不規則な現象や不確定な事象について，確率の視点で表したモデル。","確率的モデル"],[372,"乱数を用いて問題解決を行う確率的な手法。","モンテカルロ法"],[373,"問題解決するための具体的な処理手順や計算方法。","アルゴリズム"],[374,"コンピュータに対して，特定の作業を実行させるための命令を記述したもの。","プログラム"],[375,"コンピュータに命令を伝えるための言語。","プログラム言語"],[376,"コンピュータ言語で，コンピュータに特定の処理を行うプログラムを記述すること。","プログラミング"],[377,"アルゴリズムの流れにそって順番に命令を実行し，計算過程や変数の内容などを確認すること。","トレース"],[378,"プログラムの制御構造で，「順次」「選択」「繰り返し」という基本的な処理のこと。","基本制御構造"],[379,"プログラムの制御構造で，上から順番に処理を実行する構造。","順次構造"],[380,"プログラムの制御構造で，条件によって異なる処理を実行する構造。","選択構造"],[381,"プログラムの制御構造で，特定の処理を繰り返し実行する構造。","繰り返し構造"]],"groups":[{"lo":1,"hi":39,"title":"情報処理の重要性","symbol":"bulb","tone":"#148574","tint":"#e0f6ef","parent":"企業活動と情報処理"},{"lo":40,"hi":82,"title":"コミュニケーションと情報デザイン","symbol":"chat","tone":"#326cce","tint":"#e7f1ff","parent":"企業活動と情報処理"},{"lo":83,"hi":118,"title":"情報モラル","symbol":"scales","tone":"#6e4bd9","tint":"#f0ebff","parent":"企業活動と情報処理"},{"lo":119,"hi":166,"title":"コンピュータシステムの概要①","symbol":"cpu","tone":"#167caa","tint":"#e1f4ff","parent":"ネットワーク"},{"lo":167,"hi":207,"title":"コンピュータシステムの概要②","symbol":"database","tone":"#c0507b","tint":"#ffe8f1","parent":"ネットワーク"},{"lo":208,"hi":249,"title":"情報通信ネットワークの仕組みと構成","symbol":"network","tone":"#9664cc","tint":"#f4eaff","parent":"ネットワーク"},{"lo":250,"hi":264,"title":"情報通信ネットワークの活用","symbol":"globe","tone":"#c26b1e","tint":"#fff0dc","parent":"ネットワーク"},{"lo":265,"hi":318,"title":"情報セキュリティの確保と法規","symbol":"shield","tone":"#405fcc","tint":"#e8eeff","parent":"ネットワーク"},{"lo":319,"hi":348,"title":"ビジネスと統計","symbol":"trend","tone":"#cf5c49","tint":"#ffebe6","parent":"ビジネスと統計"},{"lo":349,"hi":354,"title":"表・グラフの作成と情報の分析","symbol":"chart","tone":"#148260","tint":"#def6ec","parent":"ビジネスと統計"},{"lo":355,"hi":381,"title":"問題の発見と解決の方法","symbol":"target","tone":"#5961c9","tint":"#ecebfd","parent":"ビジネスと統計"}]}}</script>
+<script>
+'use strict';
+(() => {
+const initialCourse = 'kiso';
+const $ = id => document.getElementById(id);
+const paths = {
+  book:'M12 6C9 3.5 5 3.5 2 4.5v15c3-1 7-1 10 1.5 3-2.5 7-2.5 10-1.5v-15c-3-1-7-1-10 1.5Zm0 0v15',
+  bookmark:'M6 3h12v18l-6-4-6 4Z',
+  shuffle:'M3 6h2c5.5 0 8.5 12 14 12h2m-3-3 3 3-3 3M3 18h2c2.1 0 3.6-1.8 4.7-3.5M14.2 9C16 6.5 17.3 6 19 6h2m-3-3 3 3-3 3',
+  order:'M9 5h12M9 12h12M9 19h12M3 4l1-1v4m-2 5c0-2 3-2 3-.4L2.5 14H5M2.5 17.5H5l-1.5 1.4c2.7 0 1.9 3.3-1.1 2.1',
+  history:'M3 4v5h5M3.5 9a9 9 0 1 1 0 6M12 7v5l4 2',
+  close:'M6 6l12 12M6 18 18 6',
+  home:'M3 10 12 2.8 21 10v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2Z',
+  check:'m4 12 5 5L20 6',
+  again:'M4 11a8 8 0 1 0 8-7H4m4-3L4 4l4 4',
+  search:'M18 10.5A7.5 7.5 0 1 1 3 10.5 7.5 7.5 0 0 1 18 10.5ZM16 16l5 5',
+  chevron:'m6 9 6 6 6-6',
+  eye:'M2 12s3.4-7 10-7 10 7 10 7-3.4 7-10 7-10-7-10-7Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  scales:'M12 2v18M7 21h10M3 7l9-2 9 2M5 7 2 14h6L5 7ZM2 14a3 3 0 1 0 6 0M19 7l-3 7h6l-3-7Zm-3 7a3 3 0 1 0 6 0',
+  cpu:'M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm2 4h6v6H9ZM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3',
+  file:'M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v7h7M8 13h8m-8 4h6',
+  network:'M9 3h6v5H9ZM2 16h6v5H2Zm14 0h6v5h-6Zm-4-8v4M5 16v-4h14v4',
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20m-10-10q-8 10 0 20 8-10 0-20Z',
+  database:'M4 6a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0ZM4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0',
+  shield:'M12 2a19 19 0 0 0 8 3v6q0 7-8 11-8-4-8-11V5a19 19 0 0 0 8-3Zm-3.5 10 2.3 2.3 4.7-5',
+  lock:'M5 10h14q2 0 2 2v7q0 2-2 2H5q-2 0-2-2v-7q0-2 2-2Zm2 0V7a5 5 0 1 1 10 0v3m-5 4v3',
+  presentation:'M2 3h20M4 3v13h16V3m-8 13v5m-4 1 4-3 4 3M8 12l3-3 2 2 3-4',
+  table:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 9h18M3 15h18M9 9v12m6-12v12',
+  formula:'M15 4c-2.2-2.2-5-1-5.6 2L7 18q-1 5-5 2M5 10h8m1 2 7 8m0-8-7 8',
+  chart:'M21.5 14A9 9 0 1 1 10 2.5V14Zm-8-12v8.5H22A9.6 9.6 0 0 0 13.5 2Z'
+};
+function icon(name) {
+  const i = document.createElement('i');
+  i.dataset.icon = name;
+  draw(i);
+  return i;
+}
+function draw(i) {
+  i.setAttribute('aria-hidden','true');
+  const name = i.dataset.icon;
+  i.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(name==='order'?1.75:1.85)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
+}
 
-    // ▼ CSVデータ（問題, 答え, 小項目）
-    const csvText = `
-事実や事象を記録したもののことであり，それを文字や数値などのまとまりとして表現したもの。,データ,【情報処理の重要性】
-物事の内容や様子を示し，行動や意思を決めるときの判断材料となることがらのことで，それを文字や図，画像，音声，映像などを使って表現したもの。,情報,【情報処理の重要性】
-情報が消えずに残り続ける特性のこと。,残存性,【情報処理の重要性】
-情報が簡単に複製（コピー）できる特性のこと。,複製性,【情報処理の重要性】
-情報が拡散しやすい特性のこと。,伝播性,【情報処理の重要性】
-さまざまなデータを集めて整理・計算などの加工を行い，利用者が必要とする新しい情報を得る手続き。,情報処理,【情報処理の重要性】
-コンピュータなどの電子機器を使って情報を処理，伝達する技術の総称。,情報通信技術（ICT）,【情報処理の重要性】
-文字や音声，画像，動画などを，２進数のデータに変換すること。,デジタル化,【情報処理の重要性】
-あらかじめ決められた命令に従って，計算や判断などの処理を電子的に行う装置。,コンピュータ,【情報処理の重要性】
-コンピュータや通信機器など，複数の機器や機能が連係して情報処理を行う仕組み。,情報システム,【情報処理の重要性】
-他のコンピュータなどからの要求に対して，サービスを提供する機能を持ったコンピュータ。,サーバ,【情報処理の重要性】
-ある目的のために集めた大量のデータを一元的に管理し，利用しやすい形に整理・統合し，手軽に情報を利用できるようにしたデータの集まり。,データベース,【情報処理の重要性】
-情報技術の発展によって，経済の発展と社会的課題の解決を両立させ，人間が中心の安心・安全で持続可能な新しい情報社会。,高度情報通信社会,【情報処理の重要性】
-従来のデータベースソフトウェアなどでは記録や保管，解析が難しいような多様で大量なデータの集合。,ビッグデータ,【情報処理の重要性】
-インターネットを利用して，会員同士が交流し，社会的つながりを構築する機能を提供するサービス。,SNS,【情報処理の重要性】
-コンピュータに学習データを与えて答えを求めさせ，その答えを評価する訓練を繰り返すことにより，データからより正確な答えを導くための規則性やパターン（学習モデル）を自動的に学習させる手法。,機械学習,【情報処理の重要性】
-音声や画像の認識，推理にもとづく判断など，人間に近い処理能力をコンピュータに持たせようとする技術の総称。,人工知能（AI）,【情報処理の重要性】
-人工衛星からの電波を受信することで，地球上の位置（経度・緯度・高度）を測定できるシステム。,GPS,【情報処理の重要性】
-横方向に並んだ直線の太さや間隔により，データを表したもの。,バーコード,【情報処理の重要性】
-JIS（日本産業規格）によって規格化された商品識別コード。事業者コード（上位２桁は日本では「49」または「45」），商品アイテムコード，チェック用コードの順に，13桁または８桁の数値で構成されている。,JANコード,【情報処理の重要性】
-縦横の二方向に情報を持つコード。横方向にしか情報持たないバーコードよりも数百倍の情報を記録することができる。,二次元コード,【情報処理の重要性】
-日本のデンソーウェーブが開発した二次元コードの形式。日本で最も普及しており，事実上の標準となっている。,QRコード,【情報処理の重要性】
-販売店のレジでバーコードを読み取ることで，売上情報を収集し記録する仕組み。販売時点情報管理システムともいう。,POSシステム,【情報処理の重要性】
-さまざまな「モノ（物）」がインターネットに接続され，相互に情報交換する仕組み。,IoT,【情報処理の重要性】
-カードの内部にICチップとアンテナを内蔵し，電波を利用してデータの送受信をするICカード。,非接触型ICカード,【情報処理の重要性】
-パソコンやスマートフォンなどを用いてインターネット経由で，銀行などの金融機関の各種金融サービスを利用すること。,インターネットバンキング,【情報処理の重要性】
-金融機関などが設置・運用している機器のことで，現金自動預払機と呼ばれる。,ATM,【情報処理の重要性】
-パソコンやスマートフォンなどから，インターネット上のショッピングサイトで商品を注文し，購入する仕組み。,オンラインショッピング,【情報処理の重要性】
-企業間をオンラインで結んだ受発注システム。,電子発注システム（EOS）,【情報処理の重要性】
-インターネットなどの通信ネットワークを利用して，商取引の契約や代金の決済などを行う取引の形態。,電子商取引（EC）,【情報処理の重要性】
-インターネットなどのネットワークを通じ，サーバやソフトウェアなど，コンピュータシステムに必要な機能を，必要に応じて利用できるサービスの形態。,クラウドコンピューティング,【情報処理の重要性】
-顧客が必要とするソフトウェアの機能を，必要なときに必要な分だけをインターネット経由でサービスとして提供する形態。,SaaS,【情報処理の重要性】
-OSやプログラム言語など，ソフトウェアを構築および稼働させるための土台となるプラットフォーム（開発環境）を，インターネット経由でサービスとして提供する形態。,PaaS,【情報処理の重要性】
-コンピュータシステムを構築および稼働させるためのハードウェア基盤（インフラ機能）を，インターネット経由でサービスとして提供する形態。,IaaS,【情報処理の重要性】
-蓄積された大量のデータをAIや統計学などを活用して分析し，新たな規則性や傾向，未知の知見などを得ること。,データマイニング,【情報処理の重要性】
-データマイニングの手法を応用したもので，定型化されていない文字情報（テキストデータ）の集まりから，何らかの未知の有用な知見を見つけ出すこと。,テキストマイニング,【情報処理の重要性】
-CGや音響技術などを利用し，人間の視覚や聴覚，触覚に働きかけ，空間や物体，時間に関する現実感を人工的に作り出す技術。,仮想現実（VR）,【情報処理の重要性】
-現実の風景に，CGなどで作成されたデジタル情報を重ね合わせ，人間の現実認識を強化する技術。,拡張現実（AR）,【情報処理の重要性】
-CGなどで作られた仮想世界と実際の現実世界を，組み合わせて融合させる技術。VRとARを複合したもの。,複合現実（MR),【情報処理の重要性】
-効果的な情報発信やコミュニケーション，問題解決のために情報を整理し，受け手のことを考えてわかりやすく伝達したり，操作性を高めたりするなど情報を設計（デザイン）すること。,情報デザイン,【コミュニケーションと情報デザイン】
-人と人との間で，感情や思考，情報を伝達すること。,コミュニケーション,【コミュニケーションと情報デザイン】
-言語や国籍，年齢，性別，障がいの有無を問わず，すべての人にとって使いやすい製品や生活しやすい環境を設計すること。,ユニバーサルデザイン,【コミュニケーションと情報デザイン】
-機器やソフトウェア，Webページなどの使いやすさ，使い勝手のことで，利用者の満足度の度合いを表す概念。,ユーザビリティ,【コミュニケーションと情報デザイン】
-Webページや情報サービスなどにおいて，障がいのある人や高齢者などでも，身体の状態や能力の違いにかかわらず，提供されている情報に問題なくアクセスし，同じように利用できる度合いを表す概念。,アクセシビリティ,【コミュニケーションと情報デザイン】
-アイコンやボタンなど，利用者が実際にコンピュータなどの画面を見たり触れたりする部分のこと。CUIとGUIがある。,ユーザインタフェース,【コミュニケーションと情報デザイン】
-情報や指示，案内などを単純化された絵や図形で表したもの。,ピクトグラム,【コミュニケーションと情報デザイン】
-情報の伝達や記録に用いられる媒体，情報を表現する手段や情報を送受信する仕組み，組織など。情報が届けられた際にかかわったすべてのもの。,メディア,【コミュニケーションと情報デザイン】
-情報の受け手が，情報の信頼性や信ぴょう性を正しく理解・分析し，メディアからの情報を主体的に読み解く能力やメディアにアクセスして活用する能力，メディアを通じてコミュニケーションを行う能力などの総称。,メディアリテラシー,【コミュニケーションと情報デザイン】
-情報を人々に伝える新聞，雑誌，ラジオやテレビ放送，電話やインターネットなどのこと。,情報メディア,【コミュニケーションと情報デザイン】
-情報を表現する文字や図形，音声，静止画，動画などのこと。,表現メディア,【コミュニケーションと情報デザイン】
-情報を保存して伝達する記録メディアと，情報を時間や空間をこえて伝達する通信メディアの二つがあるもの。,伝達メディア,【コミュニケーションと情報デザイン】
-紙，CD，DVD，BD，フラッシュメモリ，ハードディスクドライブ，SSD，クラウドなどのこと。,記録メディア,【コミュニケーションと情報デザイン】
-通信機器や電話回線，LANケーブルや光ファイバケーブルなど有線の通信ケーブル，さらにパソコンやスマートフォンなどで使う無線の電波などのこと。,通信メディア,【コミュニケーションと情報デザイン】
-文章の読みやすさのこと。素早く正確に読み取れるか，長文を読んでも疲れにくいかなどが重要となる。,可読性,【コミュニケーションと情報デザイン】
-文字の認識のしやすさのこと。文字や図形を見たときに瞬時に認識できるか，見やすいかなどが重要となる。,視認性,【コミュニケーションと情報デザイン】
-文字や文章のわかりやすさのこと。他の文字と判別しやすいか，正確に意味が伝わるか，誤読が少ないかなどが重要となる。,判読性,【コミュニケーションと情報デザイン】
-文字の書体（デザイン）のこと。,フォント,【コミュニケーションと情報デザイン】
-フォントで，明朝体やゴシック体，POP体，丸ゴシック体，楷書体などさまざまなものがあるもの。,和文フォント,【コミュニケーションと情報デザイン】
-フォントで，文字の先端に小さな飾り（セリフ）のついたセリフ体と飾りがないサンセリフ体などがあるもの。,欧文フォント,【コミュニケーションと情報デザイン】
-フォントで，すべての文字を同じ幅で表現したもの。,等幅フォント,【コミュニケーションと情報デザイン】
-フォントで，文字ごとに最適な幅が設定されたもの。,プロポーショナルフォント,【コミュニケーションと情報デザイン】
-フォントで，ユニバーサルデザインにもとづき，判読性が高くなるように見やすさ，使いやすさに配慮や工夫が施されたもの。,ユニバーサルデザインフォント（UDフォント）,【コミュニケーションと情報デザイン】
-文字の大きさ・サイズのこと。,ポイント,【コミュニケーションと情報デザイン】
-フォントの線の太さのこと。,ウエイト,【コミュニケーションと情報デザイン】
-色または色合い，彩りのこと。,色彩,【コミュニケーションと情報デザイン】
-赤・青・黄といった色合いの種類（色味）の違いのこと。,色相,【コミュニケーションと情報デザイン】
-色の明るさの度合いのこと。,明度,【コミュニケーションと情報デザイン】
-色の鮮やかさの度合いのこと。,彩度,【コミュニケーションと情報デザイン】
-色相，明度，彩度の三つをまとめたもので，色が持つ三つの性質。,色の三属性,【コミュニケーションと情報デザイン】
-代表的な色相を円環状に並べたもの。,色相環,【コミュニケーションと情報デザイン】
-色相環で，隣り合う色のこと。,類似色,【コミュニケーションと情報デザイン】
-色相環で，真正面で向き合っている色のこと。,補色,【コミュニケーションと情報デザイン】
-色を一定の形式の符号で表したもの。代表的なものとして，Webセーフカラーがある。,色コード,【コミュニケーションと情報デザイン】
-プリンタやイメージスキャナで画像などを表示する，色の情報を持たないデジタルデータの最小単位の点。,ドット,【コミュニケーションと情報デザイン】
-画像のドットの密度を表す解像度の単位。,dpi,【コミュニケーションと情報デザイン】
-ディスプレイで画像などを表示する，色の情報を持ったデジタルデータの最小単位の点。,ピクセル（画素）,【コミュニケーションと情報デザイン】
-画像のピクセルの密度を表す解像度の単位。,ppi,【コミュニケーションと情報デザイン】
-コンピュータのディスプレイやスマートフォンの画面などで，発光によって見える色で，R（赤），G（緑），B（青）の３色，RGBのこと。,光の三原色,【コミュニケーションと情報デザイン】
-RGBの３色の色をまぜ合わせることで新しい色を作り出す方法。光を重ねるごとに明るくなり，最終的に白になる。,加法混色,【コミュニケーションと情報デザイン】
-印刷物などで，光が物体にあたって反射した光によって見える色で，C（シアン），M（マゼンタ），Y（イエロー）の３色，CMYのこと。,色の三原色,【コミュニケーションと情報デザイン】
-CMYの３色の色をまぜ合わせることで新しい色を作り出す方法。光が吸収されて色を重ねるごとに暗くなり，最終的に黒に近づく。,減法混色,【コミュニケーションと情報デザイン】
-印刷においてCMYの３色に，黒専用のインクであるK（キープレート）を加えた４色を基本とし，あらゆる色彩を表現するもの。,CMYK,【コミュニケーションと情報デザイン】
-情報社会において情報を扱う人が守るべき正しい行動の基準や基本的な考え方，態度のこと。,情報モラル,【情報モラル】
-情報機器やインターネットなどのデジタル技術に触れたり使いこなしたりできる人と，そうでない人の間に生じる機会や貧富，社会的地位などの格差。,デジタルデバイド,【情報モラル】
-情報機器に過度に依存し，または過度に没頭しすぎることが原因で生じる精神的・身体的な不調のこと。,テクノ依存症,【情報モラル】
-仕事で情報機器を活用することに適応できないことが原因で生じる精神的・身体的な不調のこと。,テクノ不安症,【情報モラル】
-インターネットの使用を自分でコントロールできなくなり，長時間にわたって利用することで日常生活に支障をきたす状態。,インターネット依存（ネット依存）,【情報モラル】
-実在する金融機関や企業などを装った偽の電子メールやWebサイトで，IDやパスワード，クレジットカードの番号，キャッシュカードの暗証番号などの個人情報を不正に入手する犯罪行為。,フィッシング詐欺,【情報モラル】
-Webサイトのバナー広告や一方的に送られてきたメールのURLなどを１回クリックしただけで，実際には利用していないWebサイトの使用料や会員登録の料金などを，不当な金額で請求する詐欺行為。,ワンクリック詐欺,【情報モラル】
-青少年の健全な育成をさまたげるような情報や，犯罪につながる情報を掲載しているWebサイト。,有害サイト,【情報モラル】
-コンピュータシステムにおいて，利用者本人を識別するための数値や文字列。,ID（ユーザID）,【情報モラル】
-ユーザIDが，正当な利用者以外に不正に使用されないように設定する暗証番号。,パスワード,【情報モラル】
-他人のユーザIDなどを不正に利用し，その人のふりをしてネットワーク上で活動すること。,なりすまし,【情報モラル】
-利用権限のないコンピュータシステムへ侵入したり，利用したりすること。,不正アクセス,【情報モラル】
-利用権限のないコンピュータへの侵入および利用を禁止する法律。,不正アクセス禁止法,【情報モラル】
-個人の権利や利益を保護することを目的とし，個人情報を適切に扱うために定められた法律。個人情報を扱うすべての事業者に対して適用される。,個人情報保護法,【情報モラル】
-ある特定の生存する個人を識別することができる情報。,個人情報,【情報モラル】
-個人を識別することが可能な符号として，政令に定められた文字列や番号，記号などのこと。個人番号や運転免許証番号などがある。,個人識別符号,【情報モラル】
-個人情報の基本となる氏名，性別，住所，生年月日の四つの情報。,基本四情報,【情報モラル】
-個人情報のうち，本人の尊厳や社会的な立場に密接に関連し，その取り扱いに特に配慮が必要な情報。,要配慮個人情報,【情報モラル】
-自分の生活を，みだりに他人に知られることなく，安心して暮らせる権利。また，他人から干渉・侵害を受けない権利。,プライバシー,【情報モラル】
-他人に知られたくない個人の私的情報を無断で公開すること。,プライバシーの侵害,【情報モラル】
-自分の容姿や容貌を写した写真や肖像画（似顔絵を含む），映像をみだりに撮影・公表されない権利。,肖像権,【情報モラル】
-許可や承諾，加入，参加などの意思を相手方に示すこと。,オプトイン,【情報モラル】
-解除や脱退，拒否などの意味で，事業者に対して，ユーザが受け取りを拒否したり，登録などの解除・脱退，抹消などを申し出たりすること。,オプトアウト,【情報モラル】
-人間の創造的な活動により生まれた価値のこと。,知的財産,【情報モラル】
-知的財産を創り出した人の持つ具体的な権利のことで，著作物に対する権利である著作権，産業上の発明などに対する権利である産業財産権などがある。,知的財産権,【情報モラル】
-知的財産権の中で，特許権・実用新案権・意匠権・商標権の四つから構成されているもの。,産業財産権,【情報モラル】
-絵画，彫刻，写真，映画，建築，音楽，詩，小説およびプログラムなどを作成した者が，著作物を独占的に利用できる権利。,著作権,【情報モラル】
-著作者の権利の保護を目的とする法律。,著作権法,【情報モラル】
-著作物の利用を許諾したり禁止したりする権利。,著作権（財産権）,【情報モラル】
-他人に譲渡したり，相続したりすることのできない著作者に固有の権利。,著作者人格権,【情報モラル】
-著作権（財産権）を有している者のこと。,著作権者,【情報モラル】
-思想または感情を創作的に表現したものであり，文芸・学術・美術・音楽の範囲に属するもの。,著作物,【情報モラル】
-テレビやラジオ，インターネットなどで映画や音楽などの著作物を，公衆に送信し視聴させる権利。,公衆送信権,【情報モラル】
-家庭内で仕事以外に使用するときなど，著作権者の許諾なしに著作物を複製することができる例外のこと。,私的使用のための複製,【情報モラル】
-その著作物を使わないと説明ができないなどの必要性があるときは，その目的の範囲内で他人の著作物の一部を利用することができる例外のこと。,引用,【情報モラル】
-著作物の適正な再利用の促進を目的として，著作者が自分の著作物の再利用を許可するという意思表示を手軽に行えるようにするため，さまざまなレベルのライセンスを策定し普及を図っている国際的な組織の名称。,クリエイティブ・コモンズ,【情報モラル】
-コンピュータを構成している装置や部品などのこと。,ハードウェア,【コンピュータシステムの概要①】
-コンピュータを構成する入力装置・記憶装置・制御装置・演算装置・出力装置の五つの装置の総称。,五大装置,【コンピュータシステムの概要①】
-私たちが取り扱う文字や数値，画像，音声，映像などを，コンピュータが処理できるデジタルデータに変換して主記憶装置などに読み込ませる装置。,入力装置,【コンピュータシステムの概要①】
-プログラムやデータ，処理結果などを記憶する装置。主記憶装置と補助記憶装置に分けられる。,記憶装置,【コンピュータシステムの概要①】
-記憶装置の命令を取り出して解読し，各装置が効率よく動作するように指示を送る装置。,制御装置,【コンピュータシステムの概要①】
-記憶装置から読み込んだデータを用いて，四則演算や比較判断などを行う装置。,演算装置,【コンピュータシステムの概要①】
-コンピュータの内部で処理されたデータを，利用者が認識できる形式（文字・数値・画像・音声・映像など）で提示する装置。,出力装置,【コンピュータシステムの概要①】
-五大装置のなかで，制御装置と演算装置をあわせた装置。パソコンでは，プロセッサや小型演算処理装置（MPU）とも呼ばれる。,中央処理装置（CPU）,【コンピュータシステムの概要①】
-コンピュータ本体に組み込まれて，CPUから直接読み書きできる記憶装置。メモリ，メインメモリとも呼ばれ，ROMとRAMがある。,主記憶装置,【コンピュータシステムの概要①】
-CPUから直接読み書きできないが，電源を切っても記憶された内容が消えない記憶装置の総称。,補助記憶装置,【コンピュータシステムの概要①】
-入力装置や出力装置，補助記憶装置などの総称。,周辺装置,【コンピュータシステムの概要①】
-コンピュータの中心部分であるCPU（制御装置と演算装置）とメモリ（主記憶装置）を合わせた名称。,処理装置,【コンピュータシステムの概要①】
-キーを打つことで文字や数値，記号などのデータをコンピュータに入力する装置。,キーボード,【コンピュータシステムの概要①】
-コンピュータの操作全般に用いられる入力装置。平らな面の上で動かし，画面上に表示された物の場所を指し示して選択する。形状がネズミに似ている。,マウス,【コンピュータシステムの概要①】
-商品などに貼付されたり，パッケージに印刷されたりしているバーコードを，光学的に読み取る装置。,バーコードリーダ,【コンピュータシステムの概要①】
-ディスプレイ上に表示されたマークやボタンを指やペンで触れることにより，データを入力する装置。,タッチパネル,【コンピュータシステムの概要①】
-写真や絵，印刷物などの画像を光学的に読み取り，デジタルデータとして入力する装置。,イメージスキャナ,【コンピュータシステムの概要①】
-ディスプレイ上の位置情報を入力する装置の総称。マウスやペンタブレット，タッチパッド，タッチパネルなどがある。,ポインティングデバイス,【コンピュータシステムの概要①】
-キーボードやマウスから入力したデータや，コンピュータで処理した結果などを画面に表示する装置。,ディスプレイ,【コンピュータシステムの概要①】
-プリンタの印刷性能やディスプレイの表示能力など，きめ細かさや画質の滑らかさを表す尺度。単位には，dpiやppiがある。,解像度,【コンピュータシステムの概要①】
-コンピュータ内部で処理されたデータを用紙に印刷する装置の総称。,プリンタ,【コンピュータシステムの概要①】
-レーザ光で感光ドラムに印刷物の像を作り，そこにトナーを付着させて印刷する装置。ビジネス用として広く用いられている。,レーザプリンタ,【コンピュータシステムの概要①】
-インクの微粒子を紙に吹き付けることにより印刷する装置。通常，色の三原色に黒を加えたCMYKの４色のインクを用いて印刷している。,インクジェットプリンタ,【コンピュータシステムの概要①】
-三次元（3D）の形状データをもとに，熱で溶かした樹脂を何層も塗り重ねて立体物を作る装置。,三次元プリンタ（3Dプリンタ）,【コンピュータシステムの概要①】
-コンピュータ画面などの画像や動画を，スクリーンに投影する装置。,プロジェクタ,【コンピュータシステムの概要①】
-金属素材の円盤（ディスク）の表面に磁性体を塗布し，１本の軸に複数枚を取り付け，その円盤（ディスク）に読み書きする装置。,ハードディスク装置（HDD）,【コンピュータシステムの概要①】
-大容量の半導体メモリを用いた補助記憶装置。軽量かつ小型で消費電力も少なく，衝撃に強く耐久性にも優れ，高速でデータの読み書きをすることができる。,SSD,【コンピュータシステムの概要①】
-データの読み出しや書き込みに，レーザ光を使用する光ディスクを記憶媒体として用いる記憶装置の総称。,光学ドライブ,【コンピュータシステムの概要①】
-音楽を記録するために開発された CDに記録されたデータを読み込む装置。CDの記憶容量は，最大で約700MBである。,CDドライブ,【コンピュータシステムの概要①】
-CDの記録密度を高めたDVDにデータを読み書きする装置。CDドライブと同じ赤色のレーザ光を利用する。DVDの記憶容量は，標準的な片面１層式ではCDの約７倍の4.7GB程度である。,DVDドライブ,【コンピュータシステムの概要①】
-DVDより，さらに大容量のデータが記録可能なブルーレイディスク（BD）にデータを読み書きする装置。青紫色のレーザ光を利用する。BDの記憶容量は，25GB，50GBなどである。,ブルーレイドライブ,【コンピュータシステムの概要①】
-フラッシュメモリを内蔵した小型の補助記憶装置。コンピュータなどのUSB端子に差し込んで利用する。,USBメモリ,【コンピュータシステムの概要①】
-プラスチック製のカードにフラッシュメモリが内蔵されており，広く普及しているメモリカード。標準サイズ，ミニSD，マイクロSD などがある。,SDメモリカード,【コンピュータシステムの概要①】
-おもに静止画像を撮影し，デジタルデータに変換して記録するカメラ。動画の撮影も可能である。,デジタルカメラ,【コンピュータシステムの概要①】
-既存のコンピュータ製品以外で，インターネット接続やコンピュータ機能を搭載し，ソフトウェアによる高度な情報処理を実現できる多機能端末の総称。,スマートデバイス,【コンピュータシステムの概要①】
-各周辺装置とバスと呼ばれる伝送路を接続する部分（規格）のことで，二つの異なるものをつなぐシステムや機能である。,インタフェース,【コンピュータシステムの概要①】
-キーボードやマウス，プリンタなどの周辺装置と，パソコンなどを結ぶシリアルインタフェースの規格。一つの受け口（ポート）で，最大127台までの機器を接続することができる。,USB,【コンピュータシステムの概要①】
-パソコンおよびテレビなどのデジタル家電やAV機器，家庭用ゲーム機などで使われる，映像や音声の入出力用のインタフェースの規格。映像・音声・制御信号を１本のケーブルで送受信することができる。,HDMI,【コンピュータシステムの概要①】
-電波を利用して，数ｍから数十ｍ程度の近距離間でのデータ交換に利用されるインタフェースの規格。障害物があってもデータを送受信することができる。,Bluetooth,【コンピュータシステムの概要①】
-識別番号などを記録した小さな集積回路（IC）を組み込んだICタグを物品に添付し，電波を利用して非接触でデータ通信を行う仕組みの総称。,RFID,【コンピュータシステムの概要①】
-複数の電子回路をまとめて一つの部品として構成したもので，数ミリ角の半導体基板上に，電子回路が多数埋め込まれているもの。,集積回路（IC）,【コンピュータシステムの概要①】
-コンピュータを構成する装置の一つで，主記憶装置のこと。コンピュータ本体に組み込まれて，CPUから直接読み書きできる記憶装置である。,メモリ,【コンピュータシステムの概要①】
-データの読み出し専用のメモリのことで，電源を切っても記憶内容が消えない性質（不揮発性）がある。,ROM,【コンピュータシステムの概要①】
-データの読み出しと書き込みができるメモリのことで，電源を切ると記憶内容は消えてしまう性質（揮発性）がある。,RAM,【コンピュータシステムの概要①】
-パソコン本体にあるCPUやROM，RAMなどの主要な電子部品を搭載したプリント基板。メインボードともいう。,マザーボード,【コンピュータシステムの概要①】
-ディスプレイに映像を出力するための機能を，拡張ボードとしてマザーボードから独立させた装置。ビデオカードやグラフィックボードなどとも呼ばれる。,ビデオボード,【コンピュータシステムの概要①】
-ビデオボードのGPUに搭載されている映像処理専用のメモリ。,VRAM,【コンピュータシステムの概要①】
-不揮発性の半導体メモリを使った補助記憶装置。消費電力が少なく，衝撃にも強い。,フラッシュメモリ,【コンピュータシステムの概要①】
-連続して変化する量を，時計の針の位置や音の波形などのように連続した量（連続値）で表現する概念のこと。,アナログ,【コンピュータシステムの概要②】
-連続して変化する量を，一定の間隔で区切った数字や段階的な数値（離散値）で表現する概念のこと。,デジタル,【コンピュータシステムの概要②】
-数値の表現で，１桁を２種類の数値（「０」または「１」）で表す２進法で表された数値。,２進数,【コンピュータシステムの概要②】
-２進数の１桁のことで，情報の最小単位である。,ビット,【コンピュータシステムの概要②】
-２進数の８桁分のまとまりのことで，通常，コンピュータではこれを情報の基本単位として扱う。,バイト,【コンピュータシステムの概要②】
-ある進数（２進数や10進数など）で表記された数値を，別の進数での表記に変換すること。,基数変換,【コンピュータシステムの概要②】
-処理速度の単位で，1，000（千）分の１秒のこと。1，000μs。,ms（ミリセカンド）,【コンピュータシステムの概要②】
-処理速度の単位で，1，000，000（百万）分の１秒のこと。1，000ns。,μs（マイクロセカンド）,【コンピュータシステムの概要②】
-処理速度の単位で，1，000，000，000（十億）分の１秒のこと。1，000ps。,ns（ナノセカンド）,【コンピュータシステムの概要②】
-処理速度の単位で，1，000，000，000，000（一兆）分の１秒のこと。1，000fs。,ps（ピコセカンド）,【コンピュータシステムの概要②】
-処理速度の単位で，1，000，000，000，000，000（千兆）分の１秒のこと。,fs（フェムトセカンド）,【コンピュータシステムの概要②】
-記憶容量の単位で，約1，000（千）バイト（B）のこと。,KB（キロバイト）,【コンピュータシステムの概要②】
-記憶容量の単位で，約1，000，000（百万）バイト（B）のこと。約1，000KB。,MB（メガバイト）,【コンピュータシステムの概要②】
-記憶容量の単位で，約1，000，000，000（十億）バイト（B）のこと。約1，000MB。,GB（ギガバイト）,【コンピュータシステムの概要②】
-記憶容量の単位で，約1，000，000，000，000（一兆）バイト（B）のこと。約1，000GB。,TB（テラバイト）,【コンピュータシステムの概要②】
-記憶容量の単位で，約1，000,000，000，000,000（千兆）バイト（B）のこと。約1，000TB。,PB（ペタバイト）,【コンピュータシステムの概要②】
-アナログデータをデジタルデータに変換するため，連続した値を一定の時間間隔に分割し，量として取り出すこと。,標本化,【コンピュータシステムの概要②】
-標本化で取り出した量を，最も近い段階値にそろえて数値化すること。,量子化,【コンピュータシステムの概要②】
-量子化した値を，２進数の「0」と「1」の組み合わせに置きかえること。,符号化,【コンピュータシステムの概要②】
-プログラムやデータ，コンピュータを効率よく働かせるための操作方法などの総称。,ソフトウェア,【コンピュータシステムの概要②】
-ハードウェアやソフトウェア，フォルダやファイルの種類，機能などを視覚的にわかりやすく表現した画面上の小さな絵文字。,アイコン,【コンピュータシステムの概要②】
-ハードウェアやデータを管理・制御するソフトウェアで，基本ソフトウェアともいう。,オペレーティングシステム（OS）,【コンピュータシステムの概要②】
-ワープロソフトや表計算ソフト，プレゼンテーションソフトなどのように，特定の目的に利用するためのソフトウェアで，応用ソフトウェアともいう。,アプリケーションソフトウェア,【コンピュータシステムの概要②】
-コンピュータにソフトウェアを保存して，使用可能な状態にすることで，セットアップともいう。,インストール,【コンピュータシステムの概要②】
-コンピュータからインストールしたソフトウェアを削除して，導入前の状態に戻すこと。,アンインストール,【コンピュータシステムの概要②】
-ソフトウェアの設計図にあたるソースコードを無償で公開し，誰でもそのソフトウェアの改良，再配布を行えるようにしたソフトウェア。,オープンソースソフトウェア（OSS）,【コンピュータシステムの概要②】
-ユーザが無料で自由に使用できるソフトウェア。著作権は放棄しておらず，再配布などに制限がある場合がある。,フリーウェア,【コンピュータシステムの概要②】
-ユーザはネットワークなどから自由にソフトウェアを取得することができ，一定の試用期間内であれば料金を払わずに利用することができるもの。引き続き利用する場合は，料金を支払う必要がある。,シェアウェア,【コンピュータシステムの概要②】
-使用する場所や組織などの条件を特定し，その範囲内で必要台数分のソフトウェアのコピーと使用を許可するもの。,サイトライセンス,【コンピュータシステムの概要②】
-コンピュータの周辺機器を，オペレーティングシステム（OS）が制御するためのソフトウェア。,デバイスドライバ,【コンピュータシステムの概要②】
-ソフトウェアのプログラムのなかに，誤りや欠陥，不具合があること。バグ（bug）とは，「虫」という意味の英単語である。,バグ,【コンピュータシステムの概要②】
-バグの修正や小規模な更新のためのプログラム。「つぎ当て（する）」，「当て布（を貼る）」などの意味を持つ英単語である。,パッチ,【コンピュータシステムの概要②】
-プログラムや文書データ，画像データなどコンピュータで扱うデータのまとまり。,ファイル,【コンピュータシステムの概要②】
-データを記憶媒体に保存する際に，ファイルに付ける名前。,ファイル名,【コンピュータシステムの概要②】
-文字データだけで構成されたファイルのこと。どのような機種のコンピュータでも共通して利用できるファイル形式で，txt・csv・html形式などがある。,テキストファイル,【コンピュータシステムの概要②】
-画像や動画，音声を記録したファイル，特定のアプリケーションソフトウェアで作成されたファイルなどのこと。テキストファイル以外のすべてのファイル形式である。,バイナリファイル,【コンピュータシステムの概要②】
-ハードディスクなどの記憶媒体を，OSの記録方式に合わせて，読み書きできる状態にすること。初期化，またはイニシャライズともいう。,フォーマット,【コンピュータシステムの概要②】
-ハードディスクなどの記憶媒体で，ファイルを保存する場所のこと。ディレクトリともいう。,フォルダ,【コンピュータシステムの概要②】
-階層化されたフォルダの最上位のフォルダのこと。,ルートフォルダ,【コンピュータシステムの概要②】
-最上位のフォルダ以外のすべてのフォルダのこと。,サブフォルダ,【コンピュータシステムの概要②】
-ファイル名の後に付けられる「.（ドット）」以降の文字列で，ファイルの種類を表している。,拡張子,【コンピュータシステムの概要②】
-データを伝送するために，通信回線などを利用して接続された網状のシステム。小規模なLAN，大規模なWAN，世界中をつなぎ合わせたインターネットまで，さまざまな規模と種類がある。,情報通信ネットワーク,【情報通信ネットワークの仕組みと構成】
-複数のコンピュータや周辺装置を通信ケーブルなどの有線や無線で接続し，データ処理を行うこと。,データ通信,【情報通信ネットワークの仕組みと構成】
-音声など連続的な波形のアナログ信号が流れる通信回線。,アナログ回線,【情報通信ネットワークの仕組みと構成】
-「0」と「1」のデジタル信号が流れる通信回線。,デジタル回線,【情報通信ネットワークの仕組みと構成】
-限られた狭い範囲の構内ネットワークのこと。,LAN,【情報通信ネットワークの仕組みと構成】
-室内や建物内の端末を通信ケーブルで結んだネットワーク。,有線LAN,【情報通信ネットワークの仕組みと構成】
-室内や建物内の端末を電波による無線通信で結んだネットワーク。,無線LAN,【情報通信ネットワークの仕組みと構成】
-地理的に遠く離れているため，移動に費用と時間がかかる地点間を結ぶ広域的な通信ネットワーク。,WAN,【情報通信ネットワークの仕組みと構成】
-光信号を利用してデータ通信を行うための，プラスチックやガラスなどで作られた光学繊維。,光ファイバ,【情報通信ネットワークの仕組みと構成】
-無線LANの一種で，国際標準規格であるIEEE802.11にもとづいて通信を行う技術。機器間同士の相互接続を可能にする。業界団体であるWi-Fiアライアンスの規格のこと。,Wi-Fi,【情報通信ネットワークの仕組みと構成】
-無線で端末を接続するための電波中継機器。無線LANルータを経由して，いつでもインターネットに接続することが可能になる。,アクセスポイント,【情報通信ネットワークの仕組みと構成】
-世界中の企業や大学などのネットワークを，光ファイバケーブルやルータなどで接続した世界規模のネットワーク。パケット交換による障害に強い通信システム。,インターネット,【情報通信ネットワークの仕組みと構成】
-ワールド・ワイド・ウェブの略で，インターネット上で提供されているハイパーテキストシステム。,WWW,【情報通信ネットワークの仕組みと構成】
-インターネットの各種サービスを提供する接続業者。,プロバイダ,【情報通信ネットワークの仕組みと構成】
-ホスト名とも呼ばれ，ネットワーク上におけるコンピュータの識別に使われる文字列。ドメイン名の前に記述される「www」の部分にあたる。,サーバ名,【情報通信ネットワークの仕組みと構成】
-インターネット上のサーバに付けられた，ネットワークを識別するための人間にとってわかりやすい名前のこと。,ドメイン名,【情報通信ネットワークの仕組みと構成】
-コンピュータやルータなど，ネットワークに接続する機器に対して，それぞれが識別できるように割り当てた番号。,IPアドレス,【情報通信ネットワークの仕組みと構成】
-32ビットのIPアドレス。2の32乗で，約43億通りの表現が可能である。,IPv4,【情報通信ネットワークの仕組みと構成】
-128ビットのIPアドレス。2の128乗で，約340澗通りの表現が可能である。,IPv6,【情報通信ネットワークの仕組みと構成】
-インターネット上で用いられるIPアドレスで，重複があってはならない。,グローバルIPアドレス,【情報通信ネットワークの仕組みと構成】
-ある特定のLAN内で用いられるIPアドレス。,プライベートIPアドレス,【情報通信ネットワークの仕組みと構成】
-指定されたドメイン名を，通信に必要なIPアドレスに相互に変換する仕組み。,DNS,【情報通信ネットワークの仕組みと構成】
-インターネットで公開されているWebサーバ上にあり，ブラウザで閲覧可能な文書のまとまり。,Webページ,【情報通信ネットワークの仕組みと構成】
-HTMLなどで記述されているWebページをコンピュータで表示するためのソフトウェア。,ブラウザ,【情報通信ネットワークの仕組みと構成】
-インターネットにおいて，HTML文書や画像などが保存されているファイルの場所を示すアドレス。,URL,【情報通信ネットワークの仕組みと構成】
-HTML文書や画像などのWebページの情報を蓄積しておき，ブラウザからの要求に応じて，ネットワークを通じてWebページの情報を送信するサーバ。,Webサーバ,【情報通信ネットワークの仕組みと構成】
-Webページ上で，特定の文字列や画像をクリックすると，リンク先として指定した他のページへ即座に接続を切り替えて移動できる機能。,ハイパーリンク,【情報通信ネットワークの仕組みと構成】
-Webページを作成するためのマークアップ言語のこと。,HTML,【情報通信ネットワークの仕組みと構成】
-メールアドレスを使って実際の手紙のように，特定の相手と文字や画像などを送受信することができるもの。,電子メール,【情報通信ネットワークの仕組みと構成】
-電子メールの作成や送受信などを行うソフトウェア。,メーラ,【情報通信ネットワークの仕組みと構成】
-Webページのような装飾情報を持った形式のメール。,HTMLメール,【情報通信ネットワークの仕組みと構成】
-メーラの機能をそなえたメールサービスを行うサーバに，ブラウザでアクセスして利用することができるメール。,Webメール,【情報通信ネットワークの仕組みと構成】
-電子メールの送受信を行うサーバで，おもに送信用のSMTPサーバと受信用のPOP3またはIMAP4サーバから構成されているもの。,メールサーバ,【情報通信ネットワークの仕組みと構成】
-メールサーバで個人ごとの電子メールが保存される場所。,メールボックス,【情報通信ネットワークの仕組みと構成】
-ネットワーク上でコンピュータが行う通信に関する取り決めの規則。,プロトコル（通信規約）,【情報通信ネットワークの仕組みと構成】
-インターネットを利用するときの標準的なプロトコル。,TCP/IP,【情報通信ネットワークの仕組みと構成】
-ネットワークに接続したコンピュータに，自動的にIPアドレスなどを割り当てるプロトコル。,DHCP,【情報通信ネットワークの仕組みと構成】
-Webページの送受信に利用するプロトコル。,HTTP,【情報通信ネットワークの仕組みと構成】
-ネットワーク上でファイルを転送するためのプロトコル。,FTP,【情報通信ネットワークの仕組みと構成】
-メールの送信・転送に用いられるプロトコル。,SMTP,【情報通信ネットワークの仕組みと構成】
-メールの受信に用いられるプロトコル。,POP3,【情報通信ネットワークの仕組みと構成】
-メールをメールサーバ上で管理するプロトコル。,IMAP4,【情報通信ネットワークの仕組みと構成】
-自分のコンピュータにあるプログラムやデータを，ネットワークを通してインターネット上のサーバなどに転送し保存すること。,アップロード,【情報通信ネットワークの活用】
-インターネット上のサーバに公開されているプログラムやデータを，ネットワークを通して自分のコンピュータに転送し保存すること。,ダウンロード,【情報通信ネットワークの活用】
-インターネット上で公開されている膨大なWebページのなかから，目的のWebページを効率よく探し出すことができるシステム。,検索エンジン,【情報通信ネットワークの活用】
-指定したキーワードを含むWebページを探し出す検索方法。,キーワード型検索,【情報通信ネットワークの活用】
-分類されたカテゴリのなかから目的の項目を順にたどっていく検索方法。,ディレクトリ型検索,【情報通信ネットワークの活用】
-検索エンジンによる検索結果で，自社のWebサイトを上位に表示させるための取り組みや工夫のこと。,SEO（検索エンジン最適化）,【情報通信ネットワークの活用】
-電子メールの機能を利用して，多人数での連絡や情報共有などを行う仕組み。,メーリングリスト,【情報通信ネットワークの活用】
-メーラで，電子メールを直接送信したい相手のメールアドレスを入力する場所。,TO,【情報通信ネットワークの活用】
-メーラで，本来の電子メールを送信したい相手（TOで指定）以外の人にも，同じ内容のメール（写し）を送信したいときにメールアドレスを入力する場所。ここに入力したメールアドレスは，すべての受信者に表示される,CC,【情報通信ネットワークの活用】
-メーラで，TOで指定した相手以外にも，同じ内容のメール（写し）を送信したいときにメールアドレスを入力する場所。ここに入力したメールアドレスは，受信者以外の他の受信者には表示されない。,BCC,【情報通信ネットワークの活用】
-電子メールの本文と一緒に送付される，送信者が指定したファイル。,添付ファイル,【情報通信ネットワークの活用】
-電子メールで，ファイルサイズが大きい添付ファイルを送る場合などに，必要に応じて送信前に，OSの機能や特定のソフトウェアでファイルサイズを減らすこと。,圧縮,【情報通信ネットワークの活用】
-圧縮されたファイルを，同じ圧縮形式を扱えるOSやソフトウェアでもとの状態に復元すること。,解凍,【情報通信ネットワークの活用】
-データを完全にもとの状態に戻すことができる圧縮方法。,可逆圧縮,【情報通信ネットワークの活用】
-画像や音声などを高い圧縮率で保存する代わりに，完全な復元を前提としない圧縮方法。,非可逆圧縮,【情報通信ネットワークの活用】
-インターネットを通じてコンピュータに出入りする情報を監視し，コンテンツ（内容）に問題があるものを排除・遮断して通信させない技術。,コンテンツフィルタリング,【情報セキュリティの確保と法規】
-コンテンツフィルタリングで，問題のあるサイトを登録し，それ以外のサイトなどの閲覧を許可する方式。,ブラックリスト方式,【情報セキュリティの確保と法規】
-コンテンツフィルタリングで，問題のないサイトのみを登録し，それ以外のサイトなどの閲覧を拒否する方式。,ホワイトリスト方式,【情報セキュリティの確保と法規】
-ネットワークを通じて正規の利用権限を持たない悪意のある第三者が，遠隔操作で情報システムの破壊やシステム機能の停止，データの改ざんや詐取などの不正な行為を行うこと。,サイバー攻撃,【情報セキュリティの確保と法規】
-他人のコンピュータやコンピュータシステムに，被害を与える目的で作られた悪意のあるソフトウェアの総称。,マルウェア,【情報セキュリティの確保と法規】
-プログラムの一部に組み込まれて動作し，プログラムが実行されると不正な処理を行うほか，自分で自分のコピーを作って増殖（自己増殖）するマルウェア。単体では活動できないので，寄生するファイルやソフトウェアが必要となる,コンピュータウイルス,【情報セキュリティの確保と法規】
-利用者に関する情報を収集して，外部の企業や個人に送信するマルウェア。,スパイウェア,【情報セキュリティの確保と法規】
-スパイウェアの中で，パソコンのキーボード操作を監視して情報を盗み出すマルウェア。,キーロガー,【情報セキュリティの確保と法規】
-一見無害なファイルやソフトウェアを装ってコンピュータに侵入し，外部から不正な操作を行うマルウェア。,トロイの木馬,【情報セキュリティの確保と法規】
-コンピュータシステムに自分で自分のコピーを大量に作成（自己増殖）して，さまざまな不具合を起こすマルウェア。独立したプログラムであり，単体で存在・活動することができる。,ワーム,【情報セキュリティの確保と法規】
-感染するとコンピュータ内に保存しているデータが暗号化されて使えなくなり，もとに戻すことと引き換えに，身代金を要求するマルウェア。,ランサムウェア,【情報セキュリティの確保と法規】
-コンピュータシステムの弱点やソフトウェアのバグのなかで，特にセキュリティ上の欠陥のこと。,セキュリティホール,【情報セキュリティの確保と法規】
-コンピュータやネットワーク機能，セキュリティへの脅威やリスクとなる事柄で，重大な結果につながりかねない，事故の一歩手前の状態などのこと。,インシデント,【情報セキュリティの確保と法規】
-相手の同意なしに一方的に送り付けて，受信者が不快な思いをするような電子メールの総称。,迷惑メール,【情報セキュリティの確保と法規】
-不特定多数の受信者に対して，一方的に大量に発信される広告や勧誘などを内容とした迷惑メール。,スパムメール,【情報セキュリティの確保と法規】
-自分に着信したメールを，誰かに転送しないと不幸になるなどと巧妙な文面を用いて，受信者に対して不特定多数への転送を促す迷惑メール。,チェーンメール,【情報セキュリティの確保と法規】
-ポップアップ広告やバナー広告を表示させて，収益を得ることを目的としたソフトウェア。個人情報を盗み出すなど，悪質なものも存在する。,アドウェア,【情報セキュリティの確保と法規】
-情報の機密性，完全性，可用性を維持すること。,情報セキュリティ,【情報セキュリティの確保と法規】
-情報セキュリティを確保するため，どのような情報をどのような脅威から守るか，責任者，該当する法令や教育などもあわせ，具体的な対策をまとめたもの。,情報セキュリティポリシー,【情報セキュリティの確保と法規】
-情報セキュリティを確保するため，対策をシステム化して継続的に改善していくための仕組み。,情報セキュリティマネジメントシステム（ISMS）,【情報セキュリティの確保と法規】
-企業の内部情報や個人情報などにアクセスする権限がない人には情報を操作させないようにし，外部に情報を流出させないこと。,機密性,【情報セキュリティの確保と法規】
-情報が外部の第三者に意図しない内容に書きかえられないようにし，最新で正しく使えること。,完全性,【情報セキュリティの確保と法規】
-必要な情報へのアクセス権限を持っている人に対していつでも利用可能にし，必要なときにアクセスすることができること。,可用性,【情報セキュリティの確保と法規】
-データのコピーを，外付けハードディスクやUSBメモリ，クラウドなどの別の記憶媒体に保存すること。,バックアップ,【情報セキュリティの確保と法規】
-すべてのデータのコピーを記録するバックアップ方式。,フルバックアップ,【情報セキュリティの確保と法規】
-前回のフルバックアップからの変更点（データの追加や更新）のみを記録するバックアップ方式。,差分バックアップ,【情報セキュリティの確保と法規】
-コンピュータ内部でやり取りされるデータとパターンファイル（ウイルス定義ファイル）を比較し，ウイルスを検出して除去するソフトウェア。,ウイルス対策ソフトウェア,【情報セキュリティの確保と法規】
-マルウェアの特徴を記録したウイルス検出用のファイル。,パターンファイル（ウイルス定義ファイル）,【情報セキュリティの確保と法規】
-ソフトウェアを最新の状態に更新すること。,アップデート,【情報セキュリティの確保と法規】
-ソフトウェアにセキュリティ上の弱点（セキュリティホール）が発見された際に，利用者に配布される修正プログラム。,セキュリティパッチ,【情報セキュリティの確保と法規】
-コンピュータやネットワークを利用するときに行う本人確認のこと。,認証,【情報セキュリティの確保と法規】
-本人確認に，指紋認証や静脈パターン認証，虹彩認証，声紋認証，顔認証，網膜認証などがある認証の方法。,生体認証,【情報セキュリティの確保と法規】
-本人確認に，複数の異なる要素を組み合わせて認証を行う方法。,多要素認証,【情報セキュリティの確保と法規】
-認証で，「知識」（本人が知っていること），「所有」（本人が持っているもの），「生体」（本人の身体的な特徴）の三つの要素のこと。,認証の三要素,【情報セキュリティの確保と法規】
-本人確認に，２回以上の認証を連続して行う方法。認証の回数が重要となるので，認証の要素の組み合わせは同じでもかまわない。,多段階認証,【情報セキュリティの確保と法規】
-１回の認証で，複数の異なるソフトウェアやサービスなどを利用できるようにする仕組み。,シングルサインオン（SSO）,【情報セキュリティの確保と法規】
-認証を受けて，コンピュータの利用やネットワークサービスの利用を開始する操作。,ログイン,【情報セキュリティの確保と法規】
-コンピュータの利用やネットワークサービスの利用を終了し，認証を解除する操作。,ログアウト,【情報セキュリティの確保と法規】
-本人確認に用いるパスワードとして，短時間（数十秒から数分）のみ有効な，その場限りの文字列を生成して用いる方法。,ワンタイムパスワード,【情報セキュリティの確保と法規】
-コンピュータやネットワークを利用できる権限。,アクセス権,【情報セキュリティの確保と法規】
-利用者によってアクセス権を制限すること。,アクセス制限,【情報セキュリティの確保と法規】
-ファイルの追加・変更・削除などのすべての操作が可能なアクセス権。,フルコントロール,【情報セキュリティの確保と法規】
-変更や削除を制限したアクセス権。,読み取り専用,【情報セキュリティの確保と法規】
-表示を制限したアクセス権。,書き込み専用,【情報セキュリティの確保と法規】
-インターネットなどのネットワークを通じて文書や画像などをやり取るする際に，通信途中で第三者に盗み見られないように，解読できないデータに変換すること。,暗号化,【情報セキュリティの確保と法規】
-暗号化されたデータのこと。,暗号文,【情報セキュリティの確保と法規】
-暗号化された文を，正規の受信者がもとの文（平文）に戻すこと。,復号,【情報セキュリティの確保と法規】
-送信者（暗号化する側）と受信者（復号する側）が，同じ鍵を使用する暗号方式。,共通鍵暗号方式,【情報セキュリティの確保と法規】
-暗号化と復号に，異なる鍵を使用する暗号方式。,公開鍵暗号方式,【情報セキュリティの確保と法規】
-共通鍵暗号方式や公開鍵暗号方式などを組み合わせた，Web上の暗号化の通信方式。,TLS（SSL/TLS）,【情報セキュリティの確保と法規】
-データ暗号化機能を，HTMLファイルなどを転送するときに用いるプロトコルのHTTPに付加したもの。,HTTPS,【情報セキュリティの確保と法規】
-日常生活で使われる署名と同じように，コンピュータ上で本人であることを識別し，確認するためのもの。紙文書での印やサインに相当する。,電子署名,【情報セキュリティの確保と法規】
-公開鍵暗号方式を利用した電子署名を実現する具体的な仕組み。,デジタル署名,【情報セキュリティの確保と法規】
-電子商取引で利用される暗号化通信などで，必要となる電子証明書（デジタル証明書）を発行する機関。,認証局（CA）,【情報セキュリティの確保と法規】
-データを収集し，整理，集計，分析をすることで，傾向や関係性をつかみ，分析結果を解釈し，予測を行うことで，意思決定などに活用すること。,統計分析,【ビジネスと統計】
-分類や種類など数値では表せないデータ。,質的データ（定性的データ）,【ビジネスと統計】
-数値として表されるデータ。,量的データ（定量的データ）,【ビジネスと統計】
-順位や大小を示すものではなく，データを区別するために使われる尺度。,名義尺度,【ビジネスと統計】
-順序関係があるが，数値の間隔が一定ではない尺度。,順序尺度,【ビジネスと統計】
-順序関係があり，間隔が一定であり，値0に意味がない尺度。,間隔尺度,【ビジネスと統計】
-順序関係，等間隔の性質に加え，値0に意味がある尺度。,比例尺度（比率尺度）,【ビジネスと統計】
-調査対象全体を対象に調査をすること。,全数調査,【ビジネスと統計】
-調査対象の一部を対象に調査すること。,標本調査,【ビジネスと統計】
-統計調査を実施する際に，調査対象となる全体のこと。,母集団,【ビジネスと統計】
-標本調査において，実際に調査を実施する調査対象の一部のこと。,標本,【ビジネスと統計】
-全数調査を実施せず，標本調査を実施したことによって生じる誤差のこと。,標本誤差,【ビジネスと統計】
-他のデータと比較すると，極端に大きいまたは小さい値で，明らかに異なる値のこと。,外れ値,【ビジネスと統計】
-データの収集や作成の際に，未入力や誤入力などにより，データが存在していない状態のこと。,欠損値,【ビジネスと統計】
-さまざまな調査から得られたデータ全体の特性を数量的に示す際に用いられる値。,代表値,【ビジネスと統計】
-個々のデータの分布やばらつきを把握するための基本的な指標。,偏差,【ビジネスと統計】
-偏差を２乗し，得られた値の平均値で求められ，データ全体のばらつきを把握するための指標。,分散,【ビジネスと統計】
-分散の平方根で求められ，データ全体のばらつきを把握するための指標。,標準偏差,【ビジネスと統計】
-データを区間（階級またはクラス）ごとに分け，各区間に含まれるデータの数（度数または頻度）を集計した表。,度数分布表,【ビジネスと統計】
-横軸にデータの区間（階級またはクラス），縦軸に各区間に含まれるデータ数（度数または頻度）を棒状の図で表現したグラフ。,ヒストグラム,【ビジネスと統計】
-長方形（箱）と線（ひげ）で構成された図。データのばらつきを視覚的に確認することができる。,箱ひげ図,【ビジネスと統計】
-二つの項目をＸ軸とＹ軸に点としてプロットしたグラフ。,散布図,【ビジネスと統計】
-一方の項目が増加（減少）すると，もう一方の項目も増加（減少）する傾向が見られ，二つの項目が互いに関連している状態。,相関関係,【ビジネスと統計】
-一方の項目が増加すると，もう一方の項目が増加する傾向のこと。,正の相関,【ビジネスと統計】
-一方の項目が増加すると，もう一方の項目が減少する傾向のこと。,負の相関,【ビジネスと統計】
-一方の項目の増減と，もう一方の項目の増減に関係性が見られない傾向のこと。,無相関,【ビジネスと統計】
-二つの項目の相関関係の強さを示す指標。,相関係数,【ビジネスと統計】
-特定の項目を大きい順に並べ，その累計比率からＡグループ，Ｂグループ，Ｃグループに分類し，分析する方法。,ABC分析,【ビジネスと統計】
-特定の項目を基準に大きい順に並べたものを棒グラフ，その累計比率を折れ線グラフで表した複合グラフ。,パレート図,【ビジネスと統計】
-時間経過に伴うデータを等間隔に収集し，統計的手法を用いて分析する方法。,時系列分析,【ビジネスと統計】
-データの大きさを棒の長さで示し，データを視覚的に比較することに適したグラフ。,棒グラフ,【表・グラフの作成と情報の分析】
-データ全体を円，各データの大きさを扇形の面積で示し，全体に対する割合を比較することに適したグラフ。,円グラフ,【表・グラフの作成と情報の分析】
-横軸に時系列データ，縦軸にデータ量を示し，それぞれのデータの値を線で結び，データの変化を表現することに適したグラフ。,折れ線グラフ,【表・グラフの作成と情報の分析】
-棒グラフと折れ線グラフなど，異なる種類のグラフを同一のグラフに組み合わせることで，複数の項目を同時に比較することに適したグラフ。,複合グラフ,【表・グラフの作成と情報の分析】
-中心を０（ゼロ）として目盛りを定め，放射状に伸びる軸に，データの値を線で結び，データ全体のバランスを表現することに適したグラフ。,レーダーチャート,【表・グラフの作成と情報の分析】
-データの値と累計値，移動合計（12か月間の合計値）を折れ線グラフで示し，データ全体の推移と傾向を視覚的に把握するのに適したグラフ。,Ｚグラフ,【表・グラフの作成と情報の分析】
-物事を直感や感覚に頼らず，筋道を立てて整理し，根拠となる理由にもとづいて合理的に判断し，矛盾のない結論を導き出す思考法。,ロジカルシンキング,【問題の発見と解決の方法】
-課題や問題を細かく分解して階層化することで，全体の把握や原因と結果を整理する手法。,ロジックツリー,【問題の発見と解決の方法】
-問題や情報を整理する際に，重複や漏れがなく，かつ網羅的に分類しようとする考え方。,MECE,【問題の発見と解決の方法】
-複数の条件と結果の対応関係を整理し，表形式にまとめたもの。,デシジョンテーブル,【問題の発見と解決の方法】
-プロジェクトの進行状況を視覚的に表したツールで，縦軸に作業内容や担当者など，横軸に日時や進捗状況などを配置し，横棒で表した表。,ガントチャート,【問題の発見と解決の方法】
-企業の置かれている状況について，内部要因と外部要因を四つの要素で分析することで，企業の現状を把握し，今後の経営戦略立案に活かす方法。,SWOT分析,【問題の発見と解決の方法】
-ある特定の問題に対して，結果と原因の因果関係を体系的に整理し，視覚的にまとめた図。,特性要因図,【問題の発見と解決の方法】
-問題解決や業務改善を継続的に実施するための手法。,PDCA,【問題の発見と解決の方法】
-問題の解決策や新しいアイディアを生み出す発想法であり，「批判禁止」，「自由奔放」，「質より量」，「結合・便乗・発展」という四つの基本原則により実施される。,ブレーンストーミング,【問題の発見と解決の方法】
-多くの意見や情報を言語化，グループ化を通じて整理することで可視化し，課題に対する分析結果を文章化することで，問題解決の道筋を明確にする手法。,KJ法,【問題の発見と解決の方法】
-企業の商品やサービスなどを市場成長率と市場占有率の二つの軸から分析し，四つのカテゴリーに分類することで，企業の経営資源の最適な配分を判断する分析手法。,PPM分析,【問題の発見と解決の方法】
-現実の状況などをコンピュータ上で仮想的に再現し，結果の予測や分析などをする手法。,シミュレーション,【問題の発見と解決の方法】
-複雑な事象や構造，関係性などを単純化し，本質を理解しやすく表すこと。,モデル化,【問題の発見と解決の方法】
-時間の経過で変化するシステムなどを表すモデル。,動的モデル,【問題の発見と解決の方法】
-時間の経過で変化しないシステムなどを表すモデル。,静的モデル,【問題の発見と解決の方法】
-規則的な現象や不確定な事象のない，確率を含まない方程式などで表せるモデル。,確定的モデル,【問題の発見と解決の方法】
-不規則な現象や不確定な事象について，確率の視点で表したモデル。,確率的モデル,【問題の発見と解決の方法】
-乱数を用いて問題解決を行う確率的な手法。,モンテカルロ法,【問題の発見と解決の方法】
-問題解決するための具体的な処理手順や計算方法。,アルゴリズム,【問題の発見と解決の方法】
-コンピュータに対して，特定の作業を実行させるための命令を記述したもの。,プログラム,【問題の発見と解決の方法】
-コンピュータに命令を伝えるための言語。,プログラム言語,【問題の発見と解決の方法】
-コンピュータ言語で，コンピュータに特定の処理を行うプログラムを記述すること。,プログラミング,【問題の発見と解決の方法】
-アルゴリズムの流れにそって順番に命令を実行し，計算過程や変数の内容などを確認すること。,トレース,【問題の発見と解決の方法】
-プログラムの制御構造で，「順次」「選択」「繰り返し」という基本的な処理のこと。,基本制御構造,【問題の発見と解決の方法】
-プログラムの制御構造で，上から順番に処理を実行する構造。,順次構造,【問題の発見と解決の方法】
-プログラムの制御構造で，条件によって異なる処理を実行する構造。,選択構造,【問題の発見と解決の方法】
-プログラムの制御構造で，特定の処理を繰り返し実行する構造。,繰り返し構造,【問題の発見と解決の方法】
-`;
+function el(tag,text,cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
 
-    let allFlashcards = [];
-    let activeCards = [];
-    let currentIndex = 0;
-    let currentModeName = "";
-    let isCurrentRandom = false; // 現在のモードがランダムか否かを保持
+const breaks = new Map([[62,8],[84,6],[94,6],[95,6],[108,6],[109,5],[127,5],[129,4],[158,6],[159,4],[234,4]]);
+function formatTerm(node,entry) {
+  const cut=course==='shori'?breaks.get(entry.id):0;
+  if(!cut) { node.textContent=entry.a; return; }
+  node.replaceChildren(el('span',entry.a.slice(0,cut)),document.createElement('wbr'),el('span',entry.a.slice(cut)));
+  node.classList.add('parts');
+}
 
-    function initApp() {
-      const lines = csvText.split(/\r\n|\n/).filter(line => line.trim() !== '');
-      allFlashcards = [];
+// 自由記述は表記を整えた後、解答または別名と完全一致した場合に正解とする。
+function checkAnswer(input, answer) {
+  if (typeof input !== 'string' || typeof answer !== 'string') return false;
+  function norm(s) {
+    return s.normalize('NFKC').toLowerCase()
+      .replace(/[\s・]/gu, '')
+      .replace(/[ぁ-ゖゝゞ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60))
+      .replace(/[‐‑‒–−]/g, '-')
+      .replace(/インター?フェ[ーイ]ス/g, 'インタフェース')
+      .replace(/(ユーザ|サーバ|ルータ|コンピュータ|プロセッサ|メモリ|ディレクトリ|フォルダ|プリンタ|スキャナ|フィルタ|プロバイダ|ブラウザ|プロジェクタ|セクタ|シリンダ|ポインタ|レーザ|リーダ|ファイバ|メーラ|ドライバ|セキュリティ|アクセシビリティ|ユーザビリティ)ー/g, '$1')
+      .replace(/ウエア/g, 'ウェア')
+      .replace(/ウィルス/g, 'ウイルス');
+  }
+  const typed = norm(input), full = norm(answer);
+  if (!typed || !full) return false;
+  if (typed === full) return true;
 
-      for (let line of lines) {
-        const parts = line.split(',');
-        if (parts.length >= 2) {
-          allFlashcards.push({
-            q: parts[0].trim(),
-            a: parts[1].trim(),
-            subCat: parts[2] ? parts[2].trim() : "未分類"
-          });
-        }
-      }
+  // 別項目の「著作権」と区別し、セルと位置を表すセル番地も区別する。
+  if (full === '著作権(財産権)') return typed === '財産権' || typed === '著作財産権';
+  if (full === 'セル(セル番地)') return typed === 'セル';
 
-      setupCoverPage();
+  const parts = full.match(/^([^()]+)\(([^()]+)\)$/);
+  const key = parts ? parts[1] : full;
+  if (parts && (typed === key || typed === parts[2] || typed === parts[2] + '(' + key + ')')) return true;
+
+  // セル範囲や計算式は実行しない。関数名には「=」「()」「関数」も付けられる。
+  if (/^(?:sum|average|max|min|rank|if|count|counta|round|roundup|rounddown|len|left|right|mid|value|now|today|hlookup|vlookup|int|mod|and|or|not)$/.test(key)) {
+    return [key + '関数', key + '()', '=' + key, '=' + key + '()'].includes(typed);
+  }
+  const aliases = {
+    '2進数':['二進数'], '二次元コード':['2次元コード'], '三次元プリンタ':['3次元プリンタ'],
+    '光の三原色':['光の3原色'], '色の三原色':['色の3原色'], '色の三属性':['色の3属性'],
+    '基本四情報':['基本4情報'], '五大装置':['5大装置'], '認証の三要素':['認証の3要素'],
+    '三段構成':['3段構成'], 'ユーザインタフェース':['UI'], 'ウエイト':['ウェイト'],
+    'ms':['ミリ秒'], 'μs':['マイクロ秒','us'], 'ns':['ナノ秒'], 'ps':['ピコ秒'], 'fs':['フェムト秒'],
+    'キーロガー':['キーロガ'], '主記憶装置':['メインメモリ'],
+    'マザーボード':['メインボード'], 'ビデオボード':['ビデオカード','グラフィックボード','グラフィックカード'],
+    'ソフトウェア':['ソフト'],
+    'オペレーティングシステム':['基本ソフトウェア','基本ソフト'],
+    'アプリケーションソフトウェア':['応用ソフトウェア','応用ソフト','アプリケーションソフト'],
+    'インストール':['セットアップ'], 'フォーマット':['初期化','イニシャライズ'],
+    'フォルダ':['ディレクトリ'], 'ルートフォルダ':['ルートディレクトリ'], 'サブフォルダ':['サブディレクトリ'],
+    'ディレクトリ':['フォルダ'], 'ルートディレクトリ':['ルートフォルダ'], 'サブディレクトリ':['サブフォルダ'],
+    'wi-fi':['WiFi'], 'www':['World Wide Web','ワールドワイドウェブ'], 'サーバ名':['ホスト名'],
+    'webサーバ':['ウェブサーバ'], 'webページ':['ウェブページ'], 'webメール':['ウェブメール'],
+    'プロバイダ':['ISP','インターネットサービスプロバイダ'], 'ブラウザ':['Webブラウザ','ウェブブラウザ'],
+    'ブレーンストーミング':['ブレインストーミング'], 'デジタルデバイド':['情報格差'],
+    'mpu':['マイクロプロセッサ'], 'bd':['ブルーレイディスク','Blu-ray Disc'],
+    'asciiコード':['ASCII'], 'シフトjisコード':['シフトJIS','Shift_JIS','Shift-JIS','Shift JIS','SJIS'],
+    'ネットワークインタフェースカード':['LANカード'], 'ファイアウォール':['ファイアーウォール','ファイアウオール','ファイヤーウォール','ファイヤウォール','Firewall'],
+    '生体認証':['バイオメトリクス認証'], '他人受入率':['他人受け入れ率','他人受入れ率','FAR'], '本人拒否率':['FRR'],
+    'dos攻撃':['DoS'], 'ddos攻撃':['DDoS'], '共通鍵暗号方式':['共通鍵暗号'], '公開鍵暗号方式':['公開鍵暗号'],
+    'ssl/tls':['TLS'], '電子すかし':['電子透かし'], '複写':['コピー'],
+    '関数のネスト':['ネスト','関数の入れ子'], '行/列の切り替え':['行と列の切り替え','行列の切り替え','行/列の切替'],
+    '並べ替え':['並べ換え','ソート'], 'セル結合':['セルの結合']
+  };
+  return Object.entries(aliases).some(([term, choices]) =>
+    norm(term) === key && choices.some(alias => norm(alias) === typed)
+  );
+}
+
+
+Object.assign(paths,{
+  guide:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.4 2.6Q12 12 12 14m0 3v.1',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v6m0-10v.2',
+  user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v1',
+  pen:'m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-7 2 2-7ZM14 5l5 5M4 15l5 5',
+  stack:'M5 7h14v14H5a2 2 0 0 1-2-2V9q0-2 2-2ZM7 3h13q2 0 2 2v12M8 12h6m-6 4h4',
+  trend:'M3 3v18h18M8 16v-4m5 4V6m5 10V9',
+  award:'M9 14 6 22l6-3 6 3-3-8M19 9a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-9 0 1.5 1.5L14 8',
+  bolt:'M13.5 2 4 14h7l-.5 8L20 10h-7Z',
+  cup:'M6 3h12v6a6 6 0 0 1-12 0V3ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v6m-5 0h10',
+  calendar:'M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM7 2v4m10-4v4M3 9h18m-13 6 3 3 5-5',
+  target:'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 6-6h3l1-3-3-1-1 4',
+  download:'M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4',
+  bulb:'M9 21h6M9 17h6c0-3 4-3 4-8A7 7 0 0 0 5 9c0 5 4 5 4 8Zm3 0v-6m-2-2 2 2 2-2',
+  flag:'M5 22V3m0 1c5-6 9 4 15 0v10c-6 4-10-6-15 0',
+  chat:'M4 4h16q2 0 2 2v10q0 2-2 2h-9l-6 4v-4H4q-2 0-2-2V6q0-2 2-2ZM7 9h10M7 13h6'
+});
+document.querySelectorAll('[data-icon]').forEach(draw);
+const books=JSON.parse($('data').textContent);
+for (const b of Object.values(books)) {
+  b.cards=b.items.map(([id,q,a])=>({id,q,a,group:b.groups.findIndex(g=>g.lo<=id&&id<=g.hi)}));
+}
+const courseNames={shori:'情報処理',kiso:'情報基礎'};
+let course=Object.hasOwn(books,location.hash.slice(1))?location.hash.slice(1):initialCourse;
+const freshCourse=()=>({stars:[],scores:{},recent:null,best:0,streak:0});
+const freshData=()=>({shori:{...freshCourse(),categoryVersion:2},kiso:freshCourse(),write:true,random:false});
+const data=freshData();
+let state,terms,groups,allIds,current,chosen,results=[],filterMode='all';
+const word=id=>terms[id-1];
+let toastTimer;
+function toast(msg) {
+  clearTimeout(toastTimer);
+  $('toast').textContent=msg;
+  $('toast').hidden=false;
+  toastTimer=setTimeout(()=>$('toast').hidden=true,3100);
+}
+const showDialog=id=>{if(!$(id).open)$(id).showModal();};
+document.querySelectorAll('dialog').forEach(d=>{
+  d.querySelector('.exit').onclick=()=>d.close();
+  d.onclick=e=>{
+    if(e.target===d){
+      const r=d.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
     }
+  };
+});
+const press=(id,b)=>$(id).setAttribute('aria-pressed',!!b);
+function btn(label,cls,fn) {
+  const b=el('button',label,cls);b.onclick=fn;return b;
+}
+function summary(){
+  let tried=0,right=0,done=0,correct=0,missed=0,count=0;
+  for(const [views,total,y,last] of Object.values(state.scores)) {
+    tried+=total;right+=y;count+=views+total;
+    if(y>0)correct++;
+    if(views||total)done++;
+    if(last===-1)missed++;
+  }
+  const reached=groups.filter(g=>allIds.slice(g.lo-1,g.hi).some(i=>state.scores[i])).length;
+  const accuracy=tried?Math.round(100*right/tried)+'%':'—';
+  return {tried,right,done,correct,missed,count,reached,accuracy};
+}
+const StudyClock=(()=>{
+  const IDLE=90000, TICK=15000;
+  const millis=n=>Number.isFinite(n)?Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,Math.floor(n))):0;
+  const pad=n=>String(n).padStart(2,'0');
+  let run=null, elapsed=0, display=null, lastLabel='';
 
-    function setupCoverPage() {
-      document.getElementById('totalBadge').textContent = `(全${allFlashcards.length}問)`;
+  function format(ms,precise=false){
+    const n=millis(ms), hours=Math.floor(n/3600000);
+    return (hours?pad(hours)+':':'')+pad(Math.floor(n/60000)%60)+':'+pad(Math.floor(n/1000)%60)
+      +(precise?'.'+Math.floor(n/100)%10:'');
+  }
+  function paint(idle=false){
+    if(!display)return;
+    const time=format(elapsed);
+    const label='練習時間 '+time+(idle?'　一時停止中。画面をタップするか、キーを押すと再開します。':'');
+    if(label===lastLabel)return;
+    lastLabel=label;
+    display.setAttribute('aria-label',label);
+    display.title=idle?'90秒間操作がなかったため一時停止しました。操作すると再開します。':'練習時間';
+    display.querySelector('.clockDigits').textContent=time;
+    display.querySelector('.clockIdle').hidden=!idle;
+  }
+  function mount(){
+    display=document.getElementById('studyTime');
+    lastLabel='';
+    if(!display)return;
+    display.setAttribute('role','timer');
+    display.setAttribute('aria-live','off');
+    display.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 2h4m-2 0v3m6 2 2-2m-8 8 3-4"/><circle cx="12" cy="13" r="8"/></svg>'
+      +'<span class="clockDigits"></span><span class="clockIdle" hidden>一時停止</span>';
+    paint();
+  }
 
-      const orderStack = document.getElementById('orderCategoryStack');
-      const randomStack = document.getElementById('randomCategoryStack');
-      
-      orderStack.innerHTML = '';
-      randomStack.innerHTML = '';
-
-      HIERARCHY.forEach(group => {
-        // 大項目見出し（左）
-        const titleOrder = document.createElement('div');
-        titleOrder.className = 'group-title';
-        titleOrder.textContent = group.main;
-        orderStack.appendChild(titleOrder);
-
-        const stackOrder = document.createElement('div');
-        stackOrder.className = 'cat-stack';
-
-        // 大項目見出し（右）
-        const titleRandom = document.createElement('div');
-        titleRandom.className = 'group-title';
-        titleRandom.textContent = group.main;
-        randomStack.appendChild(titleRandom);
-
-        const stackRandom = document.createElement('div');
-        stackRandom.className = 'cat-stack';
-
-        group.subs.forEach(sub => {
-          const count = allFlashcards.filter(card => card.subCat === sub).length;
-
-          // 左側：順番ボタン
-          const btnOrder = document.createElement('button');
-          btnOrder.className = 'category-btn btn-order-style';
-          btnOrder.innerHTML = `<span>${sub}</span><span class="count-badge">${count}問</span>`;
-          btnOrder.onclick = function() { startQuiz(sub, false); };
-          stackOrder.appendChild(btnOrder);
-
-          // 右側：ランダムボタン
-          const btnRandom = document.createElement('button');
-          btnRandom.className = 'category-btn btn-random-style';
-          btnRandom.innerHTML = `<span>${sub}</span><span class="count-badge">${count}問</span>`;
-          btnRandom.onclick = function() { startQuiz(sub, true); };
-          stackRandom.appendChild(btnRandom);
-        });
-
-        orderStack.appendChild(stackOrder);
-        randomStack.appendChild(stackRandom);
-      });
+  // Count only the visible part of each interval. Keep fractions between samples.
+  function sample(activity=false){
+    const r=run;
+    if(!r)return elapsed;
+    const now=performance.now();
+    let delta=r.visible?Math.max(0,now-r.last):0;
+    r.last=now;
+    const card=!r.deck.write;
+    if(card){
+      delta=Math.min(delta,IDLE-r.inactive);
+      r.inactive=activity?0:r.inactive+delta;
     }
-
-    function startQuiz(subCategoryName, isRandom) {
-      const sliderArea = document.getElementById('sliderArea');
-      const seekSlider = document.getElementById('seekSlider');
-
-      if (subCategoryName) {
-        activeCards = allFlashcards.filter(card => card.subCat === subCategoryName);
-        currentModeName = `${subCategoryName}［${isRandom ? 'ランダム' : '順番'}］`;
-      } else {
-        activeCards = [...allFlashcards];
-        currentModeName = `用語全出題［ランダム］`;
-        isRandom = true;
-      }
-
-      if (activeCards.length === 0) {
-        alert("該当する問題がありません。");
-        return;
-      }
-
-      isCurrentRandom = isRandom; // モードを記憶
-
-      if (!isRandom) {
-        sliderArea.classList.remove('hidden');
-        seekSlider.min = 1;
-        seekSlider.max = activeCards.length;
-        seekSlider.value = 1;
-      } else {
-        sliderArea.classList.add('hidden');
-        activeCards.sort(() => Math.random() - 0.5);
-      }
-
-      currentIndex = 0;
-
-      document.getElementById('coverArea').classList.add('hidden');
-      document.getElementById('quizArea').classList.remove('hidden');
-      document.getElementById('modeTitle').textContent = currentModeName;
-
-      showQuestion();
+    const exact=delta+r.fraction, whole=Math.floor(exact);
+    r.fraction=exact-whole;
+    elapsed=r.deck.elapsedMs=millis(elapsed+whole);
+    const before=r.state.cardMs;
+    if(card)r.state.cardMs=millis(before+whole);
+    paint(r.inactive>=IDLE);
+    if(card&&Math.floor(before/TICK)<Math.floor(r.state.cardMs/TICK))r.callbacks.onTick?.();
+    return elapsed;
+  }
+  function sync(){return sample();}
+  function visibility(e){
+    const r=run;
+    if(!r)return;
+    // Settle the old interval before switching to the new visibility state.
+    sync();
+    if(run!==r)return;
+    if(e.type==='pagehide'||e.type==='pageshow')r.suspended=e.type==='pagehide';
+    r.visible=!r.suspended&&!document.hidden&&document.visibilityState!=='hidden'
+      &&!r.quiz.hidden&&!document.querySelector('dialog[open]');
+  }
+  function interact(e){
+    if(run?.visible&&!run.deck.write&&!e.repeat)sample(true);
+  }
+  const activityEvents=['pointerdown','pointermove','keydown','wheel'];
+  function release(){
+    if(!run)return;
+    clearInterval(run.interval);
+    run.observer.disconnect();
+    document.removeEventListener('visibilitychange',visibility);
+    window.removeEventListener('pagehide',visibility);
+    window.removeEventListener('pageshow',visibility);
+    for(const type of activityEvents)document.removeEventListener(type,interact,true);
+    run=null;
+  }
+  function stop(){
+    const r=run;
+    if(!r)return elapsed;
+    sync();
+    if(run===r){
+      release();
+      paint();
+      r.callbacks.onStop?.();
     }
+    return elapsed;
+  }
+  function reset(){
+    release();
+    elapsed=0;
+    paint();
+    display=null;
+  }
+  function start(deck,state,callbacks={}){
+    stop();
+    elapsed=deck.elapsedMs=millis(deck.elapsedMs);
+    if(!deck.write)state.cardMs=millis(state.cardMs);
+    mount();
+    if(Object.keys(deck.grades).length===deck.ids.length)return;
+    const quiz=document.getElementById('quiz');
+    const observer=new MutationObserver(visibility);
+    run={deck,state,callbacks,quiz,observer,last:performance.now(),fraction:0,inactive:0,
+      suspended:false,visible:false,interval:setInterval(sync,200)};
+    observer.observe(quiz,{attributes:true,attributeFilter:['hidden']});
+    observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+    document.addEventListener('visibilitychange',visibility);
+    window.addEventListener('pagehide',visibility);
+    window.addEventListener('pageshow',visibility);
+    if(!deck.write)for(const type of activityEvents)document.addEventListener(type,interact,{capture:true,passive:true});
+    visibility({type:'start'});
+  }
+  return Object.freeze({start,sync,stop,reset,format});
+})();
 
-    function showQuestion() {
-      if (currentIndex >= activeCards.length) {
-        if (isCurrentRandom) {
-          alert(`${currentModeName} の全 ${activeCards.length} 問が終了しました！\n問題を再シャッフルして、もう一度最初からスタートします。`);
-          // 周回時に再度シャッフル
-          activeCards.sort(() => Math.random() - 0.5);
-        } else {
-          alert(`${currentModeName} の全 ${activeCards.length} 問が終了しました！\n最初からもう一度スタートします。`);
-        }
-        currentIndex = 0;
+const quickRound=d=>!!d&&d.write&&d.title==='10問チャレンジ'&&d.ids.length===10&&d.rand;
+const allCorrect=d=>d.write&&d.ids.every(id=>d.grades[id]==='ok');
+function bestKey(d){
+  if(quickRound(d))return 'quick';
+  if(d.ids.length===terms.length)return 'all';
+  const first=word(d.ids[0]).group;
+  const g=groups[first];
+  if(g&&g.hi-g.lo+1===d.ids.length&&d.ids.every(id=>word(id).group===first))return 't'+first;
+  return null;
+}
+function startStudyClock(deck){
+  
+  StudyClock.start(deck,state,{onTick:()=>{}});
+}
+function stopRound(){
+  if(!current||$('quiz').hidden)return;
+  StudyClock.stop();
+}
+function leavePractice(){
+  if(!current||$('quiz').hidden)return;
+  stopRound();
+  
+}
+function countGrade(){
+  if(Object.keys(current.grades).length===current.ids.length&&!current.counted){
+    const time=Math.max(1,StudyClock.stop());
+    current.counted=true;
+    if(allCorrect(current)){
+      const k=bestKey(current);
+      if(k==='quick'){
+        state.quickWins=(state.quickWins||0)+1;
+        current.newBest=!state.bestQuickMs||time<state.bestQuickMs;
+        if(current.newBest)state.bestQuickMs=time;
+      }else if(k){
+        const best=state.perfectTimes??={};
+        current.newBest=!best[k]||time<best[k];
+        if(current.newBest)best[k]=time;
       }
-
-      const currentCard = activeCards[currentIndex];
-      document.getElementById('question').textContent = currentCard.q;
-      document.getElementById('answer').textContent = currentCard.a;
-
-      document.getElementById('answerArea').classList.add('invisible');
-      document.getElementById('showAnswerBtn').style.display = 'inline-block';
-      document.getElementById('nextBtn').style.display = 'none';
-
-      document.getElementById('progress').textContent = `進捗: ${currentIndex + 1} / ${activeCards.length}`;
-
-      document.getElementById('seekSlider').value = currentIndex + 1;
     }
+  }
+  
+}
+function metrics(){
+  const m=el('div',undefined,'studyMetrics');
+  const sets=[
+    ['check','累計正解',summary().right.toLocaleString('ja-JP')+' 問'],
+    ['stack','カード学習時間',StudyClock.format(state.cardMs||0)],
+    ['target','10問満点',(state.quickWins||0)+' 回'],
+    ['history','10問満点の最速',state.bestQuickMs?StudyClock.format(state.bestQuickMs,true):'—']
+  ];
+  for(const [symbol,title,value] of sets){
+    const row=el('div');row.append(icon(symbol),el('span',title),el('b',value));m.append(row);
+  }
+  if(state.perfectTimes?.all){
+    const row=el('div');row.append(icon('flag'),el('span','全問練習の最速'),el('b',StudyClock.format(state.perfectTimes.all,true)));m.append(row);
+  }
+  return m;
+}
+function practiceStats(){
+  $('exerciseStats').replaceChildren(heading('練習データ'),metrics());
+}
+function showRoundResult(){
+  const d=current,perfect=allCorrect(d);
+  const label=perfect?'全問正解タイム':d.write?'練習タイム':'カード学習時間';
+  const result=$('runTime');
+  result.replaceChildren(icon('history'),el('span',label),el('strong',StudyClock.format(d.elapsedMs||0,true)));
+  result.classList.toggle('perfect',perfect);
+  if(perfect&&d.newBest)result.append(el('b','最速記録'));
+  $('runNotes').hidden=true;$('runNotes').replaceChildren();
+  
+}
 
-    window.onload = function() {
-      document.getElementById('btnAllRandom').onclick = function() { startQuiz(null, true); };
+function heading(title,link,fn) {
+  const h=el('div',undefined,'heading');
+  h.append(el('h2',title));
+  if(link)h.append(btn(link,'textBtn',fn));
+  return h;
+}
+function meter(value,max) {
+  const bar=el('div',undefined,'meter');
+  const fill=el('div');fill.style.width=100*value/max+'%';bar.append(fill);return bar;
+}
+function statsBlock(s) {
+  const container=el('div',undefined,'statsBody');
+  const ring=el('div',undefined,'ring');
+  const pct=Math.floor(1000*s.done/terms.length)/10;
+  ring.style.setProperty('--pct',s.done*100/terms.length+'%');
+  const inside=el('div'),num=el('strong',pct);
+  num.append(el('span','%'));inside.append(num,el('span','学習率'));ring.append(inside);
+  const numbers=el('div',undefined,'statsNums');
+  for(const [k,v,unit] of [['学習済み',s.done,' / '+terms.length+'問'],['延べ問題数',s.count,' 問'],['正答率',s.accuracy,'']]){
+    const line=el('div'),stat=el('strong',v);
+    stat.append(el('small',unit));line.append(el('span',k),stat);numbers.append(line);
+  }
+  container.append(ring,numbers);return container;
+}
+function dashboard(){
+  const s=summary();
+  const status=el('div',undefined,'status');
+  status.append(icon('bulb'),'結果と復習リストは今回のみです');
+  $('stats').replaceChildren(heading('今回の学習','詳しく見る',records),statsBlock(s),status);
+  practiceStats(s);
+  const m=el('div',undefined,'weakHead');m.append(icon('again'),el('h2','間違えた用語'),el('b',s.missed+'問'));
+  $('weak').replaceChildren(m,el('p',s.missed?'記述式で正解すると、このリストから外れます。':'記述式で間違えた用語を、まとめて復習できます。'));
+  if(s.missed)$('weak').append(btn('復習する','btn secondary wide',()=>setup(missedIds(),'間違えた用語',true)));
+}
+function records(){
+  $('recTitle').textContent=courseNames[course]+'の練習結果';
+  const box=$('recordBody'),s=summary();
+  const details=el('p','記述式で'+s.tried+'問中'+s.right+'問正解　・　最高'+state.best+'問連続正解','sub');
+  const rows=el('div',undefined,'breakdown');
+  for(const [ix,group] of groups.entries()){
+    const stats=terms.filter(t=>t.group===ix).map(t=>state.scores[t.id]).filter(Boolean);
+    if(!stats.length)continue;
+    const row=el('div'),head=el('div',undefined,'heading');
+    const tot=group.hi-group.lo+1;
+    const tried=stats.reduce((n,r)=>n+r[1],0);
+    const right=stats.reduce((n,r)=>n+r[2],0);
+    head.append(el('strong',group.title),el('span',stats.length+' / '+tot+' 問'));
+    row.style.setProperty('--tone',group.tone);
+    row.append(head,meter(stats.length,tot));
+    if(tried)row.append(el('small','記述式　'+tried+'問中'+right+'問正解　正答率 '+Math.round(100*right/tried)+'%'));
+    rows.append(row);
+  }
+  if(!rows.childElementCount)rows.append(el('p','問題の答えを確認すると、ここに分野別の結果が表示されます。','notice'));
+  box.replaceChildren(statsBlock(s),details,el('h3','分野別の進み具合'),rows,
+    el('p','今回の結果は、このページを開いている間だけ表示されます。','notice'));
+  box.insertBefore(metrics(),details.nextSibling);showDialog('record');
+  box.scrollTop=0;
+}
+$('recordBtn').onclick=()=>records();
 
-      document.getElementById('showAnswerBtn').onclick = function() {
-        document.getElementById('answerArea').classList.remove('invisible');
-        this.style.display = 'none';
-        document.getElementById('nextBtn').style.display = 'inline-block';
-      };
 
-      document.getElementById('nextBtn').onclick = function() {
-        currentIndex++;
-        showQuestion();
-      };
+function view(name){
+  for(const id of ['home','quiz','finish'])$(id).hidden=id!==name;
+  document.body.classList.toggle('learning',name!=='home');
+  window.scrollTo(0,0);
+}
+function selectCourse(c){
+  leavePractice();current=null;
+  course=c;state=data[c];terms=books[c].cards;groups=books[c].groups;allIds=terms.map(t=>t.id);
+  press('shori',course==='shori');press('kiso',course==='kiso');
+  document.body.dataset.course=course;
+  document.title='情報処理検定　単語帳サイト｜'+courseNames[c];
+  $('subjectName').textContent=courseNames[c];
+  $('courseName').textContent=courseNames[c]+'の単語練習';
+  $('heroCount').textContent=groups.length+'分野　全'+terms.length+'問';
+  $('category').replaceChildren(new Option('すべての分野',''));
+  groups.forEach((g,i)=>$('category').add(new Option(g.title,String(i))));
+  home();
+}
+function switchCourse(c) {
+  if(c===course){home();return;}
+  try{history.replaceState(null,'','#'+c);}catch{}
+  selectCourse(c);
+}
+$('shori').onclick=()=>switchCourse('shori');
+$('kiso').onclick=()=>switchCourse('kiso');
+window.addEventListener('hashchange',()=>{
+  if(Object.hasOwn(books,location.hash.slice(1))&&!document.querySelector('dialog[open]'))selectCourse(location.hash.slice(1));
+});
+function buildTopics(){
+  let last='';
+  const frag=document.createDocumentFragment();
+  for(const g of groups){
+    if(g.parent&&last!==g.parent){last=g.parent;frag.append(el('h3',last,'parent'));}
+    const ids=allIds.slice(g.lo-1,g.hi);
+    const count=ids.filter(i=>state.scores[i]).length;
+    const b=btn('','topic',()=>setup(ids,g.title));
+    b.style.setProperty('--tone',g.tone);b.style.setProperty('--tint',g.tint);
+    const name=el('span'),meta=el('small');
+    meta.append(el('b',ids.length+'問'),'No. '+g.lo+' – '+g.hi);
+    name.append(el('strong',g.title),meta);
+    b.append(icon(g.symbol),name);
+    if(count){b.append(meter(count,ids.length));b.title=count+' / '+ids.length+'問 学習済み';}
+    frag.append(b);
+  }
+  $('topics').replaceChildren(frag);
+}
+function home(){
+  leavePractice();
+  current=null;
+  view('home');
+  $('starCount').textContent=state.stars.length;
+  $('recent').hidden=!state.recent;
+  const r=state.recent;
+  if(r){
+    $('recentScope').textContent=r.title;
+    $('recentInfo').textContent=(r.write?'記述式':'単語カード')+'　'+(r.pos+1)+' / '+r.ids.length+' 問';
+  }
+  $('response').value='';$('typed').textContent='';
+  setMode(data.write);
+  buildTopics();dashboard();
+}
+$('brand').onclick=$('backHome').onclick=$('finishHome').onclick=home;
+$('resume').onclick=()=>openDeck(state.recent);
+$('closeRecent').onclick=()=>{state.recent=null;home();};
+function setMode(write) {
+  data.write=write;
+  press('writeMode',write);press('cardMode',!write);
+  $('quick').title='ランダム10問・'+(write?'記述式':'単語カード');
+  
+}
+$('writeMode').onclick=()=>setMode(true);
+$('cardMode').onclick=()=>setMode(false);
+function shuffle(ids){
+  for(let i=ids.length-1;i>0;--i){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+}
+$('quick').onclick=()=>start(allIds,'10問チャレンジ',true,data.write,10);
+$('all').onclick=()=>setup(allIds,'全問練習');
+function setup(ids,title,forceWrite=false){
+  if(!ids.length)return;
+  chosen={ids,title,rand:data.random,write:forceWrite||data.write,count:ids.length};
+  $('setupTitle').textContent=title;
+  $('rangeInfo').textContent=courseNames[course]+'　全'+ids.length+'問';
+  const section=groups.findIndex(g=>g.title===title&&ids.length===g.hi-g.lo+1);
+  $('browseTopic').hidden=section<0;
+  $('browseTopic').onclick=()=>{$('setup').close();openList('all',section);};
+  $('sequence').hidden=ids.length===1;
+  $('vol').hidden=ids.length<=10;
+  $('counts').replaceChildren();
+  for(const n of [10,20,ids.length].filter((v,i,a)=>v<=ids.length&&i===a.indexOf(v))){
+    const b=btn(n===ids.length?'全'+n+'問':n+'問','',()=>{chosen.count=n;refreshSetup();});
+    b.dataset.n=n;$('counts').append(b);
+  }
+  refreshSetup();showDialog('setup');
+}
+function refreshSetup(){
+  press('typeIn',chosen.write);press('flash',!chosen.write);
+  press('ordered',!chosen.rand);press('shuffled',chosen.rand);
+  $('modeInfo').textContent=chosen.write?'用語を入力して、正解かどうかを確かめます。':'頭の中で答えを考えてから、答えを表示します。';
+  for(const b of $('counts').children)b.setAttribute('aria-pressed',Number(b.dataset.n)===chosen.count);
+  $('begin').textContent=chosen.count+'問の練習を始める';
+}
+$('typeIn').onclick=()=>{chosen.write=true;refreshSetup();};
+$('flash').onclick=()=>{chosen.write=false;refreshSetup();};
+$('ordered').onclick=()=>{chosen.rand=false;refreshSetup();};
+$('shuffled').onclick=()=>{chosen.rand=true;refreshSetup();};
+$('begin').onclick=()=>{
+  $('setup').close();
+  const {title,ids,rand,write,count}=chosen;
+  data.random=rand;data.write=write;
+  start(ids,title,rand,write,count);
+};
+function start(ids,title,rand,write,count=ids.length) {
+  const copy=[...ids];
+  if(rand)shuffle(copy);
+  openDeck({ids:copy.slice(0,count),title,rand,write,pos:0,grades:{}});
+}
+const missList=deck=>deck.ids.filter(i=>['bad','skip'].includes(deck.grades[i]));
+const missedIds=()=>allIds.filter(id=>state.scores[id]?.[3]===-1);
+function openDeck(deck){
+  if(!deck)return;
+  if(current&&current!==deck)leavePractice();
+  current=deck;state.recent=current;
+  $('quiz').classList.toggle('writing',deck.write);
+  view('quiz');
+  $('scope').textContent=deck.title;
+  $('modeName').replaceChildren(icon(deck.write?'pen':'stack'),(deck.write?'記述式':'単語カード')+'・'+(deck.rand?'ランダム':'番号順'));
+  $('seek').max=deck.ids.length;
+  $('seek').hidden=deck.rand||deck.ids.length===1;
+  $('track').hidden=!$('seek').hidden;
+  $('keysHint').replaceChildren(el('kbd','Enter'),deck.write?'で答え合わせ・次の問題へ':'で答えを表示・次の問題へ');
+  startStudyClock(deck);
+  showQuestion();
+}
+function updateStar(button,id,full) {
+  const on=state.stars.includes(id),label=on?'復習から外す':'復習に追加';
+  button.setAttribute('aria-pressed',on);button.classList.toggle('saved',on);
+  if(full)button.querySelector('span').textContent=label;
+  else button.setAttribute('aria-label',word(id).a+'を'+label);
+  button.title=label;
+}
+function toggleStar(id){
+  const pos=state.stars.indexOf(id);
+  if(pos===-1)state.stars.push(id);else state.stars.splice(pos,1);
+  $('starCount').textContent=state.stars.length;
+  if(!$('quiz').hidden)updateStar($('mark'),current.ids[current.pos],true);
+  
+}
+$('mark').onclick=()=>toggleStar(current.ids[current.pos]);
+function showQuestion(focus=true,revisit=false){
+  const {ids,pos,write,grades}=current;
+  const entry=word(ids[pos]),total=ids.length;
+  $('serial').textContent='No. '+entry.id;
+  $('question').textContent=entry.q;
+  $('question').classList.toggle('longQuestion',entry.q.length>55);
+  $('answerPanel').hidden=true;$('answer').textContent='';
+  $('answerSlot').hidden=write;
+  $('entry').hidden=$('skip').hidden=!write;
+  $('response').value='';
+  $('inputNote').textContent='全角・半角、英字の大文字・小文字は区別しません。';
+  $('action').replaceChildren(icon(write?'check':'eye'),write?'答え合わせ':'答えを見る');
+  $('prev').disabled=pos===0;
+  updateStar($('mark'),entry.id,true);
+  $('progress').replaceChildren(el('b',pos+1),' / '+total+' 問');
+  $('seek').value=pos+1;
+  $('seek').setAttribute('aria-valuetext',(pos+1)+'問目、全'+total+'問');
+  $('seek').style.setProperty('--fill',100*pos/Math.max(total-1,1)+'%');
+  $('track').style.setProperty('--fill',100*(pos+1)/total+'%');
+  if(grades[entry.id]){
+    if(!revisit||write)reveal(grades[entry.id]);
+    else{
+      $('entry').hidden=$('skip').hidden=true;
+      $('answerSlot').hidden=false;
+      $('action').replaceChildren(icon('eye'),write?'採点結果を見る':'答えを見る');
+    }
+  }
+  if(focus){
+    const target=grades[entry.id]?'action':write&&matchMedia('(pointer:fine)').matches?'response':'question';
+    $(target).focus({preventScroll:true});
+  }
+}
+function reveal(result,typed=''){
+  const {ids,pos}=current;
+  const entry=word(ids[pos]);
+  $('skip').hidden=$('entry').hidden=true;
+  $('answerPanel').hidden=$('answerSlot').hidden=false;
+  $('judge').textContent=({ok:'正解！',bad:'不正解　正しい用語はこちら',skip:'答えを確認',card:'答え'})[result];
+  $('answerPanel').className=result;
+  $('answer').classList.toggle('longTerm',entry.a.length>=12);
+  formatTerm($('answer'),entry);
+  $('typed').textContent=typed&&result==='bad'?'あなたの答え　'+typed:'';
+  $('typed').scrollTop=0;
+  $('typed').hidden=!$('typed').textContent;
+  $('action').textContent=pos===ids.length-1?'結果を見る':'次の問題へ';
+}
+function grade(skip=false){
+  if(!current||$('quiz').hidden)return;
+  const {ids,pos,grades,write}=current,id=ids[pos];
+  if(grades[id]){
+    if($('answerPanel').hidden){reveal(grades[id]);return;}
+    if(pos+1===ids.length)finish();else move(pos+1);
+    return;
+  }
+  const text=$('response').value.trim();
+  if(write&&!skip&&!text){
+    $('inputNote').textContent='答えを入力するか、「わからない」を選んでください。';
+    $('response').focus();return;
+  }
+  const result=!write?'card':skip?'skip':checkAnswer(text,word(id).a)?'ok':'bad';
+  StudyClock.sync();
+  const row=state.scores[id]??=[0,0,0,0];
+  grades[id]=result;
+  if(write){
+    row[1]++;
+    if(result==='ok'){row[2]++;row[3]=1;state.streak++;state.best=Math.max(state.streak,state.best);}
+    else{row[3]=-1;state.streak=0;}
+  }else row[0]++;
+  countGrade();
+  reveal(result,text);
+  $('response').value='';
+  $('action').focus({preventScroll:true});
+}
+function move(i,focus=true){
+  if(i<0||i>=current.ids.length)return;
+  current.pos=i;showQuestion(focus,true);
+  if(focus)window.scrollTo(0,0);
+}
+$('seek').oninput=()=>move(Number($('seek').value)-1,false);
+$('prev').onclick=()=>move(current.pos-1);
+$('action').onclick=()=>grade();
+$('skip').onclick=()=>grade(true);
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||$('quiz').hidden||e.isComposing||e.keyCode===229||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==='Escape'){home();return;}
+  if(e.key!=='Enter'&&(current.write||e.key!==' '))return;
+  if(e.repeat){e.preventDefault();return;}
+  if(e.target.closest('button,select,a'))return;
+  e.preventDefault();grade();
+});
+function finish(){
+  stopRound();
+  const {ids,grades,write,title}=current;
+  const failed=missList(current),done=Object.keys(grades).length;
+  $('finishScope').textContent=courseNames[course]+'　'+title;
+  $('endTitle').textContent=write?(done-failed.length)+' / '+done+' 問正解':'おつかれさまでした！';
+  $('endInfo').textContent=write?'正答率 '+Math.round((done-failed.length)*100/done)+'%　・　要復習 '+failed.length+'問':'全'+ids.length+'問のうち'+done+'問を確認しました。';
+  if(write&&done!==ids.length)$('endInfo').append('　・　未解答 '+(ids.length-done)+'問');
+  showRoundResult();
+  $('incorrect').replaceChildren();
+  failed.forEach(id=>$('incorrect').append(el('span',word(id).a)));
+  $('redo').hidden=!failed.length;
+  $('repeat').className='btn '+(failed.length?'secondary':'primary');
+  state.recent=null;view('finish');$('endTitle').focus({preventScroll:true});
+}
+$('repeat').onclick=()=>current.title==='10問チャレンジ'?start(allIds,current.title,true,current.write,10):start(current.ids,current.title,current.rand,current.write);
+$('redo').onclick=()=>start(missList(current),'間違えた問題',true,true);
 
-      document.getElementById('btnBackHome').onclick = function() {
-        document.getElementById('quizArea').classList.add('hidden');
-        document.getElementById('coverArea').classList.remove('hidden');
-      };
-
-      document.getElementById('seekSlider').oninput = function(e) {
-        currentIndex = parseInt(e.target.value, 10) - 1;
-        showQuestion();
-      };
-
-      initApp();
+function normalize(value) {
+  return value.normalize('NFKC').toLowerCase().replace(/[\s　]+/g,'');
+}
+// 今回の出題範囲は、復習用の印や正誤の履歴とは分けて扱う。
+let reviewSelection=new Set();
+const selectedWords=()=>results.filter(id=>reviewSelection.has(id));
+function reviewControls(){
+  const reviewing=filterMode!=='all';
+  const n=reviewing?selectedWords().length:0;
+  $('library').toggleAttribute('data-review',reviewing);
+  $('reviewAll').hidden=$('reviewShuffle').hidden=!reviewing;
+  $('checkVisible').checked=n>0&&n===results.length;
+  $('checkVisible').indeterminate=n>0&&n<results.length;
+  $('reviewShuffle').disabled=!n;
+  $('reviewLabel').textContent=n?'チェックした'+n+'語をランダム出題':'チェックした語をランダム出題';
+  $('libraryStart').className='btn '+(reviewing?'secondary':'primary');
+  $('libraryStart').textContent=reviewing?'全'+results.length+'語の練習設定':results.length+'問を練習';
+  if(reviewing){
+    const mode=data.write?'記述式':'単語カード';
+    $('libraryNote').textContent=n?mode+'で出題　'+n+' / '+results.length+'語':'出題する用語にチェックを入れてください。';
+    $('reviewShuffle').title='表示中のチェックした用語を'+mode+'で1回ずつ出題します';
+  }
+}
+function checkWord(id,checked){
+  if(checked)reviewSelection.add(id);else reviewSelection.delete(id);
+}
+$('checkVisible').onchange=()=>{
+  const checked=$('checkVisible').checked;
+  for(const id of results)checkWord(id,checked);
+  for(const input of $('termsList').querySelectorAll('input[type=checkbox]'))input.checked=checked;
+  reviewControls();
+};
+$('reviewShuffle').onclick=()=>{
+  const ids=selectedWords();
+  if(filterMode==='all'||!ids.length||!$('library').open)return;
+  $('library').close();
+  start(ids,'チェックした用語の復習',true,data.write);
+};
+function displayList(keep=false){
+  const query=normalize($('find').value), group=$('category').value;
+  const byId=/^(?:no\.?|#)?(\d+)$/.exec(query);
+  function rank(t){
+    if(!query)return 0;
+    if(byId)return Number(byId[1])===t.id?0:Infinity;
+    const name=normalize(t.a);
+    if(name===query||name.includes('('+query+')'))return 0;
+    if(name.startsWith(query))return 1;
+    if(name.includes(query))return 2;
+    return normalize(t.q).includes(query)?3:Infinity;
+  }
+  const isSaved=filterMode==='saved',isMiss=filterMode==='missed';
+  const matches=terms.filter(t=>(!isSaved||state.stars.includes(t.id))&&(!isMiss||state.scores[t.id]?.[3]===-1)&&
+    (group===''||t.group===Number(group))&&Number.isFinite(rank(t)));
+  if(query)matches.sort((a,b)=>rank(a)-rank(b));
+  results=matches.map(t=>t.id);
+  $('matches').textContent=results.length+' 語';
+  $('savedTab').textContent='追加した用語 '+state.stars.length;
+  $('missedTab').textContent='間違えた用語 '+missedIds().length;
+  press('savedTab',isSaved);press('missedTab',isMiss);
+  const box=$('termsList'),frag=document.createDocumentFragment(),scroll=keep?box.scrollTop:0;
+  if(results.length){
+    const heading=el('div',undefined,'termHead');
+    heading.setAttribute('role','row');
+    for(const name of [...(isSaved||isMiss?['出題']:[]),'番号・分野','用語','説明','復習']){
+      const label=el('span',name);label.setAttribute('role','columnheader');heading.append(label);
+    }
+    frag.append(heading);
+  }
+  if(!results.length){
+    const empty=el('div',undefined,'empty');
+    const zero=isSaved&&!state.stars.length,clean=isMiss&&!missedIds().length;
+    empty.append(icon(zero?'bookmark':clean?'check':'search'),el('strong',zero?'追加した用語はありません':clean?'間違えた用語はありません':'該当する用語がありません'),
+      el('p',zero?'練習中や用語一覧で復習に追加すると、ここに表示されます。':clean?'記述式で間違えた用語をここで復習できます。':'キーワードや分野を変えてみてください。'));
+    frag.append(empty);
+  }
+  for(const t of matches){
+    const row=el('div',undefined,'term'),b=el('button',undefined,'iconbtn');
+    if(isSaved||isMiss){
+      const cell=el('div',undefined,'selectCell'),label=el('label'),input=el('input');
+      cell.setAttribute('role','cell');
+      input.type='checkbox';input.checked=reviewSelection.has(t.id);
+      input.setAttribute('aria-label','No. '+t.id+' '+t.a+'を出題する');
+      input.onchange=()=>{checkWord(t.id,input.checked);reviewControls();};
+      label.append(input);cell.append(label);row.append(cell);
+    }
+    b.append(icon('bookmark'));updateStar(b,t.id,false);
+    b.onclick=()=>{
+      toggleStar(t.id);
+      if(isSaved||isMiss){
+        const marked=state.stars.includes(t.id);
+        checkWord(t.id,marked);
+        row.querySelector('input').checked=marked;
+        if(isMiss)reviewControls();
+      }
+      if(isSaved){
+        const idx=results.indexOf(t.id);displayList(true);
+        const next=box.querySelectorAll('button');
+        (next[Math.min(idx,next.length-1)]||$('closeLibrary')).focus({preventScroll:true});
+      }else{updateStar(b,t.id,false);$('savedTab').textContent='追加した用語 '+state.stars.length;}
     };
-  </script>
+    const name=el('strong');formatTerm(name,t);
+    const meta=el('small'),group=groups[t.group],desc=el('p',t.q),star=el('div',undefined,'markCell');
+    meta.append(el('b','No. '+t.id),' ',el('span',group.title));
+    star.append(b);
+    row.setAttribute('role','row');
+    for(const cell of [meta,name,desc,star]){cell.setAttribute('role','cell');row.append(cell);}
+    frag.append(row);
+  }
+  box.replaceChildren(frag);box.scrollTop=scroll;
+  $('library').querySelector('.dialogFoot').hidden=!results.length;
+  $('libraryNote').textContent='しおりを押すと復習リストに追加できます。';
+  reviewControls();
+}
+function openList(mode,section=''){
+  if(!$('library').open)reviewSelection=new Set(mode==='all'?[]:state.stars);
+  filterMode=mode;
+  $('libTitle').textContent=courseNames[course]+(mode==='all'?'　用語と説明':'　復習リスト');
+  $('reviewTabs').hidden=mode==='all';
+  $('find').value='';$('category').value=String(section);
+  displayList();showDialog('library');
+  $('termsList').scrollTop=0;
+}
+$('browseTerms').onclick=$('listBtn').onclick=()=>openList('all');
+$('reviewBtn').onclick=()=>openList(state.stars.length||!missedIds().length?'saved':'missed');
+$('missedTab').onclick=()=>openList('missed');
+$('savedTab').onclick=()=>openList('saved');
+$('find').oninput=$('category').onchange=()=>displayList();
+$('libraryStart').onclick=()=>{
+  $('library').close();
+  const title=filterMode==='saved'?'追加した用語':filterMode==='missed'?'間違えた用語':$('find').value?'検索結果':$('category').value!==''?groups[+$('category').value].title:'全問練習';
+  setup([...results].sort((a,b)=>a-b),title,filterMode==='missed');
+};
 
+$('guide').onclick=()=>showDialog('instructions');
+$('closeGuide').onclick=()=>$('instructions').close();
+
+selectCourse(course);
+
+})();
+</script>
 </body>
 </html>
